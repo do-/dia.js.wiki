@@ -1,0 +1,1 @@
+Dia.js -- это библиотека функций и классов [https://www.ecma-international.org/ecma-262/8.0/index.html ECMAScript 8], предназначенная для разработки серверных приложений на базе [https://nodejs.org/dist/latest-v10.x/docs/api/ node.js].
