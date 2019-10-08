@@ -1,4 +1,4 @@
-Dia.js -- это библиотека функций и классов [https://www.ecma-international.org/ecma-262/8.0/index.html ECMAScript 8], предназначенная для (упрощения, ускорения и т. д.) разработки приложений на базе [https://nodejs.org/dist/latest-v10.x/docs/api/ node.js].
+Dia.js -- это библиотека функций и классов [https://www.ecma-international.org/ecma-262/8.0/index.html ECMAScript 8], предназначенная для разработки серверного ПО на базе [https://nodejs.org/dist/latest-v10.x/docs/api/ node.js].
 
 Непосредственное предназначение Dia.js -- служить основой серверных частей Web-приложений, проектируемых в соответствии с [https://github.com/do-/elu_dia_docs/wiki конвенциями elu/dia], в основном с UI на базе [https://github.com/do-/elu.js elu.js]. Однако Dia.js может использоваться в комплекте с любыми сторонними клиентскими библиотеками и вообще вне тематики Web-интерфейсов: для приложений machine-2-machine, например, сервисных шин.
 
