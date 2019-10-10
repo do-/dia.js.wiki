@@ -8,16 +8,16 @@
 В рамках проектов на Dia.pm принята фиксированная структура директорий проекта и именования функций, позволяющая, имея перед глазами web-консоль или строку лога, сразу открыть исходный текст функции обработки нужного запроса, не теряя времени на изучение структуры, которую наимпровизировали коллеги.
 
 В проекте типичного приложения с Web-интерфейсом на верхнем уровне имеется две директории:
-* [https://github.com/do-/elu_dia_w2ui_template/tree/master/front /front], где хранится то, что должно загружаться на клиент и исполняться в браузере;
-* [https://github.com/do-/elu_dia_w2ui_template/tree/master/back /back] — программный код, исполняемый на сервере.
+* [https://github.com/do-/elu_dia_w2ui_template/tree/master/front <code>/front</code>], где хранится то, что должно загружаться на клиент и исполняться в браузере;
+* [https://github.com/do-/elu_dia_w2ui_template/tree/master/back <code>/back</code>] — программный код, исполняемый на сервере.
 
 Параллельно <code>/front</code> могут находится несколько аналогичных директорий (отдельный Web UI для публичной части, исходники мобильного приложения и т. п.), но речь сейчас не о них.
 
 Директория <code>/back</code> обычно одна и ниже речь пойдёт о её содержимом.
 
 Итак, <code>/back</code> делится на две части:
-* рудиментарную [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/conf</code>], о которой упомянуто в разделе [[Конфигурация]];
-* и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>]? описание логики приложения.
+* рудиментарную [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/conf</code>], о которой рассказано в разделе [[Конфигурация]];
+* и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>] — описание логики приложения.
 
 Последняя, в свою очередь, содержит:
 
