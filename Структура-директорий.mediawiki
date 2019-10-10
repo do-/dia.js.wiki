@@ -15,10 +15,11 @@
 
 Директория <code>/back</code> обычно одна и ниже речь пойдёт о её содержимом.
 
-Итак, <code>/back</code> делится на две части:
-* рудиментарную [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/conf</code>], о которой рассказано в разделе [[Конфигурация]];
-* и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>] — описание логики приложения;
-* кроме того, содержит [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/package.json <code>package.json</code>] — соответственно, в ней предусмотрен запуск [https://docs.npmjs.com/cli/install <code>npm i</code>], приводящий к загрузке <code>node_modules</code>.
+Итак, <code>/back</code> 
+* делится на две части:
+** рудиментарную [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/conf</code>], о которой рассказано в разделе [[Конфигурация]];
+** и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>] — описание логики приложения;
+* кроме того, содержит [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/package.json <code>package.json</code>] — соответственно, в ней предусмотрен запуск [https://docs.npmjs.com/cli/install <code>npm i</code>], приводящий к загрузке <code>node_modules</code>, находящихся вне git.
 
 Последняя, в свою очередь, содержит:
 
@@ -27,6 +28,7 @@
 ** каждый файл в этой директории соответствует по имени таблице иkи VIEW в базе данных;
 ** у приложений, работающих с более, чем одной БД — будет соответствующее число директорий моделей;
 * и директорию с текстами обработчиков запросов [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Content <code>/back/lib/Content</code>]
-** файлы здесь совпадают по именам типам данных (или ''ресурсам'', если пользоваться жаргоном REST).
+** файлы в самой этой директории совпадают по именам с ''типами данных'' (или ''ресурсами'', если пользоваться жаргоном REST)
+** поддиректория [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Content/Handler <code>back/lib/Content/Handler</code>] содержит программный код, общий для обработчиков многих типов, однако специфичный для данного приложения, а не Dia.js в целом.
 
-Сама Dia.js располагается в [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Ext <code>back/lib/Ext</code>] на правах git-подмодуля.
+Сама Dia.js располагается не в <code>node_modules</code>, а в [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Ext <code>back/lib/Ext</code>] на правах подмодуля git.
