@@ -21,4 +21,6 @@
 
 В общем, класс обработчика реализует максимум логики, не связанной с отдельными операциями.
 
-Классы обработчиков, входящие в Dia.pm, в частности [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP.js HTTP], предназначены не для прямого использования в коде приложения, а для уточнения.
+Классы обработчиков, входящие в Dia.pm, в частности [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP.js HTTP], предназначены не для прямого использования в коде приложения, а для уточнения. В [[Структура директорий|cтруктурt директорий]] для них отведён каталог [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Content/Handler back/lib/Content/Handler].
+
+Простейшее приложение, представляющее собой Web-интерфейс редактирования учётных записей пользователей, содержит единственный [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/lib/Content/Handler/WebUiBackend.js класс] обработчика, унаследованный от HTTP.
