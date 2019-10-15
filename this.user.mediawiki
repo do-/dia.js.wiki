@@ -27,3 +27,7 @@
 * [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/Session.js Session] — сферическая сессия в вакууме: нечто, имеющее номер и связанное с [[Обработчики|обработчиком]];
 * [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CookieSession.js CookieSession] — то, что умеет добывать у обработчика HTTP-заголовок <code>Cookie</code> и разбирать его;
 * [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CachedCookieSession.js CachedCookieSession] — то, что умеет использовать полученное значение cookie в качестве ключа в кэше.
+
+Приложение может реализовывать свои сессии, базируясь на любом из этих классов или вообще с нуля. Честно говоря, <code>CachedCookieSession</code> представляется наиболее жизненным вариантом. Хотя не исключено, что в каком-то проекте придётся использовать некие ''токены'' или ещё что-то. Однако сейчас подробнее остановимся на <code>CachedCookieSession</code>.
+
+====Классы кэшей====
