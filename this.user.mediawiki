@@ -25,7 +25,7 @@
 ==Аутентификация и выход==
 
 В норме приложение, предполагающее единый механизм аутентификации пользователей должно содержать [[Модули|модуль]] <code>sessions</code> с методами следующего вида:
-
+<pre>
   do_create_sessions: async function () {
     this.user = ...
     await this.session.start ()
@@ -34,8 +34,7 @@
   do_delete_sessions: async function () {
     await this.session.finish ()
   }
-
-
+</pre>
 
 ==Базовые классы сессий==
 
