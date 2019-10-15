@@ -34,6 +34,9 @@
 
 В Dia.js реализованы два класса для хранения записей в течение фиксированного времени:
 * [https://github.com/do-/dia.js/blob/master/Cache/MapTimer.js MapTimer] — кэш в памяти, использующий стандартные таймеры javaScript;
-* [https://github.com/do-/dia.js/blob/master/Cache/Memcached.js Memcached] — переходник к [https://www.memcached.org/ Memcached].
+* [https://github.com/do-/dia.js/blob/master/Cache/Memcached.js Memcached] — переходник к драйверу [https://www.memcached.org/ одноимённого] ПО.
 
-Оба они, хотя могут использоваться в разных контекстах, непосредственно предназначены для стыковки с <code>CachedCookieSession</code>.
+Оба они, хотя могут использоваться в разных контекстах, непосредственно предназначены для стыковки с <code>CachedCookieSession</code>: 
+
+* <code>MapTimer</code> доступен всегда, но непригоден для масштабируемых решений;
+* <code>Memcached</code> реализует централизованное хранение сессий, заведённых в разных адресных пространствах, но требует Memcached.
