@@ -20,3 +20,10 @@
 * реализующий метод <code>getUser ()</code>.
 
 Сессия (в отличие от [[Ресурсы|ресурсов]]) предполагается не долгоживущей, а столь же одноразовой, как сам обработчик. Собственно говоря, это часть обработчика, вынесенная в отдельный объект для облегчения читаемости кода.
+
+===Базовые классы сессий===
+
+Ядро Dia.js содержит династию из следующих трёх классов:
+* [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/Session.js Session] — сферическая сессия в вакууме: нечто, имеющее номер и связанное с [[Обработчики|обработчиком]];
+* [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CookieSession.js CookieSession] — то, что умеет добывать у обработчика HTTP-заголовок <code>Cookie</code> и разбирать его;
+* [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CachedCookieSession.js CachedCookieSession] — то, что умеет использовать полученное значение cookie в качестве ключа в кэше.
