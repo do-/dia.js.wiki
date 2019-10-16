@@ -2,8 +2,16 @@
 
 В простейшем варианте он обновляет запись с заданным значением первичного ключа:
 
- this.db.update ('tasks', {
-   id: this.rq.id,
-   status: 30,
- })
+ await this.db.update ('tasks', {
+   id: 1,
+   id_status: 30,
+ }) // UPDATE tasks SET id_status = 30 WHERE id = 1 
+
+Впрочем, набор полей для выражения WHERE можно задать явно:
+
+ await this.db.update ('orgs', {
+   inn: '11111111111',
+   kpp: '111111111',
+   label: 'ЗАО "ВЕКТОР"',
+ }, ['inn', 'kpp']) 
 
