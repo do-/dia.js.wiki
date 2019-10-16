@@ -1,0 +1,8 @@
+Данный вспомогательный метод предназначен для анализа ошибки, порождённой [[this.db.insert]], на предмет того, обусловлена ли она нарушением уникальности первичного ключа.
+  
+  try {
+    await this.db.insert ('payments', payment)
+  }
+  catch (x) {
+    if (this.db.is_pk_violation (x)) return payment; else throw x
+  }
