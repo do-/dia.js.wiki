@@ -1,3 +1,6 @@
 Исполняет SQL-запрос с заданным списком параметров.
 
- this.db.do ('DELETE FROM records WHERE id_type = ? AND year < ? ', [this.rq.data.id_type, 2019])
+ await this.db.do (
+   'DELETE FROM records WHERE id_type = ? AND year < ? ', 
+   [this.rq.data.id_type, 2019]
+ )
