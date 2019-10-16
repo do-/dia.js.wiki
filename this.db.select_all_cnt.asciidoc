@@ -1,0 +1,10 @@
+Комбинированный результат запуска двух вызовов:
+* [[this.db.select_all]] на исходный SQL с ограничением величины выборки;
+* [[this.db.select_scalar]] на соответствующий <code>SELECT COUNT (*)</code>.
+
+  let [all, cnt] = await this.db.select_all_cnt (
+    'SELECT * from users WHERE id_dep=? ORDER BY label'
+    , [id_dep]
+    , 50            // limit
+    , 0             // offset
+  )
