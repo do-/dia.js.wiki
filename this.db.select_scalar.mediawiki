@@ -1,0 +1,3 @@
+Извлечение единственного поля первой записи из заданной выборки.
+
+ let v = await this.db.select_scalar ('SELECT value FROM settings WHERE key = ?', [this.rq.id])
