@@ -1,0 +1,7 @@
+Данный метод предназначен для создания новых записей в заданной таблице.
+
+  await this.db.insert ('log', {
+    ts:      new Date (),
+    message: 'Testing INSERT',
+  })
+
