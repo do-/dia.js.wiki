@@ -4,4 +4,26 @@
 
 [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP.js Базовый] HTTP-обработчик, получив запрос с телом типа "application/json", распаковывает его в <code>this.rq</code>, а потом укладывает туда на верхнем уровне ключи/значения, расшифрованные из строки поискового запроса (query string): в норме там должны быть только [[type-id-action]], но могут быть и другие параметры.
 
+Таким образом, запрос
+<pre>
+POST /_back/?type=users&id=1&action=update
+...
+{"data": {"label":"admin"}}
+</pre>
+
+будет распакован в 
+
+<pre>
+this.rq = {
+  type: 'users',
+  id: '1',
+  action: 'update',
+  data: {
+    label: 'admin'
+  }
+}
+</pre>
+
+Верхнеуровневый объект <code>data</code> (или <code>search</code> или ещё какой-нибудь) рекомендуется включать в тело POST во избежание путаницы.
+
 Классы-наследники могут реализовывать свои правила, переопределяя метод <code>read_params</code>, но суть должна оставаться той же: <code>this.rq</code> -- объект, содержащий полный набор параметров запроса.
