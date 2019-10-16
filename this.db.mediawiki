@@ -11,8 +11,9 @@
 *** [[this.db.do]]
 * Высокий уровень (объекты)
 ** Извлечение данных
-*** [[this.db.get]]
+*** [[this.db.query]]
 *** [[this.db.list]]
+*** [[this.db.get]]
 *** [[this.db.fold]]
 ** Модификация данных
 *** [[this.db.insert]]
