@@ -1,0 +1,3 @@
+Извлечение первой записи заданной выборки.
+
+ let user = await this.db.select_hash ('SELECT * FROM users WHERE id = ?', [id])
