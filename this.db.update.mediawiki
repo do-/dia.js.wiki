@@ -15,3 +15,16 @@
    label: 'ЗАО "ВЕКТОР"',
  }, ['inn', 'kpp']) 
 
+Этот ключ не обязан идентифицировать запись однозначно. Массовые обновления оформляются аналогично:
+
+ await this.db.update ('employees', {
+   id_dep: 13,
+   dt_fired: new Date (),
+ }, ['id_dep']) 
+
+Как и [[this.db.insert]], this.db.update предполагает пакетный режим исполнения:
+
+ await this.db.update ('users', [
+   {login: 'admin', id_role: 1},
+   {login: 'user', id_role: 2},
+ ], ['login']) 
