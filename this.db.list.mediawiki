@@ -1,0 +1,12 @@
+Извлечение посредством [[this.db.select_all]] выборки согласно SQL и параметрам, вычисленным [[this.db.query]]
+
+  user.peers = await this.db.list ([
+    {'users(uuid, label, uuid AS id)': {
+      'login<>' : null,
+      'uuid <>' : user.uuid,
+    }},
+    {'$user_users ON user_users.id_user_ref = users.uuid' : {
+      id_user : user.uuid,
+      is_on   : 1,
+    }}
+  ])    
