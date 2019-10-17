@@ -11,3 +11,9 @@
 Соответственно, почта отправляется в рамках асинхронной операции. Вот как это реализовано: [https://github.com/do-/tasks/blob/master/back/lib/Content/task_notes.js модуль task_notes] содержит два метода:
 * <code>do_create_task_notes</code> (действие <code>create</code>) -- добавление реплики по задаче;
 * <code>do_notify_on_task_notes</code> (действие <code>notify_on</code>) -- отправка e-mail.
+
+В конце тела <code>do_create_task_notes</code> присутствует вызов
+
+ this.fork ({action: 'notify_on'}, {notes})
+
+где <code>fork</code> -- это метод [ https://github.com/do-/tasks/blob/master/back/lib/Content/Handler/Base.js определённый] на уровне приложения: он создаёт <code>Async</code> с переданными параметрами и запускает его.
