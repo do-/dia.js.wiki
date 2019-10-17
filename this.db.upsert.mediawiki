@@ -1,0 +1,11 @@
+
+  await this.db.upsert ('user_options', {
+      id_user:       this.user.id,
+      id_voc_option: this.rq.data.id_voc_option,
+      is_on:         1,
+    },
+    [
+      'id_user',
+      'id_voc_option',
+    ]
+  )
