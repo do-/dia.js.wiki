@@ -32,9 +32,13 @@
 
 Реализовано это так: 
 * обработка картинок вынесена в отдельный модуль [https://github.com/do-/tasks/blob/master/back/lib/Content/task_note_images.js task_note_images] с единственным действием <code>create</code>;
-* <code>do_create_task_notes</code> содержит следующий код:
+* <code>do_create_task_notes</code> содержит код следующего вида:
 
   let todo = []
   if (data.img) todo.push (this.fork ({type: 'task_note_images', id: data.uuid}, data))
   todo.push (this.db.insert ('task_notes', data))
   await Promise.all (todo)
+
+Итак, массив содержит 1 или 2 штуки <code>Promise</code>: 
+* одна из которых порождена [[this.db.insert]], 
+* а вторая -- подзапросом на запись картинки (при наличии таковой исходном HTTP-сообщении).
