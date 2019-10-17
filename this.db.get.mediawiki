@@ -1,0 +1,6 @@
+Извлечение посредством [[this.db.select_hash]] первой записи согласно SQL и параметрам, вычисленным [[this.db.query]]
+
+  let data = await this.db.get ([
+    {users: {uuid: this.rq.id}}, 
+    'roles AS role'
+  ])
