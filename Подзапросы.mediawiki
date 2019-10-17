@@ -16,4 +16,8 @@
 
  this.fork ({action: 'notify_on'}, {notes})
 
-где <code>fork</code> -- это метод [ https://github.com/do-/tasks/blob/master/back/lib/Content/Handler/Base.js определённый] на уровне приложения: он создаёт <code>Async</code> с переданными параметрами и запускает его.
+где <code>fork</code> -- это метод [ https://github.com/do-/tasks/blob/master/back/lib/Content/Handler/Base.js определённый] на уровне приложения: он создаёт <code>Async</code> с переданными параметрами и запускает его. 
+
+Таким образом, функция <code>do_create_task_notes</code> асинхронно вызывала функцию <code>do_notify_on_task_notes</code> через создание дополнительного обработчика: не по имени а через [[type-id-action]] (заметим: с наследованием <code>type</code> и <code>id</code>).
+
+Разумеется, того же эффекта можно было добиться и при помощи <code>setImmediate</code> на локальную функцию. Но программный код выглядел бы заметно менее прозрачно, а большой экономии бы это не дало.
