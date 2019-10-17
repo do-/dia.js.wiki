@@ -32,3 +32,9 @@
 
 Реализовано это так: 
 * обработка картинок вынесена в отдельный модуль [https://github.com/do-/tasks/blob/master/back/lib/Content/task_note_images.js task_note_images] с единственным действием <code>create</code>;
+* <code>do_create_task_notes</code> содержит следующий код:
+
+  let todo = []
+  if (data.img) todo.push (this.fork ({type: 'task_note_images', id: data.uuid}, data))
+  todo.push (this.db.insert ('task_notes', data))
+  await Promise.all (todo)
