@@ -1,0 +1,9 @@
+Проход посредством [[this.db.select_loop]] по выборке согласно SQL и параметрам, вычисленным [[this.db.query]]
+
+  user.opt = await this.db.fold ([
+    {'user_options()': {
+        is_on: 1,
+        id_user: user.uuid
+    }},
+    'voc_user_options(name)'
+  ], (i, d) => {d [i ['voc_user_options.name']] = 1}, {})
