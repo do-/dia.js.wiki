@@ -2,7 +2,7 @@
 
 Покажем смысл этого механизма на примерах из реального приложения: системы учёта задач.
 
-=Fire & Forget: отправка почты=
+=Fire & Forget: "Мы вам всё выслали"=
 
 Когда один пользователь передаёт задачу на исполнение другому, на адрес последнего должно уйти электронное письмо.
 
@@ -16,7 +16,7 @@
 
  this.fork ({action: 'notify_on'}, {notes})
 
-где <code>fork</code> -- это метод [ https://github.com/do-/tasks/blob/master/back/lib/Content/Handler/Base.js определённый] на уровне приложения: он создаёт <code>Async</code> с переданными параметрами и запускает его. 
+где <code>fork</code> -- это метод, [https://github.com/do-/tasks/blob/master/back/lib/Content/Handler/Base.js определённый] на уровне приложения: он создаёт <code>Async</code> с переданными параметрами и запускает его. 
 
 Таким образом, функция <code>do_create_task_notes</code> асинхронно вызывала функцию <code>do_notify_on_task_notes</code> посредством создания дополнительного обработчика: не по имени, а через [[type-id-action]] (заметим: с наследованием <code>type</code> и <code>id</code>).
 
