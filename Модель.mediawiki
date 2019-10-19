@@ -44,4 +44,14 @@ Dia-приложение, подключённое к реляционной Б�
 
  ttl:  'int // Время на исполнение, с',
 
-В качестве имён типов поддерживаются как родные для СУБД, так и транслируемые:
+В качестве имён типов поддерживаются как родные для СУБД, так и транслируемые для совместимости:
+* <code>bigint</code>
+* <code>checkbox</code> (как <code>tinyint</code>)
+* <code>datetime</code>
+* <code>mediumint</code>
+* <code>money</code>
+* <code>number</code>
+* <code>smallint</code>
+* <code>string</code> (как <code>varchar</code>)
+* <code>text</code>
+* <code>tinyint</code>
