@@ -90,4 +90,23 @@ Dia-приложение, подключённое к реляционной Б�
 
   pk: 'id',
 
-Впрочем, 
+Впрочем, в норме указание первичного ключа должно быть частью общих соглашений как минимум уровня всей модели и реализовываться в методе <code>on_before_parse_table_columns</code> соответствующего объекта, наследующего Model. Например, следующий фрагмент кода
+
+<pre>
+    on_before_parse_table_columns (table) {
+
+        let cols = table.columns
+        
+        if (cols.id) {
+            table.pk = 'id'
+        } 
+        else {
+            cols [table.pk = 'uuid'] = 'uuid=uuid_generate_v4()'
+        }
+        
+    }
+</pre>
+
+гарантирует, что:
+
+* 
