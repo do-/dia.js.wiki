@@ -7,3 +7,10 @@
 Пример:
 
  return this.db.add_all_cnt ({}, [{users: filter}, 'roles AS role'])
+
+Результат (после await):
+
+ {
+   users: [{uuid: ..., label: 'Админ Админов'}],
+   cnt: 1
+ }
