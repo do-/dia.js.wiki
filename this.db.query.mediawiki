@@ -112,7 +112,7 @@
 ==Условие в общем виде==
 
 При необходимости (что случается довольно редко) условие, которое должно фигурировать после <code>JOIN ... ON</code>, можно привести дословно:
-
+<pre>
         return this.db.add ({}, [
             {'users(uuid, label, uuid AS id)': {
                 'login <>' : null,
@@ -129,6 +129,7 @@
         SELECT ... FROM users 
           LEFT JOIN user_users AS user_user 
             ON user_user.id_user_ref = users.uuid
+</pre>
 
 Признак того, что условие приведено полностью -- наличие знака <code>=</code> в ключе объекта, представляющего вторую часть. В этом случае <code>this.db.query</code> не пытается вычислить условие, а копирует его как есть.
 
