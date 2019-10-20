@@ -24,10 +24,10 @@
 из которого генерируется SQL вида
 
  SELECT
-  part1.field11, ... part1.field1M1,
-  part2.field21, ... part2.field2M2,
+  part1.field11 AS ..., ... part1.field1M1 AS ...,
+  part2.field21 AS ..., ... part2.field2M2 AS ...,
   ...
-  partN.fieldN1, ... part2.fieldNMN,
+  partN.fieldN1 AS ..., ... part2.fieldNMN AS ...,
  FROM
   t_part1
   [LEFT|INNER] JOIN t_part2 AS a_part2 ON ... 
@@ -38,3 +38,18 @@
   AND ...
  [ORDER BY ...]
  [LIMIT ? OFFSET ?]
+
+В общем, на входе -- список таблиц со списками полей, фильтрами и условиями JOIN, на выходе -- почти плоский (не считая вложенных SELECT в фильтрах) SQL.
+
+==Ограничения==
+
+Как видно из представленной схемы, в результате в принципе не предусмотрены: 
+* <code>GROUP BY</code>
+** тем более аналитика вроде <code>ROLLUP</code>
+* <code>UNION</code> 
+** а также <code>INTERSECT</code> и вообще множественные операции
+* вложенные <code>SELECT</code> до <code>FROM</code>
+* табличные выражения во <code>FROM</code>
+* <code>WITH</code> и пр.
+
+Кому не хватает чего-либо из перечисленного (или забытого) и требуется гибкая генерация запросов на лету -- тот волен воспользоваться всей мощью полноценного синтаксиса SQL посредством описания необходимых VIEWs в [[Модель|модели]].
