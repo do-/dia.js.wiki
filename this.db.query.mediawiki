@@ -157,3 +157,18 @@
  SELECT * FROM users
   LEFT JOIN roles 
    ON users.id_role = roles.id -- потому что других ссылок на roles нет
+
+==INNER JOIN==
+
+Если вместо принятого по умолчанию <code>LEFT</code> необходимо сгенерировать <code>INNER</code>, перед названием таблицы следует поставить знак <code>$</code>:
+
+<pre>
+ return this.db.add_all_cnt ({}, [
+  {task_notes: filter}, 
+  {'$tasks(uuid, label) ON task_notes.id_task': task_filter}
+ ])
+
+ SELECT ... FROM task_notes
+  INNER JOIN tasks
+   ON (task_notes.id_task = tasks.uuid AND /* см. task_filter */)
+</pre>
