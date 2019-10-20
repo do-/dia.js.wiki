@@ -1,6 +1,6 @@
 <code>this.db.query</code> -- это функция, генерирующая SQL-запрос и соответствующий набор параметров из js-структуры данных, напоминающей запросы NoSQL-БД вроде [https://docs.mongodb.com/manual/tutorial/query-documents/ MongoDB], [http://docs.couchdb.org/en/stable/api/database/find.html CouchDB] и им подобных.
-
-Она предназначена для использования в коде приложения не напрямую, а для промежуточной подготовки параметров в высокоуровневых функциях:
+=Использование=
+<code>this.db.query</code> предназначена для использования в коде приложения не напрямую, а для промежуточной подготовки параметров в высокоуровневых функциях:
 
 * [[this.db.fold]] — проход по выборке ([[this.db.select_loop]])
 * [[this.db.get]] — получение отдельной записи ([[this.db.select_hash]])
@@ -10,3 +10,31 @@
 Хотя изредка имеет смысл вызвать её непосредственно и воспользоваться результатом вида:
 
  {sql: 'SELECT ...', params: [...]}
+=Общий вид запроса=
+
+Запрос (1-й аргумент <code>this.db.query</code>) представляет собой непустой список вида
+
+ [
+  part1,
+  part2,
+  ...
+  partN
+ ],
+
+из которого генерируется SQL вида
+
+ SELECT
+  part1.field11, ... part1.field1M1,
+  part2.field21, ... part2.field2M2,
+  ...
+  partN.fieldN1, ... part2.fieldNMN,
+ FROM
+  t_part1
+  [LEFT|INNER] JOIN t_part2 AS a_part2 ON ... 
+  ...
+  [LEFT|INNER] JOIN t_partN AS a_partN ON ... 
+ WHERE 1=1
+  AND part1.filtered_field1 ???
+  AND ...
+ [ORDER BY ...]
+ [LIMIT ? OFFSET ?]
