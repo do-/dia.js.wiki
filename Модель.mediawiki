@@ -34,7 +34,7 @@ Dia-приложение, подключённое к реляционной Б�
 * саму модель как <code>this.db.model</code>;
 * справочник её таблиц -- как <code>this.db.model.tables</code>;
 * определение столбца <code>c</code> таблицы <code>t</code> -- как <code>this.db.model.tables [t].columns [c]</code>;
-* гарантированное наполнение <code>c</code> таблицы <code>t</code> -- как <code>this.db.model.tables [t].data</code>.
+* гарантированное наполнение таблицы <code>t</code> -- как <code>this.db.model.tables [t].data</code>.
 
 =Элементы описания таблиц=
 ==Общий формат==
