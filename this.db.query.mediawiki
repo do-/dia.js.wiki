@@ -71,18 +71,24 @@
 ==Часть как объект==
 
 В общем виде часть представляет собой объект с ровно одним ключом, где:
-* ключ -- имя таблицы, возможно, со списком полей;
+* ключ -- имя таблицы, возможно, со списком полей в скобках;
 * значение -- объект, представляющий собой набор фильтров.
 
 Пример:
 
- [{'vw_ssh_command_items(host, src)': {
+ [{'vw_ssh_command_items(host, src AS label)': {
   id_command: id, 
   'status <>': 'ok'
  }}]
 
 порождает
 
- SELECT host, src
+ SELECT host, src AS label
  FROM vw_ssh_command_items
  WHERE id_command = ? AND status <> 'ok'
+
+Список полей можно не указывать -- тогда выбираются все столбцы:
+
+ await this.db.add_all_cnt ({}, [{equipment_cfgs: filter}])
+
+ SELECT * FROM equipment_cfgs WHERE -- то, что в filter
