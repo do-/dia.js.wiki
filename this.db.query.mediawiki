@@ -146,3 +146,13 @@
    LEFT JOIN task_notes 
      ON vw_tasks.id_last_task_note = task_notes.id
 </pre>
+
+==Автоматическое вычисление связи==
+
+Нередки случаи, когда для заданного множества таблиц <code>JOIN</code> вообще однозначно вычисляется без явного указания чего-либо: просто на основе анализа набора полей-ссылок.
+
+ this.db.add_all_cnt ({}, [{users: filter}, 'roles AS role'])
+
+ SELECT * FROM users
+  LEFT JOIN roles 
+   ON users.id_role = roles.id -- потому что других ссылок на roles нет
