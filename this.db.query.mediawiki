@@ -41,7 +41,6 @@
   AND a1.ff11 BETWEEN ? AND ?
   AND ...
  [ORDER BY ...]
- [LIMIT ? OFFSET ?]
 
 В следующих разделах синтаксис детализирован, но пока уточним область применимости <code>this.db.query</code>.
 
