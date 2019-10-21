@@ -118,6 +118,18 @@
 
  'roles' // SELECT id, label FROM roles
 
+Чтобы полностью подавить показ полей из данной части (что имеет смысл в основном для связных таблиц типа "многие-ко-многим"), необходимо явно указать пустой список:
+
+<pre>
+        user.opt = await this.db.fold ([
+            {'user_options()': {
+                is_on: 1,
+                id_user: user.uuid
+            }},
+            'voc_user_options(name)'
+        ], (i, d) => {d [i ['voc_user_options.name']] = 1}, {})
+</pre>
+
 =Фильтры=
 
 
