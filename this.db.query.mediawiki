@@ -167,9 +167,24 @@
 
 В этом разделе показано, как в аргументе <code>this.db.query</code> оформляются условия для выражений <code>JOIN</code> раздела <code>FROM</code>.
 
-Общее замечание: по умолчанию предполагается <code>LEFT JOIN</code>. Как получить <code>INNER JOIN</code>, указано отдельно.
+==LEFT или INNER==
 
-==Условие в общем виде==
+По умолчанию для всех присоединяемых таблиц <code>this.db.query</code> генерирует конструкцию <code>LEFT JOIN</code>.
+
+Если необходимо использовать <code>INNER JOIN</code>, перед названием соответствующей таблицы следует поставить знак <code>$</code>:
+
+<pre>
+ return this.db.add_all_cnt ({}, [
+  {task_notes: filter}, 
+  {'$tasks(uuid, label) ON task_notes.id_task': task_filter}
+ ])
+
+ SELECT ... FROM task_notes
+  INNER JOIN tasks
+   ON (task_notes.id_task = tasks.uuid AND /* см. task_filter */)
+</pre>
+
+==Явное указание условия связи==
 
 При необходимости (что случается довольно редко) условие, которое должно фигурировать после <code>JOIN ... ON</code>, можно привести дословно:
 <pre>
@@ -193,7 +208,7 @@
 
 Признак того, что условие приведено полностью -- наличие знака <code>=</code> в ключе объекта, представляющего вторую часть. В этом случае <code>this.db.query</code> не пытается вычислить условие, а копирует его как есть.
 
-==Указание поля-ссылки==
+==Указание единственного поля-ссылки==
 
 В подавляющем большинстве случаев условие связи сводится к равенству между полем-ссылкой одной таблицы и первичным ключом другой. Поскольку информация о ссылках имеется в [[Модель|модели]], для такой связи достаточно указать лишь одно поле (если его имя единственно для ранее упомянутых частей запроса -- иначе приходится писать условие в явном виде).
 
@@ -217,18 +232,3 @@
  SELECT * FROM users
   LEFT JOIN roles 
    ON users.id_role = roles.id -- потому что других ссылок на roles нет
-
-==INNER JOIN==
-
-Если вместо принятого по умолчанию <code>LEFT</code> необходимо сгенерировать <code>INNER</code>, перед названием таблицы следует поставить знак <code>$</code>:
-
-<pre>
- return this.db.add_all_cnt ({}, [
-  {task_notes: filter}, 
-  {'$tasks(uuid, label) ON task_notes.id_task': task_filter}
- ])
-
- SELECT ... FROM task_notes
-  INNER JOIN tasks
-   ON (task_notes.id_task = tasks.uuid AND /* см. task_filter */)
-</pre>
