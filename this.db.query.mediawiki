@@ -196,6 +196,21 @@
    ...
  }
 
+===Значения null и undefined===
+
+<code>this.db.query</code> — редкая функция, где нашлось применение такой экзотической особенности javaScript, как наличие двух разных пустых значений. А именно:
+
+* <code>null</code> порождает предикат <code>IS [NOT] NULL</code>;
+* <code>undefined</code> отключает фильтр:
+
+ {
+   'dt_from <>' : null,      // dt_from IS NOT NULL
+    dt_to       : null,      // dt_to IS NULL
+    id_status   : undefined  // фильтр по id_status не будет сгенерирован
+    ...
+ }
+
+
 =Соединение частей=
 
 В этом разделе показано, как в аргументе <code>this.db.query</code> оформляются условия для выражений <code>JOIN</code> раздела <code>FROM</code>.
