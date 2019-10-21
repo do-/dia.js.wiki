@@ -225,7 +225,6 @@
  {
    'dt_from  <=': dt,  // AND dt_from <= ?
    'dt_to... >=': dt,  // AND (dt_to IS NULL OR dt_to >= ?)
-    ...
  }
 
 ===Шаблоны для LIKE===
