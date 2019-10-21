@@ -15,26 +15,26 @@
 Запрос (1-й аргумент <code>this.db.query</code>) представляет собой непустой список вида
 
  [
-  part1,
-  part2,
+  part1, // например: {"t1 (f11 AS label, f12) AS a1" : {'ff11 BETWEEN ? AND ?': [v11, v12], ff12: v22}}
+  part2, // например: {"t2 AS a2 ON a1.id=a2.id"      : {ff21: null}}
   ...
-  partN
+  partN  // например, просто: 'tN'
  ],
 
 из которого генерируется SQL вида
 
  SELECT
-  part1.field11 AS ..., ... part1.field1M1 AS ...,
-  part2.field21 AS ..., ... part2.field2M2 AS ...,
+  a1.f11 AS label, a1.f12,
+  a2.f21 AS "a2.f21", ... 
   ...
-  partN.fieldN1 AS ..., ... part2.fieldNMN AS ...,
+  tN.fN1 AS "tN.fN1", ... 
  FROM
-  t_part1
-  [LEFT|INNER] JOIN t_part2 AS a_part2 ON ... 
+  t_part1 AS a1
+  [LEFT|INNER] JOIN t2 AS a2 ON ... 
   ...
-  [LEFT|INNER] JOIN t_partN AS a_partN ON ... 
+  [LEFT|INNER] JOIN tN ON ... 
  WHERE 1=1
-  AND part1.filtered_field1 ???
+  AND a1.ff11 BETWEEN ? AND ?
   AND ...
  [ORDER BY ...]
  [LIMIT ? OFFSET ?]
