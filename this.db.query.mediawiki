@@ -269,6 +269,20 @@
    id_type: this.db.query ({'types(id)': {kind: 1}})
  }
 
+==Псевдофильтры==
+
+Две компоненты реестра фильтров с фиксированными именами имеют смысл, отличный от ограничения значений полей. Обе они имеют смысл только в одной -- первой -- части запроса
+
+===ORDER===
+
+Значение, соответствующее ключу <code>ORDER</code>, копируется в раздел <code>ORDER BY</code> результирующего SQL:
+
+ this.db.list ([{task_notes: {
+   id_task: this.rq.id, 
+   ORDER: 'ts'
+ }}]), 
+ // SELECT * FROM task_notes WHERE id_task = ? ORDER BY ts
+
 =Соединение частей=
 
 В этом разделе показано, как в аргументе <code>this.db.query</code> оформляются условия для выражений <code>JOIN</code> раздела <code>FROM</code>.
