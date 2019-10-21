@@ -146,7 +146,18 @@
 
 К именам всех остальных полей спереди через точку приписываются имена (псевдонимы) соответствующих частей.
 
+<pre>
+        return this.db.add_all_cnt ({}, [
+            {vw_tasks : filter}, 
+            'task_notes ON id_last_task_note',
+        ])
 
+        SELECT 
+          vw_tasks.uuid AS "uuid", 
+          ...
+          task_notes.uuid AS "task_notes.uuid",
+          ...
+</pre>
 
 =Фильтры=
 
