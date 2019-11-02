@@ -83,3 +83,7 @@
 ===Подробнее о JWTCookieSession===
 
 Строго говоря, согласно [https://tools.ietf.org/html/rfc7519 RFC 7519] JSON Web Token должен передаваться не в <code>Cookie</code>, а в другом HTTP-заголовке: <code>Authorization</code>. Тем не менее, имеются веские [https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage причины] для использования именно такой схемы в Web-интерфейсах (в отличие от (микро)-сервисов mashine-to-mashine, вызывающих друг друга по цепочке -- для чего схема <code>Authorization: Bearer</code> более-менее подходит).
+
+Итак, в арсенале Dia.js имеется упомянутый класс, реализующий передачу JWT в виде Cookie. Более конкретно: значение <code>this.session.user</code> оформляется в виде поля <code>sub</code> тела токена.
+
+Поскольку в данном случае учётная запись пользователя передаётся практически открытым текстом (с электронной подписью), то, в отличие от CachedCookieSession, здесь не возникает вопрос о дополнительном хранилище данных.
