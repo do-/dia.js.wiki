@@ -111,4 +111,4 @@
 *** если это не <code>Basic</code>, выдаёт 403 Forbidden;
 *** иначе запоминает <code>login</code> и <code>password</code>.
 
-Что далее делать с полученными <code>this.login</code> и <code>this.password</code> -- дело потомков <code>BasicSession</code>, определённых в рамках конкретных приложений.
+Что далее делать в методе <code>get_user</code> с полученными <code>this.login</code> и <code>this.password</code> -- дело потомков <code>BasicSession</code>, определённых в рамках конкретных приложений.
