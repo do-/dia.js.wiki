@@ -82,11 +82,13 @@
 
 ===Подробнее о JWTCookieSession===
 
-Строго говоря, согласно [https://tools.ietf.org/html/rfc7519 RFC 7519] JSON Web Token должен передаваться не в <code>Cookie</code>, а в другом HTTP-заголовке: <code>Authorization</code>. Тем не менее, имеются веские [https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage причины] для использования именно такой схемы в Web-интерфейсах (в отличие от (микро)-сервисов mashine-to-mashine, вызывающих друг друга по цепочке -- для чего схема <code>Authorization: Bearer</code> более-менее подходит).
+Согласно [https://tools.ietf.org/html/rfc7519 RFC 7519], JSON Web Token должен передаваться в заголовке <code>Authorization</code>. 
 
-Итак, в арсенале Dia.js имеется упомянутый класс, реализующий передачу JWT в виде Cookie. Более конкретно: значение <code>this.session.user</code> оформляется в виде поля <code>sub</code> тела токена.
+Тем не менее, имеются веские [https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage причины] использовать в Web-интерфейсах (в отличие от (микро)-сервисов mashine-to-mashine) другой заголовок: <code>Cookie</code>.
 
-Поскольку в данном случае учётная запись пользователя (+ электронная подпись) передаётся практически открытым текстом, то, в отличие от CachedCookieSession, вопрос о дополнительном хранилище данных не возникает и соответствующего поля нет. Зато добавляются методы получения ключей шифрования:
+Данная схема реализована в виде класса [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTCookieSession.js JWTCookieSession].
+
+Он обеспечивает передачу значения <code>this.session.user</code> в виде поля <code>sub</code> тела токена. Поскольку в данном случае учётная запись пользователя (+ электронная подпись) передаётся практически открытым текстом, то, в отличие от CachedCookieSession, вопрос о дополнительном хранилище данных не возникает и соответствующего поля нет. Зато добавляются методы получения ключей шифрования:
 <pre>
   async get_private_key () {
     //...
