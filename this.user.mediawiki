@@ -104,4 +104,11 @@
 
 В 2019 году мало в каком web-интерфейсе можно увидеть формочку старого доброго Basic'а. Однако при организации доступа к сервисам mashine-to-mashine (где по идее должны бы быть сертификаты) он встречается сплошь и рядом. Для поддержки данной схемы на уровне приложения в Dia.pm предусмотрен класс [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/BasicSession.js BasicSession].
 
-В отличие от рассмотренных выше классов сессий, связанных в cookies, в данном случае методы <code>start</code> и <code>finish</code> не имеют смысла.
+В отличие от рассмотренных выше классов сессий, связанных в cookies, в данном случае методы <code>start</code> и <code>finish</code> не имеют смысла. Всё, что делает BasicSession:
+* проверяет наличие заголовка <code>Authorization</code>;
+* при его отсутствии -- выдаёт 401 Unauthorized;
+** при наличии:
+*** если это не <code>Basic</code>, выдаёт 403 Forbidden;
+*** иначе запоминает <code>login</code> и <code>password</code>.
+
+Что далее делать с полученными <code>this.login</code> и <code>this.password</code> -- дело потомков <code>BasicSession</code>, определённых в рамках конкретных приложений.
