@@ -62,7 +62,7 @@
 *** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTCookieSession.js JWTCookieSession] — то, что трактует значение cookie как [https://tools.ietf.org/html/rfc7519 JSON Web Token].
 ** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/BasicSession.js BasicSession] — реализация  схемы [https://tools.ietf.org/html/rfc7617 Basic];
 ** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/BearerSession.js BearerSession] — базовая реализация  схемы [https://tools.ietf.org/html/rfc6750 OAuth 2.0] (<code>Authorization: Bearer</code>);
-** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTBearerSession.js JWTBearerSession] — конкретизация <code>Authorization: Bearer</code> для значений в формате [https://tools.ietf.org/html/rfc7519 JSON Web Token].
+*** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTBearerSession.js JWTBearerSession] — конкретизация <code>Authorization: Bearer</code> для значений в формате [https://tools.ietf.org/html/rfc7519 JSON Web Token].
 
 ===Варианты хранения данных CachedCookieSession===
 
