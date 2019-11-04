@@ -13,3 +13,16 @@
 =Конкретика=
 
 Dia.js содержит [https://github.com/do-/dia.js/blob/master/Crypto/FileSaltHashCalculator.js класс]-калькулятор контрольных сумм, который помогает использовать в приложении описанную схему.
+
+Он [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/lib/Config.js добавляется] в конфигурацию приложения в качестве [[Ресурсы|ресурса]]
+
+ this.pools = {
+  //...          
+  pwd_calc: new (require ('./Ext/Dia/Crypto/FileSaltHashCalculator.js')) ({
+    salt_file: this.auth.salt_file,
+    // algorithm: 'sha256', // <-- default value
+    // encoding:  'hex',    // <-- also default; set null to get a Buffer
+  }),
+ }
+
+и, соответственно, далее виден в коде приложения как <code>this.pwd_calc</code>.
