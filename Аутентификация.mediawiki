@@ -7,7 +7,7 @@
 ** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/BearerSession.js BearerSession] — базовая реализация  схемы [https://tools.ietf.org/html/rfc6750 OAuth 2.0] (<code>Authorization: Bearer</code>);
 *** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTBearerSession.js JWTBearerSession] — конкретизация <code>Authorization: Bearer</code> для значений в формате [https://tools.ietf.org/html/rfc7519 JSON Web Token].
 
-===Варианты хранения данных CachedCookieSession===
+==Варианты хранения данных CachedCookieSession==
 
 В Dia.js реализованы два класса для хранения записей в течение фиксированного времени:
 * [https://github.com/do-/dia.js/blob/master/Cache/MapTimer.js MapTimer] — кэш в памяти, использующий стандартные таймеры javaScript;
@@ -26,7 +26,7 @@
 
 По аналогии c Memcached несложно организовать аналогичные решения для иных хранилищ данных -- однако это представляется целесообразным только при наличии там функции ограничения времени хранения записей (как, например, в [https://redis.io/commands/expire Redis]). Пока автору не известно о подобной функциональности в реляционных (SQL) СУБД, поэтому соответствующий вариант хранения сессий в Dia.js отсутствует.
 
-===Подробнее о JWTCookieSession===
+==Подробнее о JWTCookieSession==
 
 Согласно [https://tools.ietf.org/html/rfc7519 RFC 7519], JSON Web Token предназначен для передачи в URL или в HTTP-заголовке <code>Authorization</code>.
 
@@ -45,13 +45,13 @@
   }
 </pre>
 
-===Внешняя аутентификация===
+=Внешняя аутентификация=
 
 В этом разделе описаны классы сессий, порождаемых вне приложения: для них методы <code>start</code> и <code>finish</code> не имеют смысла.
 
 Такие "сессии" с ограниченной функциональностью соответствуют либо сценариям Single Sign On в web-интерфейсах, либо прямому указанию учётной записи при вызове Web-сервиса.
 
-====BasicSession====
+==BasicSession==
 
 В 2019 году мало в каком web-интерфейсе можно увидеть формочку старого доброго Basic'а. Однако при организации доступа к сервисам mashine-to-mashine (где по идее должны бы быть сертификаты) он встречается сплошь и рядом. Для поддержки данной схемы на уровне приложения в Dia.pm предусмотрен класс [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/BasicSession.js BasicSession].
 
