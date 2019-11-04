@@ -73,3 +73,9 @@
 *** иначе устанавливает значения своих полей <code>user</code> и <code>password</code>.
 
 '''ВНИМАНИЕ!''' Если использовать этот класс без переопределения <code>get_user</code>, то обработчик установит <code>this.user</code> равным строке login'а <u>вообще без какой-либо проверки пароля</u>. Автор исходит из того, что если уж люди передают пароль открытым текстом (Base64 -- не в счёт), то вряд ли их убережёт какой-то автомат на уровне ядра.
+
+==JWTBearerSession==
+
+Класс [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTBearerSession.js JWTBearerSession] реализует очень похожую схему аутентификации, только вместо слова <code>Basic</code> использует <code>Bearer</code> (см. RFC [https://tools.ietf.org/html/rfc7617 7617], [https://tools.ietf.org/html/rfc6750 6750]) и рассматривает полученную строку не как пару <code>user:password</code>, а как значение упоминавшегося выше JSON Web Token.
+
+Как и в случае <code>JWTCookieSession</code>, здесь на выходе стандартного <code>get_user</code> фигурирует декодированное значения поля <code>sub</code>.
