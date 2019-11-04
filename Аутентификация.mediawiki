@@ -1,6 +1,6 @@
 Ядро Dia.js содержит следующую династию классов, реализующих различные стандартные схемы аутентификации:
 * [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/Session.js Session] — сферическая сессия в вакууме: нечто, имеющее номер и связанное с [[Обработчики|обработчиком]];
-** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CookieSession.js CookieSession] — то, что умеет добывать у обработчика HTTP-заголовок <code>Cookie</code> и разбирать его;
+** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CookieSession.js CookieSession] — то, что умеет добывать у обработчика HTTP-заголовок <code>Cookie</code> и разбирать его, а также формировать <code>Set-Cookie</code>;
 *** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/CachedCookieSession.js CachedCookieSession] — то, что умеет использовать полученное значение cookie в качестве ключа в кэше.
 *** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/JWTCookieSession.js JWTCookieSession] — то, что трактует значение cookie как [https://tools.ietf.org/html/rfc7519 JSON Web Token].
 ** [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Session/BasicSession.js BasicSession] — реализация  схемы [https://tools.ietf.org/html/rfc7617 Basic];
