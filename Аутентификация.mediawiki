@@ -70,6 +70,6 @@
 * при его отсутствии -- выдаёт 401 Unauthorized;
 ** при этом используется опция <code>realm</code>, по умолчанию ей приписывается значение <code>REQUIRED</code>;
 * а при наличии:
-*** иначе устанавливает значения своих полей <code>login</code> и <code>password</code>.
+*** иначе устанавливает значения своих полей <code>user</code> и <code>password</code>.
 
-Что далее делать в методе <code>get_user</code> с полученными <code>this.login</code> и <code>this.password</code> -- дело потомков <code>BasicSession</code>, определённых в рамках конкретных приложений.
+''ВНИМАНИЕ!''
