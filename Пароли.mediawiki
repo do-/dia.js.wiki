@@ -25,4 +25,4 @@ Dia.js содержит [https://github.com/do-/dia.js/blob/master/Crypto/FileSa
   }),
  }
 
-и, соответственно, далее виден в коде приложения как <code>this.pwd_calc</code>.
+и, соответственно, становится виден в коде приложения как <code>this.pwd_calc</code>.
