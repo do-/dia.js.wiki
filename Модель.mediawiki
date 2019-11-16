@@ -190,24 +190,17 @@ Dia-приложение, подключённое к реляционной Б�
 Это удобно, в частности, для выноса тел справочников в файлы, включаемые в исходные тексты приложения, но имеющие синтаксис, отличный от javaScript: например, табулированный текст:
 
 <pre>
-    data: async function () {
+    data: function () {
     
-		const rl = readline.createInterface ({
-			input: fs.createReadStream ('./Model/data/voc_oksm.txt'),
-			output: process.stdout,
-			console: false
-		})
-		
-		let data = []
-		
-		rl.on ('line', function (line) {
-			let   [ord, id, label, label_full, alpha_2, alpha_3] = line.split ("\t")
-			data.push ({id, label, label_full, alpha_2, alpha_3})
-		})    
+    	return this.model.read_data_lines (this.name).map (s => {
 
-		return new Promise ((ok, fail) => rl.on ('close', () => ok (data)))
-    
-    }
+    	    let    [id, id_voc_contract_type, name, label] = s.split ("\t")
+
+    	    return {id, id_voc_contract_type, name, label}
+
+    	})
+
+    },
 </pre>
 
 ==Триггеры==
