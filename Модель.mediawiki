@@ -338,6 +338,42 @@ Dia.db.model позволяет реализовать и такие дейст�
     }
 </pre>
 
+===on_before_create_index===
+
+Это раздел описания таблицы, одного уровня с <code>keys</code>, содержащий мапинг имён ключей на отрезки скриптов, которые должны запускаться перед созданием соответствующих индексов, если таблица в целом на момент загрузки схемы уже существовала.
+
+Данный механизм предусмотрен для случая, когда после некоторого периода эксплуатации выясняется, что записи таблицы должны быть уникальными по некоторому набору полей — но там уже накоплены дубли, противоречащие этому условию. В этой ситуации добавление ключа с опцией CREATE UNIQUE INDEX приведёт к ошибке на старте приложения. Но если перед ним добавить скрипт зачистки — то проблемы можно избежать. Пример:
+
+<pre>
+keys : {
+  uuid_insp_order: 'UNIQUE (uuid_insp_order, uuid_voc_norm_act)',
+},
+
+on_before_create_index: {
+
+  uuid_insp_order: [
+  
+    {sql: 'DELETE FROM insp_order_norm_acts WHERE is_deleted=1', params: []},
+    
+    {sql: `
+    
+       DELETE FROM insp_order_norm_acts WHERE uuid IN (
+         SELECT dups.uuid
+         FROM insp_order_norm_acts dups
+         LEFT JOIN insp_order_norm_acts root on root.uuid <> dups.uuid
+           AND root.uuid_insp_order = dups.uuid_insp_order
+           AND root.uuid_voc_norm_act = dups.uuid_voc_norm_act
+         WHERE
+           root.uuid < dups.uuid
+       )
+    
+    `, params: []},
+    
+  ]
+
+}
+</pre>
+
 ===Как перезапустить?===
 
 Ошибки по ходу разработки -- дело житейское, так что для любого фрагмента процедурного кода крайне желательна возможность многократного повторного исполнения.
