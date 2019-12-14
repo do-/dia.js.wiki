@@ -25,16 +25,16 @@
 
 <pre>
 
-  let res = await this.http_my_rest_svc.response (
+  let rp = await this.http_my_rest_svc.response (
     {path: "/1.1/rest/resource/somePath"},       // дополнительные опции
     this.rq.data                                 // тело запроса
   )
 
-  let res = await this.http_my_rest_svc.response (
+  let rp = await this.http_my_rest_svc.response (
     {path: "/1.1/rest/resource/otherPath"},      // ... а тела нет
   )
 
-  let res = await this.some_soap_svc.response (
+  let soap_response = await this.http_some_soap_svc.response (
     {},                                          // все опции -- в настройках
     this.rq.data                                 // тело запроса
   )
