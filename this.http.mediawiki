@@ -1,3 +1,16 @@
 Аналогично [[this.db]], <code>this.http</code> — не фиксированное имя переменной (в отличие от [[this.user]] и ей подобных), а типовое обозначение [[Ресурсы|ресурса]] определённой природы: HTTP-клиента. Точнее, тонкой обёртки над родным HTTP-клиентом node.js: [https://nodejs.org/dist/latest/docs/api/http.html#http_http_request_options_callback http.request ()].
 
 Класс [https://github.com/do-/dia.js/blob/master/HTTP.js HTTP] предназначен для хранения пакета параметров, переиспользуемых от вызова к вызову <code>http.request ()</code>. Во избежание разночтений, отметим: он не реализует функциональности хранения соединений (connection pooling): эта задача успешно решена стандартным [https://nodejs.org/dist/latest/docs/api/http.html#http_class_http_agent http.Agent].
+
+Что же, собственно, делает объект, позиционируемый как HTTP-клиент в Dia.js? Прежде всего, он хранит переданные при инициализации опции запроса -- поддерживаемые <code>http.request ()</code> и дополнительно ещё опцию <code>url</code>:
+
+  this.pools = {
+    //...        
+      http_smev: new HTTP ({
+        url: this.ws.smev.url,
+        timeout: 100,            // например
+        agent: http.globalAgent, // по умолчанию
+        //...        
+      }),
+    //...        
+  }
