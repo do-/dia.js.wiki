@@ -6,10 +6,14 @@
 
   this.pools = {
     //...        
-      http_smev: new HTTP ({
-        url: this.ws.smev.url,
+      http_some_soap_svc: new HTTP ({
+        url: this.ws.some_soap_svc.url,
         timeout: 100,            // например
         agent: http.globalAgent, // по умолчанию
+        //...        
+      }),
+      http_my_rest_svc: new HTTP ({
+        url: this.ws.my_rest_svc.url,
         //...        
       }),
     //...        
