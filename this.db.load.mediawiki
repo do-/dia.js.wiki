@@ -1,5 +1,7 @@
 Данный метод осуществляет загрузку строк из предоставленного потока в указанную таблицу оператором [https://www.postgresql.org/docs/current/sql-copy.html COPY].
 
+Для его использования необходимо включить в проект модуль [https://www.npmjs.com/package/pg-copy-streams pg-copy-streams].
+
   try {        
     await this.db.load (fs.createReadStream (fn), 'my_table', ['id', 'label'])
   }
