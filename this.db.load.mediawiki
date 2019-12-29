@@ -1,0 +1,8 @@
+Данный метод осуществляет загрузку строк из предоставленного потока в указанную таблицу оператором [https://www.postgresql.org/docs/current/sql-copy.html COPY].
+
+  try {        
+    await this.db.load (fs.createReadStream (fn), 'my_table', ['id', 'label'])
+  }
+  catch (x) {
+    darn (x)
+  }
