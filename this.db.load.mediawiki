@@ -1,10 +1,14 @@
-Данный метод осуществляет загрузку строк из предоставленного потока в указанную таблицу оператором [https://www.postgresql.org/docs/current/sql-copy.html COPY].
+Данный метод осуществляет загрузку строк из предоставленного потока в указанную таблицу оператором [https://www.postgresql.org/docs/current/sql-copy.html <code>COPY ... FROM STDIN</code>].
 
 Для его использования необходимо включить в проект модуль [https://www.npmjs.com/package/pg-copy-streams pg-copy-streams].
 
   try {        
-    await this.db.load (fs.createReadStream (fn), 'my_table', ['id', 'label'])
+    await this.db.load (fs.createReadStream (fn), 'my_table', ['id', 'label'], {ENCODING: 'utf-8', NULL: ''})
   }
   catch (x) {
     darn (x)
   }
+
+Последний параметр представляет собой набор опций для формирования раздела <code>WITH</code>.
+
+Если он не задан, по умолчанию принимается значение <code>{NULL: ''}</code>, то есть текстовый формат с разделителями-символами табуляции и переводом пустых строк в <code>NULL</code>.
