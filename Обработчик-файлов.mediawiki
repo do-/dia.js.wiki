@@ -2,3 +2,16 @@
 
 В частности, в качестве запроса можно рассматривать файл, доступный на чтение и запись текущему процессу node.js. Для этого ядро содержит базовый обработчик [https://github.com/do-/dia.js/blob/master/Content/Handler/File.js File].
 
+Запрос, передаваемый такому обработчику или его наследнику, обязательно должен содержать параметр <code>path</code>: путь к файлу. То есть запуск запроса должен выглядеть примерно так:
+
+<pre>
+	new (require ('./Handler/File')) ({		
+		conf:  this.conf, 
+		rq:    {
+			type: this.rq.type,
+			action: 'process_file',
+			path
+		}, 
+		pools: {db: this.conf.db}		
+	}).run ()			
+</pre>
