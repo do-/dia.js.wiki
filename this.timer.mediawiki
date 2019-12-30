@@ -19,13 +19,13 @@
 
 Как правило, функция <code>todo</code> должна создавать [[Подзапросы|подзапрос]] c [[Обработчики|обработчиком]], наследующим Async, и фиксированным набором параметров. В этом случае вместо кода процедуры можно указать массив из конструктора и аргумента:
 
-  new Timer ({			
-    label: 'organization_imports queue',				
+  new Timer ({
+    label: 'organization_imports queue',
     todo: [Async, {
-      rq: {type: 'organization_imports', action: 'check'},					
-      user:  {uuid: '00000000-0000-0000-0000-000000000000'}, 
-      conf:  this, 
-      pools: {db: this.db2}					
+      rq: {type: 'organization_imports', action: 'check'},
+      user:  {uuid: '00000000-0000-0000-0000-000000000000'},
+      conf:  this,
+      pools: {db: this.db2}
     }]
   })
 
