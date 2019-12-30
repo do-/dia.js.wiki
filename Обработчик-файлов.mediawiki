@@ -5,15 +5,15 @@
 Запрос, передаваемый такому обработчику или его наследнику, обязательно должен содержать параметр <code>path</code>: путь к файлу. То есть запуск запроса должен выглядеть примерно так:
 
 <pre>
-	new (require ('./Handler/File')) ({		
-		conf:  this.conf, 
-		rq:    {
-			type: this.rq.type,
-			action: 'process_file',
-			path
-		}, 
-		pools: {db: this.conf.db}		
-	}).run ()			
+new (require ('./Handler/File')) ({	
+	conf:  this.conf, 
+	rq:    {
+		type: this.rq.type,
+		action: 'process_file',
+		path
+	}, 
+	pools: {db: this.conf.db}		
+}).run ()			
 </pre>
 
 Базовый класс [https://github.com/do-/dia.js/blob/master/Content/Handler/File.js File] отвечает за две вещи:
@@ -23,9 +23,13 @@
 Соответственно, описываемый механизм предназначен для реализации нетранзакционных очередей, где в качестве хранилища сообщений выступает файловая система. Типовой пример процедуры, которая должна запускаться таким обработчиком — массовый импорт данных из указанного файла, путь к которому доступен как <code>this.rq.path</code>:
 
 <pre>
-	do_process_lines_organization_imports: 
-		async function () {
-			await this.db.load (fs.createReadStream (this.rq.path), 'my_table', ['id', 'label'])
-		}
+do_process_lines_organization_imports: 
+	async function () {
+		await this.db.load (
+			fs.createReadStream (this.rq.path), 
+			'my_table', 
+			['id', 'label'],
+		)
 	}
+}
 </pre>
