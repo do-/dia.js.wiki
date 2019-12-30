@@ -15,3 +15,7 @@
 		pools: {db: this.conf.db}		
 	}).run ()			
 </pre>
+
+Базовый класс [https://github.com/do-/dia.js/blob/master/Content/Handler/File.js File] отвечает за две вещи:
+* процедура будет исполнена только при наличии файла;
+* по окончании файл будет удалён.
