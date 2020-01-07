@@ -19,8 +19,10 @@
 * какие наложить фильтры:
 
  [
-  part1, // например: {"t1 (f11 AS label, f12) AS a1" : {'ff11 BETWEEN ? AND ?': [v11, v12], ff12: v22}}
-  part2, // например: {"t2 AS a2 ON a1.id=a2.id"      : {ff21: null}}
+  part1, // например: {"t1 (f11 AS label, f12) AS a1" : 
+         //   {'ff11 BETWEEN ? AND ?': [v11, v12], ff12: v22}}
+  part2, // например: {"t2 AS a2 ON a1.id=a2.id": 
+         //   {ff21: null}}
   ...
   partN  // например, просто: 'tN'
  ],
@@ -111,7 +113,8 @@
 
 Как и в SQL, для таблиц запроса можно указать псевдонимы, воспользовавшись ключевым словом <code> AS </code> (в отличие от SQL, здесь <code> AS </code> для псевдонимов обязательно):
 
- this.db.add_all_cnt ({}, [{users: filter}, 'roles AS role']) // ... FROM users LEFT JOIN roles AS role ON ...
+ this.db.add_all_cnt ({}, [{users: filter}, 'roles AS role']) 
+    // ... FROM users LEFT JOIN roles AS role ON ...
 
 Строго говоря, псевдоним указывается всегда — просто по умолчанию он совпадает с именем таблицы. 
 
@@ -121,7 +124,8 @@
 
 Поля, которые необходимо извлечь в данной части, перечисляются в скобках после имени таблицы. Для каждого из них можно указать псевдоним, по аналогии с таблицей:
 
- {'vw_ssh_command_items(host, src AS label)': ...} // SELECT host, src AS label ...
+ {'vw_ssh_command_items(host, src AS label)': ...} 
+    // SELECT host, src AS label ...
 
 Если скобок нет, автоматически подставляется <code>(*)</code> и выбираются все поля, правда в сгенерированном SQL каждое из них будет упомянуто явно — список берётся из [[Модель|модели]].
 
@@ -130,13 +134,13 @@
 Чтобы полностью подавить показ полей из данной части (что имеет смысл в основном для связных таблиц типа "многие-ко-многим"), необходимо явно указать пустой список:
 
 <pre>
-        user.opt = await this.db.fold ([
-            {'user_options()': {
-                is_on: 1,
-                id_user: user.uuid
-            }},
-            'voc_user_options(name)'
-        ], (i, d) => {d [i ['voc_user_options.name']] = 1}, {})
+    user.opt = await this.db.fold ([
+        {'user_options()': {
+            is_on: 1,
+            id_user: user.uuid
+        }},
+        'voc_user_options(name)'
+    ], (i, d) => {d [i ['voc_user_options.name']] = 1}, {})
 </pre>
 
 === Имена полей в выборке ===
@@ -191,10 +195,12 @@
 А для выражений, оканчивающихся на <code>IN</code>, константы следует задавать (непустым) списком -- тогда будет сгенерировано необходимое выражение с переменными:
 
  {
-   'id_status IN': [10, 20],          // {sql: '...id_status IN (?,?)', params: [10, 20]}
+    'id_status IN': [10, 20],          
+      // {sql: '...id_status IN (?,?)', params: [10, 20]}
  }
  {
-   'id_type NOT IN': ['A', 'B', 'C'], // {sql: '...id_type NOT IN (?,?,?)', params: ['A', 'B', 'C']} 
+    'id_type NOT IN': ['A', 'B', 'C'], 
+      // {sql: '...id_type NOT IN (?,?,?)', params: ['A', 'B', 'C']} 
  }
 
 Самый популярный оператор сравнения — равенство (<code>=</code>). Его также можно не указывать, что сводит фильтр по фиксированному значению к паре "имя поля-константа":
@@ -220,7 +226,7 @@
  {
    'dt_from <>' : null,      // dt_from IS NOT NULL
     dt_to       : null,      // dt_to IS NULL
-    id_status   : undefined  // фильтр по id_status не будет сгенерирован
+    id_status   : undefined  // фильтра по id_status не будет
     ...
  }
 
@@ -251,10 +257,12 @@
 На этот случай в <code>this.db.query</code> предусмотрен "синтаксический подсластитель": возможность приписать <code>%</code> не к значению, а к переменной, то есть в текстовый шаблон фрагмента запроса. Эти символы будут вычищены из SQL, но добавлены к значениям параметров:
 
  {
-   'inn   LIKE ?%' :  77,      // {sql: '...inn   LIKE ?', params: ['77%']}
+    'inn   LIKE ?%' :  77,      
+      // {sql: '...inn   LIKE ?', params: ['77%']}
  }
  {
-   'label LIKE %?%': 'dia',    // {sql: '...label LIKE ?', params: ['%dia%']}
+    'label LIKE %?%': 'dia',    
+      // {sql: '...label LIKE ?', params: ['%dia%']}
  }
 
 В принципе данный механизм не привязан к ключевому слову <code>LIKE</code> и будет работать в любых ситуациях, когда со знаком вопроса соседствуют проценты. Это может иметь смысл для расширений различных диалектов SQL: например, <code>ILIKE</code> в PostgreSQL.
@@ -331,22 +339,22 @@
 
 При необходимости (что случается довольно редко) условие, которое должно фигурировать после <code>JOIN ... ON</code>, можно привести дословно:
 <pre>
-        return this.db.add ({}, [
-            {'users(uuid, label, uuid AS id)': {
-                'login <>' : null,
-                'uuid  <>' : this.user.uuid,
-                is_deleted : 0,
-                ORDER      : 'label',
-            }},
-            {'user_users AS user_user ON user_user.id_user_ref = users.uuid': {
-                is_on: 1,
-                id_user: this.user.uuid,
-            }}
-        ])
-        
-        SELECT ... FROM users 
-          LEFT JOIN user_users AS user_user 
-            ON user_user.id_user_ref = users.uuid
+return this.db.add ({}, [
+    {'users(uuid, label, uuid AS id)': {
+        'login <>' : null,
+        'uuid  <>' : this.user.uuid,
+        is_deleted : 0,
+        ORDER      : 'label',
+    }},
+    {'user_users AS user_user ON user_user.id_user_ref = users.uuid': {
+        is_on: 1,
+        id_user: this.user.uuid,
+    }}
+])
+
+SELECT ... FROM users 
+  LEFT JOIN user_users AS user_user 
+    ON user_user.id_user_ref = users.uuid
 </pre>
 
 Признак того, что условие приведено полностью — наличие знака <code>=</code> в ключе объекта, представляющего вторую часть. В этом случае <code>this.db.query</code> не пытается вычислить условие, а копирует его как есть.
@@ -370,8 +378,11 @@
 
 Нередки случаи, когда для заданного множества таблиц <code>JOIN</code> вообще однозначно вычисляется без явного указания чего-либо: просто на основе анализа набора полей-ссылок.
 
+<pre>
  this.db.add_all_cnt ({}, [{users: filter}, 'roles AS role'])
 
  SELECT * FROM users
   LEFT JOIN roles 
-   ON users.id_role = roles.id — потому что других ссылок на roles нет
+   ON users.id_role = roles.id 
+     // потому что других ссылок на roles нет
+</pre>
