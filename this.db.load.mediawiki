@@ -3,7 +3,12 @@
 Для его использования необходимо включить в проект модуль [https://www.npmjs.com/package/pg-copy-streams pg-copy-streams].
 
   try {        
-    await this.db.load (fs.createReadStream (fn), 'my_table', ['id', 'label'], {ENCODING: 'utf-8', NULL: ''})
+    await this.db.load (
+      fs.createReadStream (fn), 
+      'my_table', 
+      ['id', 'label'], 
+      {ENCODING: 'utf-8', NULL: ''}
+    )
   }
   catch (x) {
     darn (x)
