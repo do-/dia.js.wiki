@@ -15,7 +15,10 @@
    },
  })
 
- // data.roles    = [{id: 1, label: 'admin'}, ...]      // SELECT id, label FROM roles ORDER BY label
- // data.voc_orgs = [{uuid: '...', label: '...'}, ...]  // SELECT id, label_full AS label FROM roles ORDER BY orgn
+ // data.roles    = [{id: 1, label: 'admin'}, ...]      
+   // SELECT id, label FROM roles ORDER BY label
+
+ // data.voc_orgs = [{uuid: '...', label: '...'}, ...]  
+   // SELECT id, label_full AS label FROM roles ORDER BY orgn
  
 </pre>
