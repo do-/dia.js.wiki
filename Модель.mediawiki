@@ -300,6 +300,23 @@ Dia-приложение, подключённое к реляционной Б�
     }	
   }
 
+Программный код триггеров генерируется Dia.js в зависимости от СУБД (правда, на момент написания этой строки поддерживается лишь PostgreSQL), но формирование сообщений вынесено в методы модели:
+
+    trg_check_column_value_max_date (col, table)
+    trg_check_column_value_max_num (col, table)
+    trg_check_column_value_min_date (col, table)
+    trg_check_column_value_min_length (col, table) 
+    trg_check_column_value_min_num (col, table) 
+    trg_check_column_value_pattern (col, table)
+
+например:
+
+    trg_check_column_value_min_num (col, table) {    
+    	return `Значение поля "${col.REMARK}" не может быть менее ${col.MIN}`    
+    }
+
+Таким образом, если стандартные тексты не подходят для конкретного приложения, их несложно переопределить в местном потомке Model: в том числе, сделать специфическими для отдельных таблиц.
+
 =Описание VIEWs=
 
 SQL VIEWs -- объекты, внешне весьма сходные с таблицами, однако лишённые физических параметров хранения и базирующиеся на запросах типа SELECT.
