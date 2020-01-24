@@ -23,6 +23,12 @@
 
 Если задан <code>url</code>, он определяет <code>protocol</code>, <code>hostname</code>, <code>port</code> и <code>path</code>. Любую из этих и прочих опций можно переопределять при выполнении запроса. Предполагается, что в основном это должен быть только <code>path</code>.
 
+=Большие файлы: метод responseStream=
+
+Для получения с HTTP-ответов неограниченной длины, требующими поточной обработки, предназначен асинхронный метод <code>responseStream</code>.
+
+Он возвращает тот же самый объект типа [https://nodejs.org/dist/latest/docs/api/http.html#http_class_http_incomingmessage http.IncomingMessage], который можно получить стандартным  [https://nodejs.org/dist/latest/docs/api/http.html#http_http_request_options_callback http.request].
+
 =SOAP/REST-JSON: метод response=
 
 Для работы как с SOAP-, так и с RESTful-сервисами, возвращающими документы JSON, и вообще с любыми генераторами HTTP-ответов <u>ограниченной длины</u> (то есть пригодных для размещения в памяти без риска её переполнения) предназначен асинхронный метод <code>response</code>.
@@ -56,5 +62,4 @@
 
 Любую из упомянутых опций для конкретного запроса можно переопределить явно.
 
-=Большие файлы: метод responseStream=
 
