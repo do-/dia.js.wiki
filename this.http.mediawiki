@@ -37,7 +37,7 @@
 * при получении ответа с заголовком <code>location</code> производится переход по указанному адресу (возможно, несколько раз), а на выход выдаётся тело последнего ответа в цепочке.
 
 Пример:
-<code>
+<pre>
 let os = fs.createWriteStream (tmpfn)
 
 try {
@@ -57,7 +57,7 @@ try {
 finally {
   os.close ()
 }
-</code>
+</pre>
 
 =SOAP/REST-JSON: метод response=
 
