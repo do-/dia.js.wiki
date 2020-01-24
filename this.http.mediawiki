@@ -36,6 +36,29 @@
 * в зависимости от опции <code>protocol</code> (в том числе вычисленной по <code>url</code>) подставляется библиотека [https://nodejs.org/dist/latest/docs/api/http.html http] или [https://nodejs.org/dist/latest/docs/api/https.html https] (интересно: в API node.js за этот выбор отвечает не платформа, а приложение);
 * при получении ответа с заголовком <code>location</code> производится переход по указанному адресу (возможно, несколько раз), а на выход выдаётся тело последнего ответа в цепочке.
 
+Пример:
+<code>
+let os = fs.createWriteStream (tmpfn)
+
+try {
+
+  let rp = await this.http.responseStream ({path: "/some/huge/file.zip"})
+
+  let meter = require ('progress-stream') ({rp.headers ['content-length'], time: 5000}, async p => {
+    let {percentage, eta} = p
+    await this.fork ({action: 'update'}, {data: {percentage, eta}})
+  })
+
+  await new Promise ((ok, fail) => {
+    rp.on ('end', ok).pipe (meter).pipe (os)
+  })
+  
+}
+finally {
+  os.close ()
+}
+</code>
+
 =SOAP/REST-JSON: метод response=
 
 Для работы как с SOAP-, так и с RESTful-сервисами, возвращающими документы JSON, и вообще с любыми генераторами HTTP-ответов <u>ограниченной длины</u> (то есть пригодных для размещения в памяти без риска её переполнения) предназначен асинхронный метод <code>response</code>.
