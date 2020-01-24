@@ -36,15 +36,16 @@
 * в зависимости от опции <code>protocol</code> (в том числе вычисленной по <code>url</code>) подставляется библиотека [https://nodejs.org/dist/latest/docs/api/http.html http] или [https://nodejs.org/dist/latest/docs/api/https.html https] (интересно: в API node.js за этот выбор отвечает не платформа, а приложение);
 * при получении ответа с заголовком <code>location</code> производится переход по указанному адресу (возможно, несколько раз), а на выход выдаётся тело последнего ответа в цепочке.
 
-Пример:
+В следующем примере показано, как реализовать скачивание файла неограниченной длины с отслеживанием процесса посредством [https://www.npmjs.com/package/progress-stream progress-stream]:
 <pre>
 let os = fs.createWriteStream (tmpfn)
 
 try {
 
-  let rp = await this.http.responseStream ({path: "/some/huge/file.zip"})
+  let rp  = await this.http.responseStream ({path: "/some/huge/file.zip"})
+  let len = rp.headers ['content-length']
 
-  let meter = require ('progress-stream') ({rp.headers ['content-length'], time: 5000}, async p => {
+  let meter = require ('progress-stream') ({len, time: 5000}, async p => {
     let {percentage, eta} = p
     await this.fork ({action: 'update'}, {data: {percentage, eta}})
   })
