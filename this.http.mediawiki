@@ -43,6 +43,7 @@ let os = fs.createWriteStream (tmpfn)
 try {
 
   let rp  = await this.http.responseStream ({path: "/some/huge/file.zip"})
+
   let len = rp.headers ['content-length']
 
   let meter = require ('progress-stream') ({len, time: 5000}, async p => {
@@ -64,7 +65,14 @@ finally {
 
 Для работы как с SOAP-, так и с RESTful-сервисами, возвращающими документы JSON, и вообще с любыми генераторами HTTP-ответов <u>ограниченной длины</u> (то есть пригодных для размещения в памяти без риска её переполнения) предназначен асинхронный метод <code>response</code>.
 
-Он либо возвращает тело HTTP запроса, либо генерирует исключение: в том числе для ответов с кодом, отличным от <code>200 OK</code>.
+Его реализация сводится к:
+* вызову <code>responseStream</code>;
+* чтению тела ответа в строку;
+* возврату:
+** для ответа с кодом 200 OK — самой строки в качестве ответа;
+** в прочих ситуациях — ошибки с полями 
+*** <code>code</code> — код ответа;
+*** <code>body</code> — его тело в виде строки.
 
 <pre>
 
