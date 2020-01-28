@@ -72,3 +72,7 @@
  "db": {
    "_connectionString": "sqlite3://../db/test.db"
  },
+
+===ClickHouse===
+
+[https://clickhouse.yandex/ Yandex ClickHouse] — весьма специфическая СУБД, предназначенная в основном для хранения структурированных log-файлов. Там не только не поддерживаются транзакции, но вообще нет операторов UPDATE и DELETE (зато INSERT подразумевается пакетным). SELECT вроде бы есть, но с ним надо обращаться [https://clickhouse.yandex/docs/en/#key-properties-of-the-olap-scenario очень осторожно]. А ещё там нет индексов, кроме первичных ключей.
