@@ -1,6 +1,4 @@
-Данный метод осуществляет загрузку строк из предоставленного потока в указанную таблицу оператором [https://www.postgresql.org/docs/current/sql-copy.html <code>COPY ... FROM STDIN</code>].
-
-Для его использования необходимо включить в проект модуль [https://www.npmjs.com/package/pg-copy-streams pg-copy-streams].
+Данный метод осуществляет загрузку строк в указанную таблицу из предоставленного потока текстовых строк с разделителями <code>\t</code>.
 
   try {        
     await this.db.load (
@@ -14,6 +12,10 @@
     darn (x)
   }
 
-Последний параметр представляет собой набор опций для формирования раздела <code>WITH</code>.
+=PostgreSQL=
+
+Для PostgreSQL данный вызов транслируется в оператор [https://www.postgresql.org/docs/current/sql-copy.html <code>COPY ... FROM STDIN</code>], где раздел <code>WITH</code> формируется из последнего параметра.
 
 Если он не задан, по умолчанию принимается значение <code>{NULL: ''}</code>, то есть текстовый формат с разделителями-символами табуляции и переводом пустых строк в <code>NULL</code>.
+
+Для использования данного метода необходимо включить в проект модуль [https://www.npmjs.com/package/pg-copy-streams pg-copy-streams].
