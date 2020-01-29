@@ -25,12 +25,20 @@
 
 =Большие файлы: метод responseStream=
 
-Для получения с HTTP-ответов неограниченной длины, требующими поточной обработки, предназначен асинхронный метод <code>responseStream</code>.
+Для получения с HTTP-ответов неограниченной длины, требующих поточной обработки, предназначен асинхронный метод 
 
-Он возвращает тот же самый объект типа [https://nodejs.org/dist/latest/docs/api/http.html#http_class_http_incomingmessage http.IncomingMessage], который можно получить стандартным  [https://nodejs.org/dist/latest/docs/api/http.html#http_http_request_options_callback http.request]. То есть, помимо возможности читать и перенаправлять его как [https://nodejs.org/dist/latest/docs/api/stream.html#stream_class_stream_readable stream.Readable], у этого объекта можно  работать с полями <code>statusCode</code>, <code>headers</code> и т. п.
+ response_promise = responseStream (options, body)
+
+Он принимает на вход 2 параметра:
+* <code>options</code> (обязательный) — набор опций, переопределяемых по отношению к конфигурации (<code>path</code> и т. п.)
+* <code>body</code> (необязательный) — тело запроса:
+** либо строка;
+** либо экземпляр [https://nodejs.org/docs/latest/api/stream.html#stream_class_stream_readable stream.Readable].
+
+На выходе — Promise, возвращающий тот же объект типа [https://nodejs.org/dist/latest/docs/api/http.html#http_class_http_incomingmessage http.IncomingMessage], который можно получить стандартным  [https://nodejs.org/dist/latest/docs/api/http.html#http_http_request_options_callback http.request]. То есть, помимо возможности читать и перенаправлять его как [https://nodejs.org/dist/latest/docs/api/stream.html#stream_class_stream_readable stream.Readable], у этого объекта можно  работать с полями <code>statusCode</code>, <code>headers</code> и т. п.
 
 Отличия от стандартного API node.js следующие:
-* поток доступен не внутри callback-функции, а на выходе асинхронного метода;
+* выходной поток доступен не внутри callback-функции, а на выходе асинхронного метода;
 * для него установлен обработчик события <code>error</code> — так, что при вызове <code>this.http.responseStream</code> внутри try-блока будет сгенерировано исключение, попадущее в соответствующий catch-блок;
 * часть параметров берется из конфигурации (см. выше);
 * в зависимости от опции <code>protocol</code> (в том числе вычисленной по <code>url</code>) подставляется библиотека [https://nodejs.org/dist/latest/docs/api/http.html http] или [https://nodejs.org/dist/latest/docs/api/https.html https] (интересно: в API node.js за этот выбор отвечает не платформа, а приложение);
