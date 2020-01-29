@@ -19,3 +19,9 @@
 Если он не задан, по умолчанию принимается значение <code>{NULL: ''}</code>, то есть текстовый формат с разделителями-символами табуляции и переводом пустых строк в <code>NULL</code>.
 
 Для использования данного метода необходимо включить в проект модуль [https://www.npmjs.com/package/pg-copy-streams pg-copy-streams].
+
+=ClickHouse=
+
+В ClickHouse массовый пакетный ввод является основной предусмотренной операцией изменения данных, так что используется базовый [https://clickhouse.yandex/docs/ru/query_language/insert_into/ INSERT]. Более того, для этой СУБД [[this.db.insert]] реализован через внутренний вызов this.db.load.
+
+На момент написания этого текста 4-й параметр (опции) никак не используется, а единственный поддерживаемый формат строк —  [https://clickhouse.yandex/docs/ru/interfaces/formats/#tabseparated TSV].
