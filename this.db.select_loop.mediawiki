@@ -10,3 +10,9 @@
     (i, idx) => {idx [i.id] = i},
     {}
   )
+
+В зависимости от драйвера БД данный метод является обёрткой:
+* либо над [[this.db.select_stream]]:
+** для PostgreSQL при наличии <code>pg-query-stream</code>
+** для Clickhouse
+* либо над [[this.db.select_all]].
