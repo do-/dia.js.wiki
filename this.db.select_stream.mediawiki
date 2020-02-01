@@ -1,0 +1,19 @@
+Вызов
+
+ this.db.select_stream (sql, params, options)
+
+извлекает выборку по заданному запросу <code>sql</code> с параметрами <code>params</code> в виде [https://nodejs.org/docs/latest/api/stream.html#stream_class_stream_readable потока] объектов, соответствующих записям. Объект <code>options</code> может использоваться для установки <code>highWaterMark</code> и прочих опций потока.
+
+Реализовано для PostgreSQL (требует установки <code>pg-query-stream</code>) и для Clickhouse.
+
+Пример: перекачка выборки из БД <code>this.db</code> в <code>this.db_dw</code> в потоковом режиме через ограниченный буфер с преобразованием каждой записи <code>r</code>:
+
+  await this.db_dw.insert (table, 
+    (await this.db.select_stream (sql, params)).pipe (
+      new Transform ({objectMode: true, transform (r, e, cb) {
+        // ...r...
+        this.push (r)
+        cb ()
+      }})
+    )
+  )
