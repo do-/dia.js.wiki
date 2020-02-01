@@ -48,10 +48,12 @@
 
  cd my_project_directory/back
  npm i pg
-
-Если будет использоваться [[this.db.load]], то необходимо подключить ещё один модуль:
-
+ npm i pg-query-stream
  npm i pg-copy-streams
+
+Последние две строки не обязательны, но рекомендуются:
+* <code>pg-query-stream</code> -- для исполнения [[this.db.select_loop]] и [[this.db.fold]] в поточном режиме, с гарантией от переполнения памяти;
+* <code>pg-copy-streams</code> -- на случай использования [[this.db.load]].
 
 После этого можно прописать в [[Конфигурация|конфигурации]]
 
