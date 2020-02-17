@@ -9,3 +9,21 @@
 
 * параметры запроса обработчик разбирает и предоставляет в виде переменной <code>this.rq</code>;
 * результат или ошибку на выходе процедуры он перехватывает и оформляет [https://github.com/do-/elu_dia_docs/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B9-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%BE%D0%B2 стандартным] образом.
+
+  get_item_of_...:
+    async function () {
+      let data = await this.db.get ({this.module.table: this.rq.id})
+      //...
+      return data
+    },
+
+Если ответ имеет существенную длину, но допускает последовательное формирование, процедура может вернуть stream.Readable — он будет переправлен клиенту через буфер ограниченной величины.
+
+В данном случае возникает редкая необходимость использовать <code>this.http.response</code>: для установки заголовков. Впрочем, если речь идёт только о заголовках <code>Content-Disposition</code> и <code>Content-Size</code> для скачивания файла — можно (и желательно) воспользоваться методом <code>set_download_headers</code>
+
+  get_file_body_of_...:
+    async function () {
+      let {path, file_name, file_size} = await this.db.get ({in_bic: this.rq.id})        
+      this.set_download_headers (file_name, file_size)
+      return fs.createReadStream (path)
+    },
