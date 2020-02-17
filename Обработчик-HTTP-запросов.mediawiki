@@ -5,6 +5,7 @@
 * <code>this.http.request</code> — входящий [https://nodejs.org/dist/latest/docs/api/http.html#http_class_http_clientrequest http.ClientRequest];
 * <code>this.http.response</code> — формируемый [https://nodejs.org/dist/latest/docs/api/http.html#http_class_http_serverresponse http.ServerResponse].
 
-В норме использовать их не следует, поскольку:
+В норме использовать их напрямую не следует, поскольку:
+
 * параметры запроса обработчик разбирает и предоставляет в виде переменной <code>this.rq</code>;
-* результат или ошибку на выходе процедуры он перехватывает и оформляет необходимым образом.
+* результат или ошибку на выходе процедуры он перехватывает и оформляет [https://github.com/do-/elu_dia_docs/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B9-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%BE%D0%B2 стандартным] образом.
