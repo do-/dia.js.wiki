@@ -306,11 +306,11 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
 
 Ей не передаётся каких-либо параметров, но:
 * в качестве <code>this<code> ей доступен объект-описание текущей таблицы;
-* <code>this.model<code> -- модели в целом;
-* <code>this.model.tables<code> -- реестр всех таблиц модели;
-* <code>this.model.tables [some_other_table_name]<code> -- описание произвольной таблицы в той же модели.
+* <code>this.model</code> -- модели в целом;
+* <code>this.model.tables</code> -- реестр всех таблиц модели;
+* <code>this.model.tables [some_other_table_name]</code> -- описание произвольной таблицы в той же модели.
 
-Поскольку используется установка <code>this<code> посредством [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call <code>call<code>], здесь нельзя применять &lambda;-выражения; необходимо использовать ключевое слово <code>function<code>.
+Поскольку используется установка <code>this</code> посредством [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call <code>call</code>], здесь нельзя применять &lambda;-выражения; необходимо использовать ключевое слово <code>function</code>.
 
   triggers : {
     before_insert_update : function () {
