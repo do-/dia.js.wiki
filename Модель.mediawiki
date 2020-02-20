@@ -265,6 +265,7 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
 
 Если текст триггера (за вычетом пробельных символов) начинается со слова <code>DECLARE</code>, он используется как есть.
 
+ triggers : {
   after_insert : `      
     DECLARE
       is_customer   int;
@@ -286,15 +287,30 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
       ;
       //...
     END
-   `
-В противном случае текст обрамляется скобками <code>BEGIN ... END;</code>.
+   `,
+  // ...
+ }
+В противном случае текст обрамляется скобками <code>BEGIN ... END;</code>:
 
+ triggers : {
   before_insert: `
     SELECT value INTO NEW.url FROM sys_vw_settings WHERE name = 'bic.url';
     RETURN NEW;
   `,
+  // ...
+ }
 
 ===Генерация кода ===
+
+В качестве значения триггера может быть указан не готовый текст, а генерирующая его (синхронная) функция.
+
+Ей не передаётся каких-либо параметров, но:
+* в качестве <code>this<code> ей доступен объект-описание текущей таблицы;
+* <code>this.model<code> -- модели в целом;
+* <code>this.model.tables<code> -- реестр всех таблиц модели;
+* <code>this.model.tables [some_other_table_name]<code> -- описание произвольной таблицы в той же модели.
+
+Поскольку используется установка <code>this<code> посредством [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call <code>call<code>], здесь нельзя применять &lambda;-выражения; необходимо использовать ключевое слово <code>function<code>.
 
   triggers : {
     before_insert_update : function () {
