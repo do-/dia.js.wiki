@@ -263,6 +263,39 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
 
 Набор триггеров в описании таблицы имеет предсказуемое название и представляет собой js-объект, где ключами являются специально составленные имена (фаза_событие1_..._событиеN), а значениями -- исходные тексты соответствующих блоков:
 
+Если текст триггера (за вычетом пробельных символов) начинается со слова <code>DECLARE</code>, он используется как есть.
+
+  after_insert : `      
+    DECLARE
+      is_customer   int;
+      is_contractor int;
+      org_id_voc_insp_subject_kind int;
+    BEGIN        
+      SELECT 
+        is_good_as_gov_customer
+        , is_good_as_gov_contractor
+        , id_voc_insp_subject_kind
+      INTO 
+        is_customer
+        , is_contractor
+        , org_id_voc_insp_subject_kind
+      FROM 
+        organizations 
+      WHERE 
+        uuid = NEW.uuid_organization
+      ;
+      //...
+    END
+   `
+В противном случае текст обрамляется скобками <code>BEGIN ... END;</code>.
+
+  before_insert: `
+    SELECT value INTO NEW.url FROM sys_vw_settings WHERE name = 'bic.url';
+    RETURN NEW;
+  `,
+
+===Генерация кода ===
+
   triggers : {
     before_insert_update : function () {
       return this.model.trg_check_column_values (this) + 'RETURN NEW;'
@@ -272,11 +305,7 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
 
 Данный пример взят из типового приложения, функция-генератор кода <code>trg_check_column_values</code> определена на уровне [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/lib/Model.js модели] в целом.
 
-Если текст триггера (за вычетом пробельных символов) начинается со слова <code>DECLARE</code>, он используется как есть.
-
-В противном случае текст обрамляется скобками <code>BEGIN ... END;</code>.
-
-===VALIDATE===
+===Псевдокомментарий /*+ VALIDATE */===
 
 Текст триггерной процедуры сканируется на наличие псевдокомментариев <code>VALIDATE</code>. Например, вместо строк
 
