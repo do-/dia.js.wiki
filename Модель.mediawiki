@@ -203,9 +203,11 @@ Dia-приложение, подключённое к реляционной Б�
 Остальные (вторичные) ключи описываются в разделе <code>keys</code>:
 
  keys : {
-  label   : 'label',
-  id_task : 'id_task,is_author',
-  id_user : 'UNIQUE (id_user,id_voc_user_option)',
+  label      : 'label',
+  id_task    : 'id_task,is_author',
+  id_user    : 'UNIQUE (id_user,id_voc_user_option)',
+  to_archive : "(_ts_created) WHERE _is_to_archive = '1'",
+  login      : " UNIQUE (login) WHERE is_deleted = '0'",
  },
 
 ==Данные==
