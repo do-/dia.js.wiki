@@ -211,28 +211,30 @@ Dia-приложение, подключённое к реляционной Б�
 <pre>
  keys : {
 
-  label      : 'label',
+  label      : "label",
     // просто индекс, для ORDER BY и поискам кроме LIKE '%...'
 
-  id_task    : 'id_task,is_author',
+  id_task    : "id_task,is_author",
     // то же самое, по двум полям
 
   to_archive : "(_ts_created) WHERE _is_to_archive = '1'",
     // индекс по подмножеству таблицы
 
-  id_user    : 'UNIQUE (id_user,id_voc_user_option)',
+  id_user    : "UNIQUE (id_user,id_voc_user_option)",
     // уникальный индекс (обычный)
 
-  login      : " UNIQUE (login) WHERE is_deleted = '0'",
+  login      : "UNIQUE (login) WHERE is_deleted = '0'",
     // уникальный индекс по подмножеству таблицы
     // для предотвращения дублей только среди актуальных записей
 
-  label_tri  : 'USING gin (label gin_trgm_ops)',
+  label_tri  : "USING gin (label gin_trgm_ops)",
     // GIN-индекс для [I]LIKE и прочего текстового поиска
     // доступен только для PostgreSQL
 
  },
 </pre>
+
+Если строка описания содержит скобки, она подставляется в <code>CREATE INDEX ... ON ...</code> как есть, в противном случае (когда представляет собой имя индексируемого поля или список таких имён) -- заключается в скобки автоматически.
 
 ==Данные==
 
