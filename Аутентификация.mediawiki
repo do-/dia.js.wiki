@@ -66,6 +66,43 @@
 * <code>MapTimer</code> доступен всегда, но непригоден для масштабируемых решений;
 * <code>Memcached</code> и <code>Redis</code> реализуют централизованное хранение сессий, заведённых в разных адресных пространствах, но, разумеется, требуют установки и настройки дополнительного ПО.
 
+В коде одного приложения можно допустить использование любого из перечисленных хранилищ сессий в зависимости от настройки среды. Для этого при чтении [[Конфигурация|конфигурации]] следует предусмотреть создание соответствующего [[ресурс]]а:
+
+<pre>
+  constructor () {
+    let pools = this.pools = {
+      sessions: this.setup_sessions (),
+      //...
+    },
+  }
+</pre>
+
+где
+
+<pre>
+  setup_sessions () {    	
+
+    let s = this.auth.sessions    	
+    let ttl = s.timeout * 60000
+    	
+    let {redis} = s; if (redis) return new (require ('./Ext/Dia/Cache/Redis.js')) ({
+      ttl,
+      redis
+    })
+        
+    let {memcached} = s; if (memcached) return new (require ('./Ext/Dia/Cache/Memcached.js')) ({
+      ttl,
+      memcached
+    })
+
+    return new (require ('./Ext/Dia/Cache/MapTimer.js')) ({
+      ttl,
+      name: 'session',
+    })
+
+  }
+</pre>
+
 ==Идентификатор в виде УЗ с подписью: JWTCookieSession==
 
 Согласно [https://tools.ietf.org/html/rfc7519 RFC 7519], JSON Web Token предназначен для передачи в URL или в HTTP-заголовке <code>Authorization</code>.
