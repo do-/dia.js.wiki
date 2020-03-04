@@ -112,6 +112,14 @@
   }
 </pre>
 
+с тем, чтобы порождать объекты данного типа в обработчике местном [[обработчик]]е HTTP-запросов:
+
+<pre>
+  get_session () {
+    return new Session (this, this.conf.auth.sessions)
+  }
+</pre>
+
 ==Идентификатор в виде УЗ с подписью: JWTCookieSession==
 
 Согласно [https://tools.ietf.org/html/rfc7519 RFC 7519], JSON Web Token предназначен для передачи в URL или в HTTP-заголовке <code>Authorization</code>.
