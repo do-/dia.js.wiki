@@ -56,7 +56,7 @@
 
 ==Хранимые сессии с синтетическими id: CachedCookieSession==
 
-В Dia.js реализованы три класса для хранения записей в течение фиксированного времени:
+В Dia.js реализованы три класса для хранения сессий на стороне сервера:
 * [https://github.com/do-/dia.js/blob/master/Cache/MapTimer.js MapTimer] — кэш в памяти, использующий стандартные таймеры javaScript;
 * [https://github.com/do-/dia.js/blob/master/Cache/Memcached.js Memcached] — переходник к драйверу [https://www.memcached.org/ одноимённого] ПО;
 * [https://github.com/do-/dia.js/blob/master/Cache/Redis.js Redis] — соответственно, адаптер для [https://www.redis.io/ Redis].
