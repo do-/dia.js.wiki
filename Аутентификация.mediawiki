@@ -85,21 +85,30 @@
     let s = this.auth.sessions    	
     let ttl = s.timeout * 60000
     	
-    let {redis} = s; if (redis) return new (require ('./Ext/Dia/Cache/Redis.js')) ({
-      ttl,
-      redis
-    })
+    let {redis} = s; if (redis) return 
+      new (require ('./Ext/Dia/Cache/Redis.js')) 
+        ({ttl, redis})
         
-    let {memcached} = s; if (memcached) return new (require ('./Ext/Dia/Cache/Memcached.js')) ({
-      ttl,
-      memcached
-    })
+    let {memcached} = s; if (memcached) return 
+      new (require ('./Ext/Dia/Cache/Memcached.js')) 
+        ({ttl, memcached})
 
-    return new (require ('./Ext/Dia/Cache/MapTimer.js')) ({
-      ttl,
-      name: 'session',
-    })
+    return 
+      new (require ('./Ext/Dia/Cache/MapTimer.js')) 
+        ({ttl, name: 'session'})
 
+  }
+</pre>
+
+Далее желательно определить в приложении класс-потомок <code>CachedCookieSession</code>, использующий местный ресурс:
+
+<pre>
+  module.exports = class extends 
+    require ('../../../Ext/Dia/Content/Handler/HTTP/Session/CachedCookieSession.js') {
+    constructor (h, o = {}) {
+	o.sessions = h.conf.pools.sessions
+	super (h, o)
+    }
   }
 </pre>
 
