@@ -21,6 +21,12 @@
 
 ==Ограничение времени исполнения==
 
+API обработчика содержит метод <code>get_ttl</code>, возвращающий максимальное количество миллисекунд, которое может быть потрачено на исполнение метода.
+
+В базовом [https://github.com/do-/dia.js/blob/master/Content/Handler.js Handler] это константа <code>0</code>, что означает сколь угодно долгое ожидание.
+
+В классе [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP.js HTTP], предке обработчиков AJAX-запросов, <code>get_ttl</code> возвращает <code>10000</code>, то есть ни один запрос от Web UI не должен ожидать ответа долее 10 секунд.
+
 =Обработчики ядра=
 
 Классы всех обработчиков в приложениях на базе Dia.js восходят к общему предку [https://github.com/do-/dia.js/blob/master/Content/Handler.js Handler], в том числе:
