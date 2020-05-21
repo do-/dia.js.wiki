@@ -19,6 +19,6 @@
    // SELECT id, label FROM roles ORDER BY label
 
  // data.voc_orgs = [{uuid: '...', label: '...'}, ...]  
-   // SELECT id, label_full AS label FROM roles ORDER BY orgn
+   // SELECT id, label_full AS label FROM voc_orgs ORDER BY orgn
  
 </pre>
