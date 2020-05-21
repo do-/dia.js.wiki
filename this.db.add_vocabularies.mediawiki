@@ -12,13 +12,14 @@
      label  : 'label_full',
      filter : 'is_deleted=0',
      order  : 'ogrn',
+     name   : 'voc_organizations',
    },
  })
 
- // data.roles    = [{id: 1, label: 'admin'}, ...]      
+ // data.roles = [{id: 1, label: 'admin'}, ...]      
    // SELECT id, label FROM roles ORDER BY label
 
- // data.voc_orgs = [{uuid: '...', label: '...'}, ...]  
+ // data.voc_organizations = [{uuid: '...', label: '...'}, ...]  
    // SELECT id, label_full AS label FROM voc_orgs ORDER BY orgn
  
 </pre>
