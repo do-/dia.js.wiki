@@ -8,11 +8,12 @@
 
  this.db.add_vocabularies (data, {
    roles: {},
-   voc_orgs: {
+   voc_organizations: {      // ключ в результате
      label  : 'label_full',
      filter : 'is_deleted=0',
      order  : 'ogrn',
-     name   : 'voc_organizations',
+     name   : 'voc_orgs',   // имя таблицы:
+                            // по умолчанию, как ключ
    },
  })
 
