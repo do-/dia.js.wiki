@@ -23,3 +23,5 @@
    // SELECT id, label_full AS label, is_deleted FROM voc_orgs ORDER BY orgn
  
 </pre>
+
+=Подробнее об опциях=
