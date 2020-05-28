@@ -25,3 +25,28 @@
 </pre>
 
 =Подробнее об опциях=
+
+Конструктор базового класса [[Модель|Модели]] содержит следующий фрагмент:
+
+<pre>
+ constructor (o) {
+
+  this.voc_options = {
+  
+    id_name:    'id',
+  
+    label:      'label',
+    label_name: 'label',
+    
+    columns:    ['is_deleted'],
+
+    ...(o.voc_options || {})
+
+  }
+</pre>
+
+Здесь определяются опции, принимаемые по умолчанию при извлечении каждой выборки <code>add_vocabularies</code>:
+
+<dl>
+<dt>id_name</dt><dd>Имя, под которым показывается первичный ключ (по умолчанию <code>id</code>)</dd>
+<dl>
