@@ -2,7 +2,7 @@
 
 '''ВНИМАНИЕ''': для таблиц, у которых в модели данных указано  [https://github.com/do-/dia.js/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C#_-4 фиксированное содержимое], список берётся непосредственно из памяти, без обращения к БД.
 
-Для остальных таблиц формируется запрос: по умолчанию на поля <code>id</code> и <code>label</code> с сортировкой по последнему, с возможностью переопределить это в опциях:
+Для остальных таблиц формируется запрос: по умолчанию на поля <code>id</code>, <code>is_deleted</code> (если такое есть в таблице) и <code>label</code> с сортировкой по последнему, с возможностью переопределить это в опциях:
 
 <pre>
 
@@ -19,7 +19,7 @@
  // data.roles = [{id: 1, label: 'admin'}, ...]      
    // SELECT id, label FROM roles ORDER BY label
 
- // data.voc_organizations = [{uuid: '...', label: '...'}, ...]  
-   // SELECT id, label_full AS label FROM voc_orgs ORDER BY orgn
+ // data.voc_organizations = [{uuid: '...', label: '...', is_deleted: ...}, ...]  
+   // SELECT id, label_full AS label, is_deleted FROM voc_orgs ORDER BY orgn
  
 </pre>
