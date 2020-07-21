@@ -394,34 +394,6 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
 
 Таким образом, если стандартные тексты не подходят для конкретного приложения, их несложно переопределить в местном потомке Model: в том числе, сделать специфическими для отдельных таблиц.
 
-=Описание VIEWs=
-
-SQL VIEWs -- объекты, внешне весьма сходные с таблицами, однако лишённые физических параметров хранения и базирующиеся на запросах типа SELECT.
-
-Dia.DB.Model поддерживает описания VIEWs в виде объектов, содержащих точно такие же, как у таблиц, компоненты <code>columns</code> и <code>pk</code>, и компоненту <code>sql</code> с исходным текстом запроса. [https://github.com/do-/tasks/blob/master/back/lib/Model/vw_users.js Пример]:
-
-<pre>
-    label: 'Активные пользователи + роли',
-
-    columns: {
-        label: "text // Имя", 
-        role:  "text // Роль", 
-    },
-
-    sql: `   
-        SELECT
-            users.uuid
-            , users.label
-            , roles.name AS role
-        FROM
-            users
-            INNER JOIN roles ON users.id_role = roles.id
-        WHERE
-        	users.is_deleted = 0
-    `,
-</pre>
-
-Набор полей в выражении <code>SELECT</code> должен соответствовать содержимому <code>columns</code> -- с учётом его обработки на уровне <code>Model</code>. В приведённом примере на этом этапе добавляется и объявляется первичным ключом поле <code>uuid</code>.
 
 =Миграция данных=
 
@@ -581,6 +553,61 @@ on_before_create_index: {
 Однако, поскольку решение о запуске/пропуске для большинства описанных событий принимается на основании легко проверяемого свойства БД -- наличия таблицы или поля в ней (а не, например, контрольной суммы, возможно, хранящейся вне самой БД) -- то и повлиять на него очень просто: соответствующим <code>DROP</code>. 
 
 Что же касается достаточно редкого события <code>on_before_recreate_table</code>, то для его отладки необходимо вовремя запастись эталонной копией данных и восстанавливать перед запуском миграции до тех пор, пока не будет достигнут желаемый результат.
+
+=Аналоги таблиц=
+
+==VIEWs==
+
+SQL VIEWs -- объекты, внешне весьма сходные с таблицами, однако лишённые физических параметров хранения и базирующиеся на запросах типа SELECT.
+
+Dia.DB.Model поддерживает описания VIEWs в виде объектов, содержащих точно такие же, как у таблиц, компоненты <code>columns</code> и <code>pk</code>, и компоненту <code>sql</code> с исходным текстом запроса. [https://github.com/do-/tasks/blob/master/back/lib/Model/vw_users.js Пример]:
+
+<pre>
+    label: 'Активные пользователи + роли',
+
+    columns: {
+        label: "text // Имя", 
+        role:  "text // Роль", 
+    },
+
+    sql: `   
+        SELECT
+            users.uuid
+            , users.label
+            , roles.name AS role
+        FROM
+            users
+            INNER JOIN roles ON users.id_role = roles.id
+        WHERE
+        	users.is_deleted = 0
+    `,
+</pre>
+
+Набор полей в выражении <code>SELECT</code> должен соответствовать содержимому <code>columns</code> -- с учётом его обработки на уровне <code>Model</code>. В приведённом примере на этом этапе добавляется и объявляется первичным ключом поле <code>uuid</code>.
+
+==Ссылки между БД (FOREIGN TABLEs)==
+
+Для PostgreSQL поддерживается возможность использовать в SQL-запросах данные из таблиц, находящихся в разных базах, посредством модуля [https://www.postgresql.org/docs/10/postgres-fdw.html postgres-fdw].
+
+Если предварительно успешно выполнены команды
+
+ CREATE EXTENSION IF NOT EXISTS "postgres_fdw";
+ CREATE SERVER...
+ CREATE USER MAPPING...
+
+то описание вида 
+
+ module.exports = {
+  label: 'Источник данных',    
+  foreign_server: 'alien',
+  foreign_schema: 'public',
+  foreign_name:   'their_entity',
+  columns: {
+    id: 'int',
+    label: 'string',
+    ...
+
+будет генерировать [https://www.postgresql.org/docs/10/sql-createforeigntable.html <code>FOREIGN TBLE</code>]: ссылку на таблицу в сторонней БД.
 
 =Хранимые процедуры и функции=
 
