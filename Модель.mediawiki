@@ -607,7 +607,7 @@ Dia.DB.Model поддерживает описания VIEWs в виде объ�
     label: 'string',
     ...
 
-будет генерировать [https://www.postgresql.org/docs/10/sql-createforeigntable.html <code>FOREIGN TBLE</code>]: ссылку на таблицу в сторонней БД.
+будет генерировать [https://www.postgresql.org/docs/10/sql-createforeigntable.html <code>FOREIGN TABLE</code>]: ссылку на таблицу в сторонней БД.
 
 =Хранимые процедуры и функции=
 
