@@ -587,12 +587,12 @@ Dia.DB.Model поддерживает описания VIEWs в виде объ�
 
 ==Ссылки между БД (FOREIGN TABLEs)==
 
-Для PostgreSQL поддерживается возможность использовать в SQL-запросах данные из таблиц, находящихся в разных базах, посредством модуля [https://www.postgresql.org/docs/10/postgres-fdw.html postgres-fdw].
-
+Для PostgreSQL поддерживается возможность использовать в SQL-запросах данные из таблиц, находящихся в разных базах, посредством [https://www.postgresql.org/docs/10/postgres-fdw.html postgres-fdw], [https://github.com/EnterpriseDB/mysql_fdw mysql_fdw] и [https://wiki.postgresql.org/wiki/Foreign_data_wrappers прочих] аналогичных модулей.
+ 
 Если предварительно успешно выполнены команды
 
- CREATE EXTENSION IF NOT EXISTS "postgres_fdw";
- CREATE SERVER alien...
+ CREATE EXTENSION IF NOT EXISTS "..._fdw"; 
+ CREATE SERVER alien...         -- имя alien взято для примера
  CREATE USER MAPPING...
 
 то описание вида 
@@ -601,8 +601,8 @@ Dia.DB.Model поддерживает описания VIEWs в виде объ�
  
   label: 'Источник данных',    
 
-  db_link: {alien: {
-    schema_name : 'public', 
+  db_link: {alien: {            -- имя из CREATE SERVER
+    schema_name : 'public',     -- опции зависят от конкретного fdw-модуля
     table_name  : 'their_entity',
   }},
 
