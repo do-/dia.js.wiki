@@ -592,22 +592,31 @@ Dia.DB.Model поддерживает описания VIEWs в виде объ�
 Если предварительно успешно выполнены команды
 
  CREATE EXTENSION IF NOT EXISTS "postgres_fdw";
- CREATE SERVER...
+ CREATE SERVER alien...
  CREATE USER MAPPING...
 
 то описание вида 
-
+<pre>
  module.exports = {
+ 
   label: 'Источник данных',    
-  foreign_server: 'alien',
-  foreign_schema: 'public',
-  foreign_name:   'their_entity',
+
+  db_link: {alien: {
+    schema_name : 'public', 
+    table_name  : 'their_entity',
+  }},
+
   columns: {
     id: 'int',
     label: 'string',
     ...
+</pre>
 
 будет генерировать [https://www.postgresql.org/docs/10/sql-createforeigntable.html <code>FOREIGN TABLE</code>]: ссылку на таблицу в сторонней БД.
+
+Объект <code>db_link</code> должен содержать ровно одну пару: 
+* ключ — имя сервера (подставляется в <code>SERVER</code>), 
+* значение — набор параметры (подставляется в <code>OPTIONS</code>).
 
 =Хранимые процедуры и функции=
 
