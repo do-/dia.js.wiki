@@ -12,3 +12,25 @@
 При необходимости имя буфера можно указать явно: 3-м параметром.
 
  this.db.create_temp_as ('processed_payments', '*', '_foo_bar')
+
+Всё вышеописанное предназначено для реализации сценариев массового импорта данных, когда набор записей сначала загружается в буфер [[this.db.load]] или пакетным [[this.db.insert]], а затем используется для обновления существующих записей. Пример:
+
+<pre>
+ async function imp (table, cols, stream) {
+ 
+  let tmp = await db.create_temp_as (table, cols)
+
+  await db.load (stream, tmp, cols)
+
+  await db.do (`
+    INSERT INTO ${table} (${cols}) 
+    SELECT ${cols}
+    FROM ${tmp}
+    ON CONFLICT (id) DO UPDATE SET ${cols.filter (k => k != 'id').map (k => k + '=EXCLUDED.' + k)}
+  `)
+
+  await db.do (`UPDATE ${table} SET is_confirmed = 0 WHERE id NOT IN (SELECT id FROM ${tmp})`)
+  await db.do (`UPDATE ${table} SET is_confirmed = 1 WHERE id IN (SELECT id FROM ${tmp})`)
+
+ }
+</pre>
