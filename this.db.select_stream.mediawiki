@@ -4,7 +4,7 @@
 
 извлекает выборку по заданному запросу <code>sql</code> с параметрами <code>params</code> в виде [https://nodejs.org/docs/latest/api/stream.html#stream_class_stream_readable потока] объектов, соответствующих записям. Объект <code>options</code> может использоваться для установки <code>highWaterMark</code> и прочих опций потока.
 
-Реализовано для PostgreSQL (требует установки <code>pg-query-stream</code>) и для Clickhouse.
+Реализовано для PostgreSQL (требует установки <code>pg-query-stream</code>), Clickhouse и MySQL.
 
 Пример: перекачка выборки из БД <code>this.db</code> в <code>this.db_dw</code> в потоковом режиме через ограниченный буфер с преобразованием каждой записи <code>r</code>:
 
