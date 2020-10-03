@@ -1,6 +1,6 @@
 При использовании глобальных переменных (типичный пример: конфигурация приложения) периодически возникает необходимость скопировать объект, чтобы дальше спокойно менять его содержимое в рамках отдельного запроса, не опасаясь испортить общедоступное значение.
 
-Насколько известно автору на момент написания этой строки, пока что на уровне [https://developer.cdn.mozilla.net/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object Object] для этой типовой задачи решения нет и ничего эффективнее комбинации [https://developer.cdn.mozilla.net/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify JSON.stringify] / [https://developer.cdn.mozilla.net/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse JSON.parse] пока не придумали.
+Насколько известно автору на момент написания этой строки, пока что на уровне [https://developer.cdn.mozilla.net/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object Object] для этой типовой задачи решения нет и ничего эффективнее комбинации [https://developer.cdn.mozilla.net/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify JSON.stringify] / [https://developer.cdn.mozilla.net/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse JSON.parse] пока не придумано.
 
 Функция <code>clone</code> реализует этот нехитрый приём плюс выдаёт корректный результат для аргументов, не являющихся объектами.
 
