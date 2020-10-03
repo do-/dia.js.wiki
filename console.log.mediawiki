@@ -1,0 +1,3 @@
+Да, Dia.js переопределяет стандартнейший [https://nodejs.org/api/console.html#console_console_log_data_args console.log].
+
+Не из пустого стремления сделать всё по-своему, а лишь для того, чтобы каждая строка начиналась с метки времени, выданной [[Date.toISOString]].
