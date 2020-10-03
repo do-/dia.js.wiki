@@ -1,6 +1,6 @@
 [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter Array.filter] -- удобнейшая вещь, особенно при наличии [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions функций-стрелок]. Однако если некоторый критерий используется достаточно часто, для него можно даже не рисовать стрелку, а просто вынести в глобальную функцию.
 
-<code>not_off<code> для заданного объекта возвращает <code>false</code> или <code>true</code> в зависимости от того, есть у него приводимое к <code>true</code> свойство <code>off<code> или нет. Она предназначена для фильтрации списков в ситуациях вроде
+<code>not_off</code> для заданного объекта возвращает <code>false</code> или <code>true</code> в зависимости от того, есть у него приводимое к <code>true</code> свойство <code>off</code> или нет. Она предназначена для фильтрации списков в ситуациях вроде
 
 <pre>
  let widgets = [
