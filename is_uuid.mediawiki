@@ -1,0 +1,1 @@
+Данная функция возвращает <code>true</code> или <code>false</code> в зависимости от того, соответствует ли её аргумент формату [https://tools.ietf.org/html/rfc4122 UUID].
