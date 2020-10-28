@@ -28,7 +28,7 @@ get_item_of_users:
 		this.db.get ({users: this.rq.id}),			
 		this.call ('get_vocs_of_users'),
 	])
-	return Object.assign (data, vocs)		
+	return {...data, ...vocs}		
     },
 </pre>
 
