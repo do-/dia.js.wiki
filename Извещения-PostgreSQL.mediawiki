@@ -33,7 +33,7 @@
 
   PERFORM pg_notify ('dia', '{"type":"params","action":"reload","id":"'||NEW.uuid||'"}');
 
-то в Dia.js запустится такой же процесс, как будто был получен HTTP-запрос с URL <code>/_back/?type=out_ws&action=encode&id=...</code>, только его исполнение будет поручено обработчику <code>Async</code> (параметр <code>handler</code>).
+то в Dia.js запустится такой же процесс, как будто был получен HTTP-запрос с URL <code>/_back/?type=params&action=reload&id=...</code>, только его исполнение будет поручено обработчику <code>Async</code> (параметр <code>handler</code>).
 
 ==Кластерная конфигурация==
 
