@@ -36,4 +36,4 @@ log_event (e)
 
 ==Дополнительные поля сообщений==
 
-Как указано выше, в принципе <code>conf.log_event</code> можно передавать любые объекты со стандартными для winston полями <code>level</code> и <code>message</code>.
+Как указано выше, в принципе <code>conf.log_event</code> можно передавать любые объекты со стандартными для winston полями <code>level</code> и <code>message</code>. Объекты протоколирования, генерируемые собственно Dia.js, имеют ряд дополнительных полей с фиксированными именами, описанными ниже. Для работы с ними реализован класс [https://github.com/do-/dia.js/blob/master/Log/Event.js Event].
