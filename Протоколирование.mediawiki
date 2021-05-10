@@ -33,3 +33,7 @@ log_event (e)
 //  conf.log_event ({message: 'Still waiting...', level: 'info'})                  // то же самое
 //  conf.log_event ({message: 'Still waiting...', level: 'info', category: 'app'}) // аналогично
 </pre>
+
+==Дополнительные поля сообщений==
+
+Как указано выше, в принципе <code>conf.log_event</code> можно передавать любые объекты со стандартными для winston полями <code>level</code> и <code>message</code>.
