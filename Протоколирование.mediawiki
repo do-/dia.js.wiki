@@ -60,8 +60,12 @@ try {
   await db.update (type, {...data, uuid: id})
 }
 catch (x) {
-  if (x.code == 23505) throw '#dt_from#: Уже зарегистрирована другая версия этого же договора с такой же датой начала действия'    		
-  throw x    	
+  switch (x.code) {
+    case 23505: // unique_violation
+      throw '#dt_from#: Уже зарегистрирована версия этого договора с такой же датой начала действия'
+    default:
+      throw x
+  }
 }    	
 </pre>
 
