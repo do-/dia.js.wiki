@@ -87,7 +87,7 @@ get_logger (category) {
 
 Разумеется, чтобы он работал, необходимо создать и настроить <code>this.logging_container</code> где-то в конструкторе конфигурации или одной из процедур, вызываемых им:
 
-</pre>
+<pre>
 this.logging_container = new winston.Container ()
     	
 for (let category of ['app', 'db', 'http']) this.logging_container.add (category, {
