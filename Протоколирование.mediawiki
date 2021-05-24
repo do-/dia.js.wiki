@@ -90,7 +90,7 @@ get_logger (category) {
 <pre>
 this.logging_container = new winston.Container ()
     	
-for (let category of ['app', 'db', 'http']) this.logging_container.add (category, {
+for (let category of ['app', 'db', 'http', 'queue']) this.logging_container.add (category, {
   format: new Dia.Logger ({category}),
   transports: [
     new winston.transports.File ({
@@ -151,7 +151,8 @@ log_event (e)
 В Dia.js для объектов разной природы заведены соответствующие классы-наследники <code>Event</code>, каждый из которых устанавливает <code>category</code> в конструкторе. В частности:
 * <code>app</code> - категория событий базового [[обработчик]]а запросов и, по совместительству, категория по умолчанию;
 * <code>db</code> - категория событий, связанных с запросами к [[this.db|БД]];
-* <code>http</code> - категория событий, связанных с HTTP[S]-[[this.http|запросами]] к внешним ресурсам.
+* <code>http</code> - категория событий, связанных с HTTP[S]-[[this.http|запросами]] к внешним ресурсам;
+* <code>queue</code> - категория событий, связанных с [[таймер]]ом очередей.
 
 Поскольку <code>category</code> передаётся в <code>conf.get_logger</code>, основное предназначение этого параметра - разводить события разной природы по отдельным транспортам.
 
