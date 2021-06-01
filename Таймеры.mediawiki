@@ -60,6 +60,41 @@ Callback-функции <code>done</code> и <code>fail</code>, если зад�
 
   this.timer.on ()
 
+==Запуск таймера как вызов асинхронной функции==
+
+Обработку очереди из ограниченного числа шагов может быть удобно оформить в качестве вызова асинхронной функции. Для этого таймер предоставляет метод <code>.promise ()</code>:
+
+<pre>
+
+do_scan_migration_steps: 
+
+    async function () {
+
+    	let {conf, rq} = this, {type} = rq
+
+	return new Timer ({
+
+		conf,
+		label: 'data migration',
+		todo: [Async, {rq: {type, action: 'update'}}],
+		log_meta: {parent: this.log_event},
+
+	}).promise ()
+
+do_update_migration_steps: 
+
+    async function () {
+    	let {conf, db, timer} = this
+	let {name, start} = // ... извлечение очередного задания ...
+	if (!name) return   // нечего делать? выход.
+	await this.fork ({type: name, action: 'migrate_pack_of'}, {start, finish})
+	timer.on ()         // взводим таймер для следующей итерации
+    },
+
+</pre>
+
+В приведённом примере исполнение <code>do_scan_migration_steps</code> сводится к последовательности вызовов <code>do_update_migration_steps</code> (каждый - со своей копией ресурсов: в частности, в отдельной транзакции) до тех пор, пока там исполнение доходит до строки <code>timer.on ()</code>, то есть пока в начале блока удаётся найти непустое <code>name</code> (имя очередного шага).
+
 =lock / max_locks: управление числом параллельных подзапросов=
 
 Описываемый таймер в основном предназначен для обслуживания очередей отложенных операций. Соответственно, инициируемый им запрос (типовое имя действия: <code>check</code>) должен проверять наличие заявок и запускать их обработку.
