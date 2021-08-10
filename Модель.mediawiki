@@ -375,7 +375,6 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
 Текст триггера может генерироваться функцией, в этом случае <code>this</code> - это описание текущей таблицы:
 
   triggers: {
-
     before_update: function () {
         const {model} = this, {conf} = model
         const log_ttl_days = (conf.m13? conf.m13.log_ttl_days : 0) || 30
