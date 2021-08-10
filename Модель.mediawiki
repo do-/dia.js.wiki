@@ -372,6 +372,27 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
   // ...
  }
 
+Текст триггера может генерироваться функцией, в этом случае <code>this</code> - это описание текущей таблицы:
+
+  triggers: {
+
+    before_update: function () {
+
+        const {model} = this, {conf} = model
+        const log_ttl_days = (conf.m13? conf.m13.log_ttl_days : 0) || 30
+
+        return `
+            IF NEW.error IS NOT NULL THEN NEW.id_status := 500; END IF;
+
+            IF (OLD.id_status < 200 AND NEW.id_status >= 200) THEN
+                NEW.ts_completed = NOW ();
+                NEW.ts_ttl = NOW () + INTERVAL '${log_ttl_days} DAY';
+                PERFORM pg_notify ('dia', TG_TABLE_NAME::regclass::text || '_clean');
+            END IF;
+        `
+    },
+  },
+
 ===Генерация кода ===
 
 В качестве значения триггера может быть указан не готовый текст, а генерирующая его (синхронная) функция.
