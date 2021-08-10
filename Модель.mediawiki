@@ -377,13 +377,10 @@ SQL, генерируемый из <code>_data_modified</code>, затрагив
   triggers: {
 
     before_update: function () {
-
         const {model} = this, {conf} = model
         const log_ttl_days = (conf.m13? conf.m13.log_ttl_days : 0) || 30
-
         return `
             IF NEW.error IS NOT NULL THEN NEW.id_status := 500; END IF;
-
             IF (OLD.id_status < 200 AND NEW.id_status >= 200) THEN
                 NEW.ts_completed = NOW ();
                 NEW.ts_ttl = NOW () + INTERVAL '${log_ttl_days} DAY';
