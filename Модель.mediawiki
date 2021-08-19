@@ -537,6 +537,31 @@ Dia.db.model позволяет реализовать и такие дейст�
     }
 </pre>
 
+<code>on_after_add_column</code> может быть функцией, то есть вычисляться на лету:
+<pre>
+
+	on_after_add_column: function () {
+
+		let result = {}
+
+		for (let c of [
+			'f',
+			'i',
+			'o',
+			'id_voc_sex',
+			'ogrnip'
+		]) {
+			result [c] = [
+				{sql: `ALTER TABLE voc_agents DISABLE TRIGGER USER`, params: []},
+				{sql: `UPDATE voc_agents SET ${c} = o.${c} FROM tb_entrepreneurs o WHERE o.uuid = voc_agents.uuid`, params: []},
+				{sql: `ALTER TABLE voc_agents ENABLE TRIGGER USER`, params: []},
+			]
+		}
+
+		return result
+	},
+</pre>
+
 ===on_after_add_table===
 
 Это вехнеуровневая опция описания таблицы, значением которой является отрезок скрипта, запускаемый после <code>CREATE TABLE</code>. 
