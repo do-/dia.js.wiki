@@ -537,7 +537,7 @@ Dia.db.model позволяет реализовать и такие дейст�
     }
 </pre>
 
-<code>on_after_add_column</code> может быть функцией, то есть вычисляться на лету:
+<code>on_after_add_column</code> может быть функцией, тогда её значение определяется на этапе загрузки модели:
 <pre>
 
 	on_after_add_column: function () {
