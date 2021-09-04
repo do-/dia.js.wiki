@@ -49,3 +49,22 @@ get_item_of_users:
     },
 </pre>
 
+При вызове метода посредством <code>this.call</code>, помимо <code>this</code>, содержащего набор параметров текущего запроса <code>this.rq</code>, можно передавать произвольные аргументы обычным образом, через стек.
+
+В примере ниже метод <code>get_voc_of_in_gar</code>, читающий словарь данных из файла, который находит по заданному шаблону <code>re</code>, вызывается параллельно для извлечения двух словарей сокращений:
+
+<pre>
+get_voc_of_in_gar:
+  async function (re) {
+    //...	
+  },
+  
+do_scan_houses_in_gar:
+  async function () {	
+    let [voc_add_types, voc_house_types] = await Promise.all ([
+      this.call ('get_voc_of_in_gar', /^AS_ADDHOUSE_TYPES/),
+      this.call ('get_voc_of_in_gar', /^AS_HOUSE_TYPES/),
+    ])
+    //...	
+  },
+</pre>
