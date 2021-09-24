@@ -19,3 +19,13 @@
 Теперь в файле чтения конфигурации Config.js следует добавить 2 строки. Сначала импорт:
 
   const FileSystem = require ('./Ext/Dia/FileSystem/Base.js')
+
+Вместо <code>Dia/FileSystem/Base</code> можно указать его потомок, определённый в приложении.
+
+Теперь осталось добавить 
+
+  this.pools = {
+    db  : Dia.DB.Pool (...			
+    f_s : new Dia.factory (FileSystem, {root: this.files}), // вот эта строка
+    ...
+  }
