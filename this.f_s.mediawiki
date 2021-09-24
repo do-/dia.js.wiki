@@ -43,3 +43,12 @@
 Итак, допустим переменная <code>data</code> содержит поля:
 * <code>uuid</code>: уникальный номер;
 * <code>file_name</code>: имя вроде "Документ1.docx".
+
+Путь к соответствующему файлу в хранилище генерируется методом [[this.f_s.construct_file_path]]:
+
+  let {db, rq, f_s} = this, ...
+  let data = {...}    	
+  data.file_path = 
+    await f_s.construct_file_path (data.uuid, data.file_name)
+  await db.insert_if_absent (rq.type, data)
+
