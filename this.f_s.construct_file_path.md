@@ -16,6 +16,6 @@
     <td>в базовой реализации не используется
 </table>
 
-Вызов <code>this.f_s.construct_file_path (in, fn, o)</code> сводится к вызовам:
+Вызов <code>this.f_s.construct_file_path (in, fn, o)</code> сводится к вызовам с тем же набором аргументов:
 
-* [[this.f_s.construct_directory_path|<code>this.f_s.construct_directory_path (in, fn, o)</code>]]
+* [[this.f_s.construct_directory_path]]
