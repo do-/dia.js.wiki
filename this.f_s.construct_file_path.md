@@ -18,4 +18,9 @@
 
 Вызов <code>this.f_s.construct_file_path (in, fn, o)</code> сводится к вызовам с тем же набором аргументов:
 
-* [[this.f_s.construct_directory_path]]
+* [[this.f_s.construct_directory_path]] - вычисляет путь директории, создаёт её при необходимости
+* [[this.f_s.construct_file_name]] - вычисляет локальное имя файла
+
+и склейке их результатов через <code>/</code>.
+
+В базовой реализации результат имеет вид <code>${this.rq.type}/${yyyy}/${mm}/${dd}</code>.
