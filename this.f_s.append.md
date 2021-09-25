@@ -16,6 +16,6 @@
     <td>необязательный параметр
 </table>
 
-На выходе -- размер файла после приписывания, в байтах.
+На момент вызова метода файл может не существовать. На выходе -- размер файла после приписывания, в байтах.
 
 Если указан <code>encoding</code>, то <code>chunk</code> предварительно преобразуется функцией [Buffer.from](https://nodejs.org/docs/latest/api/buffer.html#buffer_static_method_buffer_from_string_encoding).
