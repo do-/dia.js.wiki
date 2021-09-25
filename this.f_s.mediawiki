@@ -104,7 +104,7 @@
 
 ===Сжатие===
 
-Метод [[this.f_s.gzip]] делает то же, что одноимённая команда UNIX: сжимает файл, удаляя исходный.
+Метод [[this.f_s.gzip]] сжимает указанный файл и выдаёт путь вновь созданного.
 
   file_path = await this.f_s.gzip (file_path)
   await db.update (type, {uuid, file_path, is_gz: 1})
