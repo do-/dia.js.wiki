@@ -74,3 +74,7 @@
 и дальше хоть [https://nodejs.org/docs/latest/api/stream.html#stream_writable_write_chunk_encoding_callback write], хоть [https://nodejs.org/docs/latest/api/stream.html#stream_readable_pipe_destination_options pipe].
 
 На всякий случай: [[this.f_s.put]] -- тоже асинхронный метод. То есть  [https://nodejs.org/docs/latest/api/fs.html#fs_fs_createwritestream_path_options <code>createwritestream</code>], конечно, выдаёт поток сразу, однако какого-нибудь сервиса, может быть, придётся и подождать.
+
+===Добавление части===
+
+В некоторых сценариях файл записывается не единым потоком, а частями по ходу отдельных запросов. Хотя это и не эффективно, зато помогает обойти некоторые ограничения: в частности, если для размера тела PUT и POST может быть задан максисмум в конфигурации Web-сервера, то количество запросов не контролируется практически никогда.
