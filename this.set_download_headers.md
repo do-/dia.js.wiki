@@ -4,7 +4,7 @@
 ```
  this.set_download_headers (Книга1.xlsx, 7429)       // имя и длина, в байтах
 
- this.set_download_headers ('not_yet_generated.csv') // если длина неизвестна: например, при генерации на лету
+ this.set_download_headers ('not_yet_generated.csv') // без указания размера: например, при генерации на лету
 
  this.set_download_headers ({
    file_name : '062021.xml',
