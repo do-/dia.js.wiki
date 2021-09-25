@@ -102,6 +102,15 @@
     PERFORM pg_notify ('dia', TG_TABLE_NAME::regclass::text);    		
   END IF;
 
+===Сжатие===
+
+Метод [[this.f_s.gzip]] делает то же, что одноимённая команда UNIX: сжимает файл, удаляя исходный.
+
+  file_path = await this.f_s.gzip (file_path)
+  await db.update (type, {uuid, file_path, is_gz: 1})
+
+В этом примере второй строкой в БД записывется новый путь файла и признак того, что он был сжат.
+
 ==Чтение данных==
 ===Поток===
 
