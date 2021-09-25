@@ -16,4 +16,4 @@
     <td>в базовой реализации не используется
 </table>
 
-В базовой реализации результат имеет вид <code>${this.rq.type}/${yyyy}/${mm}/${dd}</code>.
+В базовой реализации результат имеет вид `${this.f_s.get_name ()}/${yyyy}/${mm}/${dd}`, где [this.f_s.get_name](this.f_s.get_name) выдаёт ${this.rq.type}.
