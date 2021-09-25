@@ -71,6 +71,6 @@
 
  let os = await this.f_s.put (path) 
 
-и дальше хоть хhttps://nodejs.org/docs/latest/api/stream.html#stream_writable_write_chunk_encoding_callback write], хоть [https://nodejs.org/docs/latest/api/stream.html#stream_readable_pipe_destination_options pipe].
+и дальше хоть [https://nodejs.org/docs/latest/api/stream.html#stream_writable_write_chunk_encoding_callback write], хоть [https://nodejs.org/docs/latest/api/stream.html#stream_readable_pipe_destination_options pipe].
 
 На всякий случай: [[this.f_s.put]] -- тоже асинхронный метод. То есть  [https://nodejs.org/docs/latest/api/fs.html#fs_fs_createwritestream_path_options <code>createwritestream</code>], конечно, выдаёт поток сразу, однако какого-нибудь сервиса, может быть, придётся и подождать.
