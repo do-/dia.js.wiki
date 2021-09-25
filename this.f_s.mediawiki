@@ -65,3 +65,12 @@
 Отметим ключевое слово <code>await</code>: [[this.f_s.construct_file_path]], как и все методы данного API, асинхронный. В данном случае технически это обосновывается необходимостью создавать поддерево директорий, но вообще некоторые методы заявлены как <code>async</code> на всякий случай: чтобы при замене диска на, скажем, Web-сервис не переписывать лишний раз прикладной код.
 
 ==Запись данных==
+===Поток===
+
+Здесь объяснять практически нечего:
+
+ let os = await this.f_s.put (path) 
+
+и дальше хоть хhttps://nodejs.org/docs/latest/api/stream.html#stream_writable_write_chunk_encoding_callback write], хоть [https://nodejs.org/docs/latest/api/stream.html#stream_readable_pipe_destination_options pipe].
+
+На всякий случай: [[this.f_s.put]] -- тоже асинхронный метод. То есть  [https://nodejs.org/docs/latest/api/fs.html#fs_fs_createwritestream_path_options <code>createwritestream</code>], конечно, выдаёт поток сразу, однако какого-нибудь сервиса, может быть, придётся и подождать.
