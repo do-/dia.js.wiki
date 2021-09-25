@@ -102,12 +102,22 @@
     PERFORM pg_notify ('dia', TG_TABLE_NAME::regclass::text);    		
   END IF;
 
+===Удаление===
+
+Пожалуй, в наше время мысль об освобождении дискового пространства может показаться проявлением если не осталости, то болезненной скупости, однако на всякий случай в нашем API предусмотрен метод удаления файла [[this.f_s.delete]]:
+
+  await this.f_s.delete (file_path)
+
+Если файла на момент вызова уже (или ещё) не существует, ошибки это не вызвает.
+
 ===Сжатие===
 
 Метод [[this.f_s.gzip]] сжимает указанный файл и выдаёт путь вновь созданного.
 
-  file_path = await this.f_s.gzip (file_path)
-  await db.update (type, {uuid, file_path, is_gz: 1})
+  let old_file_path = data.file_path		
+  file_path = await f_s.gzip (old_file_path)		
+  await db.update (type, {uuid, file_path, is_gz: 1})		
+  await f_s.delete (old_file_path)
 
 В этом примере второй строкой в БД записывется новый путь файла и признак того, что он был сжат.
 
