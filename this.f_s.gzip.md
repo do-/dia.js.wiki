@@ -9,10 +9,11 @@
   </tr>
   <tr>
     <td>options</td>
-    <td>опции [zlib.createGzip](https://nodejs.org/docs/latest/api/zlib.html#zlib_zlib_creategzip_options)</td>
-    <td>по умолчанию `{level: 9}`</td>
+    <td>опции zlib.createGzip
+    <td>по умолчанию {level: 9}</td>
   </tr>
 </table>
 
 На выходе -- локальный путь вновь созданного файла.
 
+опции zlib.createGzip см. (https://nodejs.org/docs/latest/api/zlib.html#zlib_zlib_creategzip_options)</td>
