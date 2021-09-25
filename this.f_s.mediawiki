@@ -147,7 +147,7 @@ get_file_body_of_my_docs:
 
 	async function () {
 	
-    	let {db, rq, f_s} = this, {type, id} = rq
+	    	let {db, rq, f_s} = this, {type, id} = rq
 
 		let {file_path, file_name, is_gz} = await db.get ({[type]: id})		
 
