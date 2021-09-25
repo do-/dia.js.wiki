@@ -1,4 +1,4 @@
-Асинхронный метод API [[this.f_s]], генерирующий новый путь относительно корня хранилища файлов.
+Асинхронный метод API [[this.f_s]], предоставляющий поток для записи в файл.
 
 Параметры:
 <table>
@@ -8,4 +8,4 @@
     <td>ранее сгенерированный [[this.f_s.construct_file_path]]
 </table>
 
-На выходе -- [https://nodejs.org/docs/latest/api/stream.html#stream_class_stream_writable поток для записи] в соответствующий файл.
+На выходе -- (поток для записи)[https://nodejs.org/docs/latest/api/stream.html#stream_class_stream_writable] в соответствующий файл.
