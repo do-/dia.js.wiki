@@ -120,9 +120,15 @@ API f_s предполагает храниение метаданных вне 
 
  let os = await this.f_s.put (path) 
 
-и дальше хоть [https://nodejs.org/docs/latest/api/stream.html#stream_writable_write_chunk_encoding_callback write], хоть [https://nodejs.org/docs/latest/api/stream.html#stream_readable_pipe_destination_options pipe].
+и дальше 
+* хоть [https://nodejs.org/docs/latest/api/stream.html#stream_writable_write_chunk_encoding_callback write], 
+* хоть [https://nodejs.org/docs/latest/api/stream.html#stream_readable_pipe_destination_options pipe].
 
-На всякий случай: [[this.f_s.put]] -- тоже асинхронный метод. То есть  [https://nodejs.org/docs/latest/api/fs.html#fs_fs_createwritestream_path_options <code>createwritestream</code>], конечно, выдаёт поток сразу, однако какого-нибудь сервиса, может быть, придётся и подождать.
+Всё-таки уточним, что [[this.f_s.put]] -- тоже асинхронный метод. То есть  [https://nodejs.org/docs/latest/api/fs.html#fs_fs_createwritestream_path_options <code>createWriteStream</code>], конечно, выдаёт поток сразу, однако какого-нибудь сервиса, может быть, придётся и подождать.
+
+Результатом асинхронного метода является именно поток, готовый к записи (а не операция записи в целом). Однако [[протоколирование]] предполагает две строки:
+* при выдаче потока (разрешении Promise) - с именем операции "put" и значением <code>path</code>;
+* при закрытии потока - со временем записи и объёмом файла.
 
 ====Добавление части====
 
