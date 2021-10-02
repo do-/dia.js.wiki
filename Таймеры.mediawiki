@@ -138,3 +138,14 @@ do_update_migration_steps:
 
 То есть предполагается, что <code>ticker ()</code> должен выдавать следующий требуемый момент запуска в виде объекта Date либо null, если цепочку вызовов требуется остановить.
 
+Например, таймер будет запускаться ежесуточно в 04:02, если в числе его параметров указать
+
+ ticker: () => {
+  let dt = new Date ()		
+  dt.setDate (1 + dt.getDate ())
+  dt.setHours (4)
+  dt.setMinutes (2)
+  dt.setSeconds (0)
+  dt.setMilliseconds (0)		
+  return dt  
+ }
