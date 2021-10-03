@@ -125,9 +125,9 @@ const Async = require ('./Content/Handler/Async.js')
 ===Альтернативный вариант===
 Базовый класс конфигурации содержит следующий метод:
   get_cron_parser () {
-    return (require ('./Timer/CronTicker.js'))
+    return (require ('./Timer/CronTicker.js')) // переходник для cron-parser в Dia.js
   }
 
-Если требуется заменить CronTicker на что-то иное, можно разработать его аналог и соответствующим образом переопределить get_cron_parser.
+Если требуется заменить [https://github.com/do-/dia.js/blob/master/Timer/CronTicker.js CronTicker] на что-то иное, можно разработать его аналог и соответствующим образом переопределить get_cron_parser.
 
 Подробности по поводу того, что такое Ticker, каков его API и как его можно видоизменять, содержатся в статье про [[Таймеры]].
