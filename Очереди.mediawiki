@@ -50,3 +50,6 @@ queue:
  // this.timer.at (when_exactly) // когда запустить в следующий раз, объект Date
  // this.timer.in (ms_to_wait)   // через сколько мс запустить в следующий раз
  // this.timer.on ()             // запустить как можно скорее
+
+==Приём извещений PostgreSQL==
+
