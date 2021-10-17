@@ -146,5 +146,5 @@ MySQL -- СУБД весьма популярная... в прошлом. Но �
 Формат строки подключения подогнан под то, что описано выше, поэтому собственно <code>connectionString</code>, как её понимает <code>oracledb</code>, начинается после символа <code>@</code>:
 
   "db_of_theirs": {
-    "connectionString": "oracle://dovsyanko:dovsyanko@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORCL)))"
+    "connectionString": "oracle://user_name:p4$$W0rD@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORCL)))"
   },
