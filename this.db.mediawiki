@@ -141,6 +141,10 @@ MySQL -- СУБД весьма популярная... в прошлом. Но �
 
 В данном случае установка драйвера не столь тривиальна, так что приведём ссылку на оригинальную документацию: https://oracle.github.io/node-oracledb/INSTALL.html#quickstart
 
-(tl;dr: драйвер не "тонкий", так что требует установки Oracle Client)
+(tl;dr: драйвер не "тонкий", так что требует установки Oracle Client. Для стандартных случаев вроде современных Linux и Windows на x64 бинарники для npm поставляются Oracle corp. и ставятся <code>npm i oracledb</code>, но для менее распространённых архитектур может потребоваться ручная сборка по месту).
 
-https://oracle.github.io/node-oracledb/INSTALL.html#quickstart
+Формат строки подключения подогнан под то, что описано выше, поэтому собственно <code>connectionString</code>, как её понимает <code>oracledb</code>, начинается после символа <code>@</code>:
+
+  "db_of_theirs": {
+    "connectionString": "oracle://dovsyanko:dovsyanko@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORCL)))"
+  },
