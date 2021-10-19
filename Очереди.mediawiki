@@ -99,7 +99,7 @@ queue:
  this.conf._timers.my_queue.on ()  // ...или...
  this.conf._timers.my_queue.in (optimal_number_of_ms) 
 
-==Расписание==
+==Расписание: <code>cron</code>==
 
 Ещё один вариант запуска таймера: указание для него выражения в формате cron (точнее [https://www.npmjs.com/package/cron-parser cron-parser]), где добавлена 6-я компонента для секунд:
 
