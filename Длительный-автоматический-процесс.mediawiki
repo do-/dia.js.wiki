@@ -80,20 +80,16 @@
 
 <pre>
 	triggers: {
-
+ //...
 		before_update: `
-
-
-			IF NEW.error IS NOT NULL THEN NEW.id_status := 500; END IF;
-
-			IF (OLD.id_status < 200 AND NEW.id_status >= 200) THEN NEW.ts_completed = now (); END IF;
-
-			NEW.is_completed = NEW.ts_completed IS NOT NULL;
-
-			RETURN NEW;
-
+			DECLARE
+			  _action TEXT;
+			BEGIN
+			  SELECT action INTO _action FROM vc_...status WHERE id = NEW.id_status;
+			  NEW.is_completed = (_action IS NULL);
+			  RETURN NEW;
+			END;
 		`,
-
+ //...
 	},
-
 </pre>
