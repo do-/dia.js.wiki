@@ -102,3 +102,33 @@
 //...
 	},
 </pre>
+
+==VIEW, очередь==
+
+Теперь организуем показ имеющихся данных с точки обработчика очереди: он должен получать записи, обогащённые информацией о том, какие действия требуется с ними произвести:
+
+<pre>
+	columns : {
+		uuid               : 'uuid                // Уникальный номер записи',
+		ts                 : 'timestamp           // Дата/время требуемой обработки',		
+		action             : 'text                // Имя действия, которое требуется выполнить',
+		id_status_next     : '(vc_..._status)     // Статус, в который перевести запись после успешной обработки',
+		id_status_error    : '(vc_..._status)     // Статус, в который перевести запись в случае ошибки',
+//...
+	},
+	
+	sql: `	
+		SELECT
+			t.uuid
+			, t.ts_created AS ts
+			, s.action
+			, s.id_next    AS id_status_next
+			, 500          AS id_status_error
+			, t.path
+		FROM
+			... t
+			JOIN vc_..._status s ON t.id_status = s.id
+		WHERE
+			NOT t.is_completed
+	`,
+</pre>
