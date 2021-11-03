@@ -158,3 +158,36 @@
 		RETURN NEW;
 	`,
 </pre>
+
+==Обработчик==
+
+Реализуем, наконец, в модуле <code>...</code> процедуру, для запуска которой всё готово:
+
+<pre>
+do_check_...:
+	async function () {
+		let {db, rq: {type, data}} = this, {uuid, action, id_status_next, id_status_error} = data		
+		let item = {uuid}
+		try {
+			await this.fork ({id: uuid, action}, {data})
+			item.id_status = id_status_next
+		}
+		catch (x) {
+			item.error = x.message || '' + x
+			item.id_status = id_status_error
+		}
+		await db.update (type, item)
+	},
+</pre>
+
+Предполагается, что этот код должен подойти для многих процессов, без каких-либо изменений. 
+
+Вся специфика процесса реализуется процедурами подзапросов, которые получают извлечённую из VIEW запись в виде переменной <code>this.data</code>:
+
+<pre>
+do_..._...:
+	async function () {		
+		let {conf, db, rq} = this, {type, id, data} = rq
+//...
+        }
+</pre>
