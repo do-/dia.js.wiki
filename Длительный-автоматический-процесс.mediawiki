@@ -75,3 +75,25 @@
                 ...
 	}
 </pre>
+
+Поле <code>is_completed</code>, строго говоря, избыточное, но желательно его всё-таки предусмотреть -- и сразу заготовить триггер:
+
+<pre>
+	triggers: {
+
+		before_update: `
+
+
+			IF NEW.error IS NOT NULL THEN NEW.id_status := 500; END IF;
+
+			IF (OLD.id_status < 200 AND NEW.id_status >= 200) THEN NEW.ts_completed = now (); END IF;
+
+			NEW.is_completed = NEW.ts_completed IS NOT NULL;
+
+			RETURN NEW;
+
+		`,
+
+	},
+
+</pre>
