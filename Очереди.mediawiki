@@ -292,7 +292,9 @@ const Async = require ('./Content/Handler/Async.js')
 
 Очереди, описанные в модели, создаются не при её загрузке, а в результате исполнения отдельного метода:
 
-  await this.pools.db.init_queues ()
+  await this.pools.db.init_queues ({
+//  on_change => (state, name) => this.pools.db.model.relations [name].queue.state = JSON.parse (state)
+  })
 
 Здесь очереди не только порождаются как объекты, но и привязываются к БД в плане проверки на непустоту. Которая тут же и производится. Поэтому:
 
