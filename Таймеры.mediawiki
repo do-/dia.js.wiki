@@ -233,16 +233,16 @@
 !Описание
 |-
 |<code>ST_NEW</code>
-|По ходу создания
+|От вызова конструктора (из-под метода <code>Timer.at ()</code>) до успешной установки (<code>ST_SCHEDULED</code>) или отмены в результате конфликта (<code>ST_FINISHED</code>)
 |-
 |<code>ST_SCHEDULED</code>
-|Вызов запланирован (setTimeout вызван)
+|Вызов запланирован: setTimeout вызван и его результат записан в поле <code>timeout</code>
 |-
 |<code>ST_CANCELLING</code>
-|Запрошена отмена
+|Запрошена отмена пока <code>timeout</code> ещё не успел сработать
 |-
 |<code>ST_RUNNING</code>
-|<code>todo</code> в процессе исполнения
+|<code>timeout</code> сработал и <code>todo</code> в процессе исполнения
 |-
 |<code>ST_FINISHED</code>
 |Жизненный цикл окончен
