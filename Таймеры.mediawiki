@@ -189,3 +189,11 @@
 Вызов <code>todo</code> производится методом <code>executor.run ()</code> (асинхронным, как сама <code>todo</code>).
 
 В поле <code>executor.is_busy</code> хранится статус: во время исполнения <code>todo</code> оно имеет значение <code>true</code>, до начала и по окончании -- <code>false</code>.
+
+Если запуск <code>executor.run ()</code> вызывается в то время, когда <code>is_busy === true</code>, то <code>todo</code> не вызывается, однако устанавливается дополнительный флаг <code>executor.is_to_reset = true</code>. Конкурирующих вызовов <code>executor.run ()</code> может быть сколько угодно, результат будет один: моментальный выход с установкой <code>is_to_reset</code>.
+
+По окончании (успешном или аварийном) исполнения <code>todo</code>, <code>executor</code> проверяет значение <code>is_to_reset</code> и 
+* если оно истинно 
+** то есть было запрошено исполнение <code>todo</code> в тот момент, когда оно было запрещено), то 
+* родительский <code>timer</code> вновь устанавливается <code>.on ()</code> 
+** то есть запрашивается исполнение той же <code>todo</code> в ближайший допустимый момент.
