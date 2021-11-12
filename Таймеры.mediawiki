@@ -247,3 +247,19 @@
 |<code>ST_FINISHED</code>
 |Жизненный цикл окончен
 |}
+
+Объект типа Timer имеет 2 поля, ссылающихся на <code>Timer/PlannedEvent</code>:
+
+{|
+!Имя
+!Статус
+!Описание
+|-
+|<code>scheduled_event</code>
+|<code>ST_SCHEDULED</code>
+|Событие, для которого в данный момент существует неотменённый результат setTimeout 
+|-
+|<code>running_event</code>
+|<code>ST_RUNNING</code>
+|Событие, соответствующее текущему процессу в <code>executor</code>
+|}
