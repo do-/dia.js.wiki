@@ -118,7 +118,7 @@
 
 ==События==
 
-Класс Timer наследует [https://nodejs.org/docs/latest/api/events.html EventEmitter]. В силу исторических причин, метод <code>on</code> задействован для установки таймера. Однако назначение обработчиков событий возможно посредством [https://nodejs.org/docs/latest/api/events.html#emitteraddlistenereventname-listener <code>addListener</code>].
+Класс Timer наследует [https://nodejs.org/docs/latest/api/events.html EventEmitter]. В силу исторических причин, метод <code>on</code> задействован для установки таймера. Однако назначение обработчиков событий возможно посредством [https://nodejs.org/docs/latest/api/events.html#emitteraddlistenereventname-listener <code>addListener</code>]. Кроме того, обработчик <code>change</code> можно назначить при создании объекта, указав опцию <code>on_change</code>.
 
 {|
 !Имя
