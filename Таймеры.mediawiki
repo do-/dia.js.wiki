@@ -221,3 +221,29 @@
 |
 |После <code>data</code> или <code>error</code>
 |}
+
+==<code>Timer/PlannedEvent</code>: отдельный факт запуска==
+
+Жизненный цикл запуска функции <code>todo</code> от его инициирования методами <code>at / in / on</code> до окончания -- воплощаяется в виде объекта класса <code>Timer/PlannedEvent</code>.
+
+Поле <code>status</code> такого объекта может принимать одно из 5 значений: 
+
+{|
+!Имя
+!Описание
+|-
+|<code>ST_NEW</code>
+|По ходу создания
+|-
+|<code>ST_SCHEDULED</code>
+|Вызов запланирован (setTimeout вызван)
+|-
+|<code>ST_CANCELLING</code>
+|Запрошена отмена
+|-
+|<code>ST_RUNNING</code>
+|<code>todo</code> в процессе исполнения
+|-
+|<code>ST_FINISHED</code>
+|Жизненный цикл окончен
+|}
