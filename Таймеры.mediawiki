@@ -194,6 +194,30 @@
 
 По окончании (успешном или аварийном) исполнения <code>todo</code>, <code>executor</code> проверяет значение <code>is_to_reset</code> и 
 * если оно истинно 
-** то есть было запрошено исполнение <code>todo</code> в тот момент, когда оно было запрещено), то 
+** то есть было запрошено исполнение <code>todo</code> в тот момент, когда оно оказалось запрещено), то 
 * родительский <code>timer</code> вновь устанавливается <code>.on ()</code> 
-** то есть запрашивается исполнение той же <code>todo</code> в ближайший допустимый момент.
+** то есть планируется исполнение той же <code>todo</code> в ближайший допустимый момент.
+
+<code>Timer/Executor</code> тоже наследует [https://nodejs.org/docs/latest/api/events.html EventEmitter] и публикует следующие события
+
+{|
+!Имя
+!Параметры
+!Описание
+|-
+|<code>start</code>
+|
+|Перед запуском <code>todo</code> (который не будет отменён)
+|-
+|<code>data</code>
+|<code>data</code> - результат <code>todo</code>
+|После успешного вызова
+|-
+|<code>error</code>
+|<code>error</code>
+|После получения ошибки
+|-
+|<code>finish</code>
+|
+|После <code>data</code> или <code>error</code>
+|}
