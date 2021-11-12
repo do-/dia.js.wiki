@@ -298,7 +298,7 @@
 
 Позволяют приостановить работу таймера и возобновить её.
 
-Информация о состоянии таймера на момент вызова метода <code>pause</code> сохраняется в поле таймера <code>current_pause</code> в виде объекта класса <code>Timer/Pause</code>.
+Информация о состоянии таймера на момент вызова метода <code>pause</code> сохраняется в поле таймера <code>current_pause</code> в виде объекта класса <code>Timer/Pause</code>. После вызова <code>resume</code> это поле устанавливается в <code>null</code>.
 
 Если при вызове <code>pause</code> <code>executor</code> исполнял <code>todo</code>, причём у него был установлен флаг <code>is_to_reset</code>, то в случае исполнения <code>resume</code> таймер устанавливается на ближайший момент.
 
