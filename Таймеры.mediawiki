@@ -119,3 +119,19 @@
 ==События==
 
 Класс Timer наследует [https://nodejs.org/docs/latest/api/events.html EventEmitter]. В силу исторических причин, метод <code>on</code> задействован для установки таймера. Однако назначение обработчиков событий возможно посредством [https://nodejs.org/docs/latest/api/events.html#emitteraddlistenereventname-listener <code>addListener</code>].
+
+{|
+!Имя
+!Параметры
+!Описание
+|-
+|<code>stop</code>
+|
+|Вызов todo завершён, на будущее таймер не установлен
+|-
+|<code>change</code>
+|<pre>state, name</pre>
+|Состояние таймера name приняло значение state
+|}
+
+===Структура <code>state</code> события <code>change</code> ===
