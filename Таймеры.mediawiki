@@ -87,31 +87,31 @@
 !Описание
 !Примечание
 |-
-|at (ts, comment)
+|<pre>at (ts, comment)</pre>
 |Установка на момент не ранее ts, с комментарием comment
 |ts может быть объектом Date или числом, соответствующим Date.getTime ()
 |-
-|in (ms, comment)
+|<pre>in (ms, comment)</pre>
 |Установка не менее, чем через mc мс, с комментарием comment
 |
 |-
-|on (comment)
+|<pre>on (comment)</pre>
 |Установка на ближайший возможный момент, с комментарием comment
 |синоним in (0, comment)
 |-
-|clear (comment)
+|<pre>clear (comment)</pre>
 |Отмена текущей установки, с комментарием comment
 |Если таймер был установлен, то соответствующий момент в виде Date, иначе null
 |-
-|pause (error)
+|<pre>pause (error)</pre>
 |Установка на паузу по поводу ошибки error (если задана)
 |Если таймер уже был на паузе, его состояние не меняется
 |-
-|resume (comment)
+|<pre>resume (comment)</pre>
 |Отмена режима паузы, с комментарием comment
 |Если таймер не был на паузе, его состояние не меняется
 |-
-|from_to (from, to)
+|<pre>from_to (from, to)</pre>
 |Установка времени суток от from до to
 |или его отмена для (null, null)
 |}
