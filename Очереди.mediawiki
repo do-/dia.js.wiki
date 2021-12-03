@@ -247,11 +247,12 @@ queue:
 
 Класс Queue наследует [https://nodejs.org/docs/latest/api/events.html EventEmitter]. В настоящее время единственное событие, на которое можно подписаться -- <code>empty</code>. Это можно сделать прямо из конфигурации очереди в модели, указав опцию <code>on_empty</code>:
 
-  queue: {
+
+  queue: function () { return {
     //...
     name: 'inner_queue',
-    on_empty: () => this.conf._queues.outer_queue.resume ()
-  },
+    on_empty: () => this.model.conf._queues.outer_queue.resume ()
+  }},
 
 Событие публикуется в двух ситуациях:
 * когда <code>fetch</code> возвращает пустой список (и, соответственно, обработчик не вызывается);
