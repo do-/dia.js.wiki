@@ -1,6 +1,11 @@
-Извлечение посредством [[this.db.select_hash]] первой записи согласно SQL и параметрам, вычисленным [[this.db.query]]
+Извлечение первой записи согласно SQL и параметрам, вычисленным [[this.db.query]]
 
+* в случае, если выбирается более одной колонки, используется [[this.db.select_hash]]:
   let data = await this.db.get ([
     {users: {uuid: this.rq.id}}, 
     'roles AS role'
   ])
+
+* в случае, если выбирается единственная колонка, используется [[this.db.select_scalar]]:
+
+  let uuid_voc_agent = await db.get ({'voc_agents(uuid_voc_agent)': this.rq.id})
