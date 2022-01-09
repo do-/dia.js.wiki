@@ -450,3 +450,18 @@ select_some_objects:
         return await this.db.add_all_cnt ({}, [{some_objects: filter}])
     },
 </pre>
+
+==dx==
+
+DevExtreme DevExpress (что тут фирма, а что продукт -- самый сложный вопрос при разборе их великолепной документации), в общем, <code>dx</code>, имеет собственный [https://js.devexpress.com/Documentation/ApiReference/Data_Layer/CustomStore/LoadOptions/ формат] параметров поиска, и для него в Dia.js имеется отдельный [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Ext/dx/Filter.js переходник], который используется совершенно аналогично тому, что описан выше:
+
+<pre>
+//... импорт в обработчике:
+const DxFilter = require ('../../Ext/Dia/Content/Handler/HTTP/Ext/dx/Filter.js')
+
+//... метод обработчика:
+dx_filter () {return new DxFilter (this.rq.loadOptions)}
+
+// ... и дальше в select_процедурах модулей
+let filter = this.dx_filter ()
+</pre>
