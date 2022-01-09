@@ -465,3 +465,9 @@ dx_filter () {return new DxFilter (this.rq.loadOptions)}
 // ... и дальше в select_процедурах модулей
 let filter = this.dx_filter ()
 </pre>
+
+==DHTMLx==
+
+Для полноты картины отметим, что некоторое время назад велись эксперименты по подключению библиотеки [https://dhtmlx.com/ DHTMLx], от которых в коде Dia.js остался небольшой [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Ext/dhx/DHX.js рудимент]. 
+
+В силу [https://docs.dhtmlx.com/grid__paging.html подозрительно напряжённого] отношения авторов этой библиотеки к такой, в общем-то рутинной вещи, как динамическая подгрузка данных в таблицу (спустя почти 2 года по этой ссылке всё ещё написано: "The stated functionality requires PRO version of the dhtmlxGrid (or DHTMLX Suite) package and doesn't work with the Smart Rendering mode enabled"), дальнейшая интеграция в данном направлении крайне маловероятна.
