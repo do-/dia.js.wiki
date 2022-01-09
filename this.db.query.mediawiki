@@ -424,6 +424,8 @@ SELECT ... FROM users
 
 Несмотря на то, что все такие программные средства делают практически одно и то же, какого-либо стандарта для оформления наборов параметров поиска в JSON не просматривается. Поэтому в Dia.js предусмотрено несколько объектов-переходников, принимающих на вход объекты запросов разных клиентских библиотек и преобразующих их к формату аргумента <code>this.db.query</code>.
 
+Соответствующие исходные тексты размещены в директории [https://github.com/do-/dia.js/tree/master/Content/Handler/HTTP/Ext Content/Handler/HTTP/Ext].
+
 ==w2ui==
 
-Исторически первой сторонней ui-библиотекой, с которой стыковалась Dia.js, стала [https://w2ui.com/web/ w2ui], соответственно, для её [https://www.w2ui.com/web/docs/2.0/grid#struct-request формата] прежде всего и был разработан адаптер. Впоследствии он же был использован уже на клиенте при [https://github.com/do-/elu_slick/wiki/draw_table#__ подключении] другой библиотеки: [https://slickgrid.net/ SlickGrid], не имевшей собственной AJAX-привязки.
+Исторически первой сторонней ui-библиотекой, с которой стыковалась Dia.js, стала [https://w2ui.com/web/ w2ui], соответственно, для её [https://www.w2ui.com/web/docs/2.0/grid#struct-request формата] прежде всего и был разработан [https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Ext/w2ui/Filter.js адаптер]. Впоследствии он же был использован уже на клиенте при [https://github.com/do-/elu_slick/wiki/draw_table#__ подключении] другой библиотеки: [https://slickgrid.net/ SlickGrid], не имевшей собственной AJAX-привязки.
