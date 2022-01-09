@@ -9,6 +9,8 @@
 
  return this.db.add_all_cnt ({}, [{users: filter}, 'roles AS role'])
 
+В большинстве случаев переменная <code>filter</code> получается из JSON-объекта, пришедшего в составе AJAX-запроса, с применением [https://github.com/do-/dia.js/wiki/this.db.query#%D0%A1%D1%82%D1%8B%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0-%D1%81-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%D0%BC%D0%B8-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%81%D0%BA%D0%BE%D0%B9-%D1%87%D0%B0%D1%81%D1%82%D0%B8 переходника] для соответствующей клиентской библиотеки.
+
 Результат (после await):
 
  {
