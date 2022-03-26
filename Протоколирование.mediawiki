@@ -88,24 +88,42 @@ get_logger (category) {
 Разумеется, чтобы он работал, необходимо создать и настроить <code>this.logging_container</code> где-то в конструкторе конфигурации или одной из процедур, вызываемых им:
 
 <pre>
+require ('winston-daily-rotate-file')
+//...
 this.logging_container = new winston.Container ()
     	
 for (let category of ['app', 'db', 'http', 'queue']) this.logging_container.add (category, {
   format: new Dia.Logger ({category}),
   transports: [
+
+    /* минимальный вариант: монолитные файлы без нарезки
     new winston.transports.File ({
-      filename: `${this.logs}/${category}.log`
+      filename: `${this.logs.dirname}/${category}.log`
     })
+    */
+
+    new winston.transports.DailyRotateFile ({
+        extension: '.log',
+        ...logs,
+        filename: category + '-%DATE%',
+        symlinkName: category,
+        datePattern: 'YYYY-MM-DD',
+    })
+
   ]
 })
 </pre>
 
 Указанный в качестве <code>format</code>'а <code>Dia.Logger</code> формирует для winston строки такого же вида, как идут в консоль по умолчанию. Разумеется, его можно комбинировать с другими объектами форматирования или полностью заменить собственным.
 
-Dia.js не содержит какой-либо логики, связанной с конкретными опциями winston: как инициализировать его объекты, в том числе как использовать собственные конфигурационные файлы - это дело каждого приложения. В приведённом примере предполагается, что объект конфигурации содержит в корне ключ <code>logs</code>, по которому указана директория для файлов протоколов:
+Dia.js не содержит какой-либо логики, связанной с конкретными опциями winston: как инициализировать его объекты, в том числе как использовать собственные конфигурационные файлы - это дело каждого приложения. В приведённом примере предполагается, что объект конфигурации содержит в корне ключ <code>logs</code>, по которому указан набор опций [https://github.com/winstonjs/winston-daily-rotate-file winston-daily-rotate-file]:
 
 <pre>
-  "logs": "/var/projects/my_application/back/logs"
+  "logs": {
+    "dirname": "/var/projects/my_application/back/logs"
+    , "zippedArchive": true
+    , "createSymlink": true
+  }
 </pre>
 
 Там же могут быть опции ротации и т. п. параметры.
