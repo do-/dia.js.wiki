@@ -126,11 +126,17 @@ Dia.js не содержит какой-либо логики, связанно�
   }
 </pre>
 
-Там же могут быть опции ротации и т. п. параметры.
+На всякий случай приведём здесь примерный вид скрипта, который удобно использовать при разработке Dia-приложений под Windows: кроме собственно сервера он одновременно запускает [https://baremetalsoft.com/baretail/ BareTail] для просмотра всех log-файлов на текущую дату:
+<pre>
+set back=c:\projects\my_project\back
+set logs=%back%\logs
+set dt=%date:~6,4%-%date:~3,2%-%date:~0,2%
 
-Если требуется направить все сообщения в один транспорт, достаточно инициализировать единственный <code>Logger</code> и выдавать его <code>getLogger</code>'ом вне зависимости от категории.
+start /d %back%\lib cmd /c node index ^> %logs%/js.log 2>&1
 
-Впрочем, гибкость winston позволяет реализовать так многообразие сценариев, что перечислять их далее, пожалуй, не имеет смысла.
+taskkill /F /IM baretail.exe
+start /d %logs% c:\Progra~1\baretail\baretail.exe js.log app-%dt%.log db-%dt%.log
+</pre>
 
 ==Как это работает==
 
