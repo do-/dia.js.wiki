@@ -132,6 +132,7 @@ set back=c:\projects\my_project\back
 set logs=%back%\logs
 set dt=%date:~6,4%-%date:~3,2%-%date:~0,2%
 
+del %logs%\*.log
 start /d %back%\lib cmd /c node index ^> %logs%/js.log 2>&1
 
 taskkill /F /IM baretail.exe
