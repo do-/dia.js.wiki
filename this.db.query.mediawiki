@@ -452,7 +452,8 @@ select_some_objects:
 </pre>
 
 Параметр <code>db</code> передаётся только для определения продукта СУБД, что учитывается при генерации SQL и коррекции параметров. В настоящий момент это используется только для ClickHouse и в этом случае:
-* вместо оператора <code>ILIKE</code> подставляется <code>positionCaseInsensitiveUTF8</code>;
+* для <code>contains</code> вместо оператора <code>ILIKE</code> подставляется <code>positionCaseInsensitiveUTF8</code>;
+* для <code>between</code> при типе <code>date</code> верхняя граница дополняется <code>23:59:59</code> вместо <code>23:59:59.999</code>.
 
 ==dx==
 
