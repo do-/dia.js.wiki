@@ -47,6 +47,10 @@
 
 ==<code>/back/lib</code>==
 
+В этой директории содержатся все тексты программы, реализующие логику приложения. 
+
+Правда, с учётом описанных ниже <code>/slices</code> корректнее будет сказать: не в <i>этой директор<u>ии</u><i>, а в таких директориях.
+
 ** и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>] — описание логики приложения;
 
 Последняя, в свою очередь, содержит:
@@ -60,3 +64,5 @@
 ** поддиректория [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Content/Handler <code>back/lib/Content/Handler</code>] содержит программный код [[Обработчики|обработчиков]], используемый для многих типов, однако специфичный для данного приложения, а не Dia.js в целом.
 
 Сама Dia.js располагается не в <code>node_modules</code>, а в [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Ext <code>back/lib/Ext</code>] на правах подмодуля git.
+
+=<code>/slices</code>=
