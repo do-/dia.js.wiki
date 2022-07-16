@@ -23,11 +23,28 @@
 
 =<code>/back</code>=
 
-Итак, <code>/back</code> 
+==<code>/back/package.json</code>==
+
+На момент написания этого текста во всех известных автору Dia-проектах для установки сторонних библиотек node.js используется <code>npm</code>.
+
+Вообще Dia.js не имеет к нему жёсткой привязки, так что вместо <code>npm</code> вполне может использоваться <code>yarn</code> или что-то ещё подобное.
+
+Однако на сегодняшний день любая директория <code>/back</code> предполагает запуск
+
+ npm i
+
+и, соответственно, содержит [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/package.json <code>package.json</code>], содержимое которого в основном сводится к перечислению необходимых сторонних модулей вроде драйверов БД.
+
+<code>package.json</code> -- единственный файл с отслеживаемыми версиями, стабильно присутствующий в <code>/back</code>.
+
+==<code>/back/conf</code>==
+
 * делится на две части:
 ** рудиментарную [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/conf</code>], о которой рассказано в разделе [[Конфигурация]];
+
+==<code>/back/lib</code>==
+
 ** и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>] — описание логики приложения;
-* кроме того, содержит [https://github.com/do-/elu_dia_w2ui_template/blob/master/back/package.json <code>package.json</code>] — соответственно, в ней предусмотрен запуск [https://docs.npmjs.com/cli/install <code>npm i</code>], приводящий к загрузке <code>node_modules</code>, находящихся вне git.
 
 Последняя, в свою очередь, содержит:
 
