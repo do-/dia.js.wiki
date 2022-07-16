@@ -49,13 +49,12 @@
 
 В этой директории содержатся все тексты программы, реализующие логику приложения. 
 
-Правда, с учётом описанных ниже <code>/slices</code> корректнее будет сказать: не в ''этой директор<u>ии</u>'' (<code>/back/lib</code>), а в ''таких директори<u>ях</u>'' (<code>**/back/lib</code>).
+Правда, с учётом описанных ниже <code>/slices</code> корректнее будет сказать: не только в ''этой директор<u>ии</u>'' (<code>/back/lib</code>), а вообще в ''таких директори<u>ях</u>'' (<code>**/back/lib</code>).
 
-** и [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/conf <code>/back/lib</code>] — описание логики приложения;
+Тем не менее, начнём с двух вещей, которые в каждой директории <code>/back</code> встречаются лишь однажды: это
+* главный пусковой файл <code>/back/lib/index.js</code>, о котором рассказано [[index.js|отдельно]] и
+* подкаталог [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Ext <code>back/lib/Ext</code>], содержащий собственно Dia.js на правах git-подмодуля.
 
-Последняя, в свою очередь, содержит:
-
-* главный пусковой файл [[index.js|<code>/back/lib/index.js</code>]];
 * директорию описания [[Модель|модели данных]] [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Model <code>/back/lib/Model</code>];
 ** каждый файл в этой директории соответствует по имени таблице иkи VIEW в базе данных;
 ** у приложений, работающих с более, чем одной БД — будет соответствующее число директорий моделей;
@@ -63,6 +62,5 @@
 ** файлы в самой этой директории — [[Модули|модули]] для работы с конкретными типами данных (что соответствует понятию ''ресурсов'' в терминах REST);
 ** поддиректория [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Content/Handler <code>back/lib/Content/Handler</code>] содержит программный код [[Обработчики|обработчиков]], используемый для многих типов, однако специфичный для данного приложения, а не Dia.js в целом.
 
-Сама Dia.js располагается не в <code>node_modules</code>, а в [https://github.com/do-/elu_dia_w2ui_template/tree/master/back/lib/Ext <code>back/lib/Ext</code>] на правах подмодуля git.
 
 =<code>/slices</code>=
