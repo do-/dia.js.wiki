@@ -44,8 +44,30 @@
 
 На индивидуальных, черновых средах разработки он часто копируется рядом под именем <code>elud.json</code> и, будучи наполнен местными значениями параметров, загружается приложением на старте по умолчанию (если путь конфигурации не задан явно в командной строке). Путь <code>/back/conf/elud.json</code> прописан в <code>.gitignore</code>, так что записанные там значения параметров остаются локально на диске.
 
-На общих тестовых и продуктивных средах файл конфигурации чаще всего выносится за пределы основной директории проекта (например, под <code>/etc/...</code>) и прописывается в скрипте запуска сервера приложения.
+На общих тестовых и продуктивных средах файл конфигурации чаще всего выносится за пределы основной директории проекта (например, под <code>/etc/...</code>) и прописывается в скрипте запуска сервера приложения. В частности, для Linux-систем с поддержкой systemd такой скрипт обычно имеет вид файла <code>/etc/systemd/system/my_app.service</code> с содержимым 
+<pre>
+[Unit]
+Description=my_app service
 
+[Service]
+ExecStart=/bin/sh -c '/usr/bin/node /var/projects/my_app/back/lib/index.js /etc/my_app/config.json >> /var/log/my_app/js.log 2>&1'
+WorkingDirectory=/var/projects/my_app/back/lib
+Restart=always
+RestartSec=10
+User=my_app
+
+[Install]
+WantedBy=default.target
+</pre>
+
+и устанавливается командой
+
+ systemctl daemon-reload
+
+после чего становятся доступны 
+
+ systemctl start my_app # stop, restart, status...
+ 
 ==<code>/back/lib</code>==
 
 В этой директории содержатся все тексты программы, реализующие логику приложения. 
