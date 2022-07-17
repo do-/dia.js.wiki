@@ -152,7 +152,7 @@
 Любой ломоть можно сделать недоступным для приложения на этапе загрузки [[Конфигурация|конфигурации]]. Для управления этим процессом нужно в местном наследнике Config.js переопределить метод <code>is_slice_to_load</code>, в оригинале всегда возвращающий <code>true</code>:
 
   is_slice_to_load (name) {
-    if (name === 'payments' && !this.payment_subsystem_enabled) return false
+    if (name === 'payments' && !this.is_payment_subsystem_enabled) return false
     return true
   } 
 
