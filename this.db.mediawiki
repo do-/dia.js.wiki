@@ -148,3 +148,9 @@ MySQL -- СУБД весьма популярная... в прошлом. Но �
   "db_of_theirs": {
     "connectionString": "oracle://user_name:p4$$W0rD@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORCL)))"
   },
+
+===Специфические===
+
+Этот раздел содержит описание того, что выглядит как подключение к реляционной СУБД, однако в действительности является чем-то иным. Пока такой интерфейс один.
+
+====ODS/DW====
