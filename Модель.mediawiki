@@ -187,6 +187,10 @@ NOT NULL для поля без значения по умолчанию изо�
 
 Для PostgreSQL опция NOT NULL дополнительно автоматически проставляется всем полям, входящим в первичный ключ таблицы.
 
+Для ClickHouse:
+* значение <code>uuid_generate_v4()</code> автоматически преобразуется в <code>generateUUIDv4()</code>
+* любое иное <code>uuid_generate_v[0-9].*</code> игнорируется.
+
 ====AUTO_INCREMENT====
 
 Специальное значение <code>AUTO_INCREMENT</code> позволяет определить поле как счётчик:
