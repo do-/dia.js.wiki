@@ -939,11 +939,15 @@ module.exports = {
 Никаких DDL-инструкций по таким определениям не генерируется, однако приложение может использовать их самостоятельно, напрямую. В основном это предназначено для дополнения модели по ходу её инициализации:
 
 <pre>
-  const template_table = this.table_templates._archive
-  for (const {name, columns, archive, triggers} of Object.values (this.tables)) if (archive) {
-    for (const col of Object.values (template_table.columns)) columns [col.name] = clone (col)
-    //...
+  module.exports = class extends Dia.DB.Model {
+    constructor (conf, db_dw_model) {
+      const template_table = this.table_templates._archive
+      for (const {name, columns, archive, triggers} of Object.values (this.tables)) if (archive) {
+        for (const col of Object.values (template_table.columns)) columns [col.name] = clone (col)
+        //...
 </pre>
+
+Для каждого типа <code>${type}</code> реестр определений доступен по ключу <code>${type}s</code>.
 
 =Освобождение памяти=
 
