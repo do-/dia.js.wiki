@@ -911,6 +911,40 @@ module.exports = {
 
 Тело процедуры (<code>body</code>) может быть как строкой, так и функцией (в том числе асинхронной): также, как <code>data</code> у таблиц.
 
+=Пользовательские типы определений=
+
+Используя компоненту <code>type</code> со значениями, отличными от стандартных
+
+* <code>foreign_table</code>, 
+* <code>function</code>,
+* <code>partitioned_table</code>
+* <code>procedure</code>, 
+* <code>table_drop</code>, 
+* <code>table</code>, 
+* <code>view_drop</code>
+* <code>view</code>, 
+
+можно добавлять в модель собственные типы определений. Например:
+
+<pre>
+  type: 'table_template',
+  label: 'Шаблон для архивных таблиц',
+  columns: {
+    _is_to_copy: 'bool=0 // true, если запись зафиксирована и готова для архивирования',
+  },	
+  triggers: {
+    //...
+</pre>
+
+Никаких DDL-инструкций по таким определениям не генерируется, однако приложение может использовать их самостоятельно, напрямую. В основном это предназначено для дополнения модели по ходу её инициализации:
+
+<pre>
+  const template_table = this.table_templates._archive
+  for (const {name, columns, archive, triggers} of Object.values (this.tables)) if (archive) {
+    for (const col of Object.values (template_table.columns)) columns [col.name] = clone (col)
+    //...
+</pre>
+
 =Освобождение памяти=
 
 Практически каждый объект модели содержится в памяти всё время работы приложения. Определения таблиц, VIEW, параметры их столбцов, наполнение справочников, нужны постоянно.
