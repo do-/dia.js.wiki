@@ -971,3 +971,18 @@ db.model.cleanup ()
 ==<code>get_relation (name)</code>: получение описания объекта БД==
 
 Для заданного имени <code>name</code> этот метод возвращает описание таблицы (в том числе нарезанной или сторонней) либо VIEW — в общем чего-либо из того, что называется ''отношениями'' и, соответственно, делает СУБД реляционными.
+
+Стоит отметить, что экземпляр <code>Model</code> содержит поле <code>relations</code>: объект, объединяющий содержимое <code>tables</code>, <code>views</code>, <code>partitioned_tables</code> и <code>foreign_tables</code>, значение которого формируется после окончательной загрузки содержимого модели (точнее: по ходу <code>normalize_model ()</code> в конце <code>load_schema ()</code>). Поэтому в методах [[Модули|модулей]] следующие строки равнозначны:
+
+<pre>
+  const def = this.db.model.get_relation (some_name)
+  // const def = this.db.model.relations [some_name]
+</pre>
+
+Однако метод <code>load_schema ()</code>, будучи асинхронным, вызывается, когда модель уже создана — соответственно в её конструкторе поле <code>relations</code> ещё недоступно. Поэтому в конструкторе объекта-наследника Model для доступ к описаниям собственных реляций возможен только через метод <code>get_relation ()</code>:
+
+<pre>
+  const {ref} = column; if (ref) {				
+    const ref_target = this.get_relation (ref)
+    // ...
+</pre>
