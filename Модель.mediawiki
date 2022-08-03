@@ -994,3 +994,7 @@ db.model.cleanup ()
 Это всего лишь методы, имена которых начинаются с <code>on_...</code> и гарантированно вызываемые на определённых этапах инициализации модели.
 
 По умолчанию их тела пусты, они предназначены для переопределения в конкретным потомках Model.
+
+==<code>on_before_parse_table_columns (table)</code>: ==
+==<code>on_after_parse_table_columns (table)</code>: ==
+==<code>on_after_resolve_column_references ()</code>: ==
