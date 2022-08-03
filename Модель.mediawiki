@@ -1002,4 +1002,9 @@ db.model.cleanup ()
 ** причём там, где оно не заявлено в модуле таблицы, общая Model добавит его автоматически.
 
 ==<code>on_after_parse_table_columns (table)</code>: ==
+
+В точности как <code>on_before_parse_table_columns</code>, только вызывается не до, а после разбора описаний полей.
+
+Соответственно, на этой стадии результаты анализа строк вроде <code>'uuid=uuid_generate_v4()'</code> видны как объекты вида <code>{TYPE_NAME: 'uuid', COLUMN_DEF: 'uuid_generate_v4()'}</code>, однако если требуется доопределять поля — указывать их необходимо в такой же форме.
+
 ==<code>on_after_resolve_column_references ()</code>: ==
