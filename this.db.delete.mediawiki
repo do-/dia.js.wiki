@@ -14,3 +14,14 @@
     id_user:            this.user.uuid,
     id_voc_user_option: data.id_voc_user_option
   })
+
+Для PostrgeSQL поддерживается 3-й аргумент: набор опций, единственная из которых в настоящий момент — <code>vacuum</code>. Соответственно, при её указании для заданной таблицы инициируется сборка мусора (без параметров), которой на всякий случай предшествует <code>COMMIT</code>.
+
+<pre>
+do_purge__archive:
+  async function () {
+    const {db, rq: {id}} = this
+      return db.delete  (id, {_is_to_delete: true}, {vacuum: true})
+    },
+}
+</pre>
