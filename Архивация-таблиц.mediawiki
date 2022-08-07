@@ -278,16 +278,28 @@ await db.listen ({
 
 ==<code>do_copy__archive</code>: копирование из ODS в DW==
 
-Эта процедура копирует из ODS в DW все записи таблицы с именем <code>this.rq.id</code> все записи с <code>_is_to_copy AND NOT _is_copied</code> и в случае успеха проставляет им <code>_is_copied = true</code> в той же транзакции.
+Эта процедура копирует из ODS в DW для таблицы с именем <code>this.rq.id</code> все записи с <code>_is_to_copy AND NOT _is_copied</code> и в случае успеха проставляет им <code>_is_copied = true</code> в той же транзакции.
 
-Для таблиц с <code>threshold: 0</code> её можно инициировать внутри серверной части приложения вызовом вида:
+В норме её вызов инициирует триггер <code>after_update_insert</code>. Если же он отсутствует (<code>threshold: 0</code>), но <code>extend_original: false</code> не прописано (служебные поля всё-таки имеются), разработчик может вызвать её внутри серверной части приложения:
 
-  await this.fork ({type: '_archive', id, action: 'copy'})
+  await this.fork ({type: '_archive', action: 'copy', id: 'tb_' + this.rq.type})
 
-с клиента (на elu.js)
+или с клиента (на elu.js)
 
-  await response ({type: '_archive', action: 'copy', id})
+  await response ({type: '_archive', action: 'copy', id: 'tb_' + REQUEST.type})
 
-или же реализовать копирование самостоятельно.
+либо реализовать копирование самостоятельно.
 
 ==<code>do_purge__archive</code>: сборка мусора в DW==
+
+Эта процедура удаляет (оператором DELETE) из ODS для таблицы с именем <code>this.rq.id</code> все записи с <code>_is_to_delete</code>, после чего вызывает <code>VACUUM</code> этой таблицы.
+
+В норме её вызов инициирует триггер <code>before_update_insert</code>. Если же он отсутствует (<code>keep: true</code>), но <code>extend_original: false</code> не прописано (служебные поля всё-таки имеются), разработчик может вызвать её внутри серверной части приложения:
+
+  await this.fork ({type: '_archive', action: 'purge', id: 'tb_' + this.rq.type})
+
+или с клиента (на elu.js)
+
+  await response ({type: '_archive', action: 'purge', id: 'tb_' + $_REQUEST.type})
+
+либо реализовать сборку мусора самостоятельно.
