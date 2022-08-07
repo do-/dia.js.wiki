@@ -2,4 +2,11 @@
 
 Он имеет смысл только для специального, виртуального ресурса, объединяющего 2 физических подключения к разным БД (см. [[Архивация таблиц]]).
 
-  await db_fed.warehouse (`UPDATE ${id} SET _is_copied = true WHERE _is_to_copy AND NOT _is_copied RETURNING *`, [])
+  await db_fed.warehouse (`
+    UPDATE ${id} 
+    SET _is_copied = true 
+    WHERE _is_to_copy AND NOT _is_copied RETURNING *`
+    , []
+  )
+
+Технически представляет собой комбинацию [[this.db.select_stream]] и [[this.db.insert]] где имя таблицы для последнего вычисляется по модели, исходя из того, что во входном SQL следует за <code>UPDATE</code> или <code>FROM</code> (имеется в виду как <code>SELECT</code>, так и <code>DELETE ... RETURNING *</code>).
