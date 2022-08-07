@@ -54,3 +54,58 @@
 * выборка данных может производиться:
 ** либо прозрачно, в общем случае с использованием <code>this.db_fed</code>;
 ** либо вручную: например, из <code>this.db_dw</code>, если есть гарантия, что все необходимые строки там содержатся.
+
+=Как это подключить=
+
+Допустим, [[конфигурация]] приложения описывает основное подключение к БД как
+
+<pre>
+  "db": {"connectionString": "postgresql://my_db_user:xxx@localhost:5432/my_db"},
+</pre>
+
+и её в конструкторе по этому поводу имеется следующий фрагмент:
+
+<pre>
+ const db_model = new (require ('./Model.js')) (this)
+ const db = Dia.DB.Pool (this.db, db_model)
+ this.pools = {
+   db,
+   //...
+</pre>
+
+тогда в файл конфигурации надо добавить
+
+<pre>
+  "db_dw": {"connectionString": "clickhouse://my_db_user:xxx@ch.dovsyanko/my_db"},
+</pre>
+
+а конструктор расширить следующим образом:
+
+<pre>
+const db_dw_model = new Dia.DB.Model ({conf: this, paths: this._model_paths.filter (i => /\Wdw$/.test (i))})
+const db_dw = Dia.DB.Pool ({...this.db_dw, log_category: 'db_dw'}, db_dw_model)
+                       
+const db_model = new (require ('./Model.js')) (this, db_dw_model)
+const db = Dia.DB.Pool (this.db, db_model)
+		
+const arc_model = new Dia.DB.ArchiveModel (this, {
+  ods_model : db_model,
+  dw_model  : db_dw_model,
+})
+
+this.pools = {        
+  db,
+  db_dw,
+  db_fed: Dia.DB.Pool ({connectionString: 'ods_dw://db+db_dw'}, arc_model),
+  //...
+</pre>
+
+Кроме того, для вызова действий приложения из-под триггерных процедур БД необходимо убедиться в том, что основное подключение прослушивает [[извещения PostgreSQL]] примерно следующим образом:
+
+<pre>
+await db.listen ({
+  name: 'dia', // hardcoded
+  handler: Async,
+  params: {conf: this, pools: this.pools},
+})
+</pre>
