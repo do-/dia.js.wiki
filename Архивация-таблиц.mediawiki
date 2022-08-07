@@ -91,6 +91,7 @@ const db = Dia.DB.Pool (this.db, db_model)
 const arc_model = new Dia.DB.ArchiveModel (this, {
   ods_model : db_model,
   dw_model  : db_dw_model,
+// defaults : {threshold: 10, ...}, 
 })
 
 this.pools = {        
