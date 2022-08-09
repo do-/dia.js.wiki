@@ -121,7 +121,7 @@ this.pools = {
   async init_db () {
     const {db} = this.pools
     await db.load_schema ()
-    await db.update_model ({no_merge_sql})
+    await db.update_model ()
     await this.init_db_dw () // во всяком случае, после db.load_schema ()
     //...
   }
