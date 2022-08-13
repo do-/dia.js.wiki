@@ -171,3 +171,17 @@ module.exports = class extends Dia.DB.Model {
 
 С меткой времени всё понятно: это значение <code>now()</code>: для создания как DEFAULT, для последнего изменения -- присваиваемое в триггере (не автоматическом, а логики приложения).
 
+А как быть с кодом пользователя? Точно так же, стоит лишь слегка обернуть <code>_get_dia_request</code>, определив функцию, например, <code>uuid_generate_v0_user</code>:
+
+<pre>
+module.exports = {
+    label: 'Вычисление UUID текущего пользователя, инициировавшего транзакцию',
+    returns: 'uuid',
+    language: 'sql',
+    body: `SELECT COALESCE (_get_dia_request () ->> '_id_user', '${ZERO_UUID}')::uuid`
+}
+</pre>
+
+И можно использовать её в определениях столбцов таблиц точно так же, как now ():
+
+ uuid_user_created: 'uuid=uuid_generate_v0_user ()  // Создатель',
