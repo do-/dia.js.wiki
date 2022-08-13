@@ -153,4 +153,6 @@ module.exports = class extends Dia.DB.Model {
 |_id||Код объекта||this.rq.id
 |-
 |_action||Имя действия||this.rq.action
+|-
+|_tg_op||Триггерная операция||'I', 'U' или 'D'
 |}
