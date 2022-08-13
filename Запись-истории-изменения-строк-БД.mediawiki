@@ -142,5 +142,15 @@ module.exports = class extends Dia.DB.Model {
 
 {|
 |-
-|_uuid||Уникальный номер запроса||this.uuid
+|_uuid||Синтетический первичный ключ||uuid_generate_v4 ()
+|-
+|_ts||Метка времени||now ()
+|-
+|_id_rq||Уникальный номер запроса||this.uuid
+|-
+|_type||Тип объекта||this.rq.type
+|-
+|_id||Код объекта||this.rq.id
+|-
+|_action||Имя действия||this.rq.action
 |}
