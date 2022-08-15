@@ -25,3 +25,5 @@ do_purge__archive:
     },
 }
 </pre>
+
+Для Clickhouse реализовано через <code>ALTER TABLE ... DELETE</code>.
