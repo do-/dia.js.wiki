@@ -698,6 +698,24 @@ on_before_create_index: {
 }
 </pre>
 
+===on_before_drop_column===
+
+Опция, полностью аналогичная <code>on_before_add_column</code>, но соответствующая прямо противоположному событию: последнему моменту перед удалением столбца (если этот <code>DROP COLUMN</code> производится средствами модели, то есть через <code>-Infinity</code>).
+
+<pre>
+    on_before_drop_column: {
+        uuid_tb_metering_device: [
+            {sql: `ALTER TABLE tb_uspd_md DISABLE TRIGGER USER`, params: []},
+            {sql: `INSERT INTO tb_uspd_md (uuid_tb_uspd, uuid_tb_metering_device, dt_from)
+                    SELECT tb_uspd.uuid, tb_uspd.uuid_tb_metering_device,
+                    COALESCE(GREATEST(tb_uspd.dt_installation,md.dt_installation), '2022-01-01'::date)
+                    FROM tb_uspd
+                    INNER JOIN tb_metering_devices md ON md.is_deleted = '0' AND md.uuid = tb_uspd.uuid_tb_metering_device`, params: []},
+            {sql: `ALTER TABLE tb_uspd_md ENABLE TRIGGER USER`, params: []},
+        ],
+    },
+</pre>
+
 ===on_before_recreate_table===
 
 Это верхнеуровневая опция описания таблицы, значением которой является функция-генератор скрипта, запускаемого перед пересозданием таблицы. В качестве единственного параметра функция получает старое описание таблицы, извлечённое из БД:
