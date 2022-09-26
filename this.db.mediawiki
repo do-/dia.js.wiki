@@ -91,11 +91,11 @@
 
 [https://clickhouse.yandex/ Yandex ClickHouse] — весьма специфическая СУБД, предназначенная в основном для хранения структурированных log-файлов. Там не только не поддерживаются транзакции, но вообще нет операторов UPDATE и DELETE. То есть ключевые слова UPDATE и DELETE имеются -- но не в общеизвестном ещё с SQL-86 смысле, а как опции ALTER TABLE.
 
-SELECT вроде бы есть, но с ним надо обращаться [https://clickhouse.yandex/docs/en/#key-properties-of-the-olap-scenario очень осторожно]. А ещё фактически нет индексов, кроме "первичных ключей" (для которых, если что, уникальность не отслеживается).
+SELECT вроде бы есть, но с ним надо обращаться [https://clickhouse.yandex/docs/en/#key-properties-of-the-olap-scenario очень осторожно]. А индексы... не таковы, каковы они в большинстве общеупотребительных СУБД. Чего стоит одна неуникальность "первичных ключей".
 
 С чем здесь просто — так это с подключением: вместо стороннего драйвера Dia.js напрямую обращается по http[s] к [https://clickhouse.yandex/docs/ru/interfaces/http/ REST API] ClickHouse. Всё, что нужно — указать строку конфигурации
 
- "db": {
+ "db_dw": {
    "connectionString": "clickhouse://user:p4$$W0rD@https://host.dmz/db_name"
  },
 
