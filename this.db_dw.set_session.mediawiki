@@ -1,0 +1,1 @@
+Этот метод имеет смысл и реализован только для ClickHouse: он позволяет задавать значения [https://clickhouse.com/docs/en/interfaces/http/ параметров] session_id и session_timeout.
