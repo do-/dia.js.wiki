@@ -1,1 +1,11 @@
 Этот метод имеет смысл и реализован только для ClickHouse: он позволяет задавать значения [https://clickhouse.com/docs/en/interfaces/http/ параметров] <code>session_id</code> и <code>session_timeout</code>.
+
+При использовании протокола HTTP для связи с ClickHouse (а Dia.js применяет как раз его) временные таблицы (результаты <code>CREATE TEMPORARY TABLE</code>) доступны только в рамках запросов с общим значением параметра <code>session_id</code>. Однако само по себе использование <code>session_id</code> использует ресурсы сервера (и даже может привести к исчерпанию числа доступных сессий), так что его нельзя генерировать автоматически (например, при каждом взятии связи из pool'а).
+
+Однако в сценариях с буферизацией данных на стороне БД ClickHouse устанавливать номер сессии необходимо. Для этого и предназначен метод set_session:
+
+ db_dw.set_session (this.uuid)
+ db_dw.do ('CREATE TEMPORARY TABLE _1 AS SELECT ...') 
+ db_dw.do ('CREATE TEMPORARY TABLE _2 AS SELECT ... FROM _1 ...') 
+ const list = db_dw.select_all ('AS SELECT ... FROM _2 LIMIT 10')
+
