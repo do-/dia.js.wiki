@@ -39,7 +39,7 @@
 *** [[this.db_fed.warehouse]] — копирование в архив
 * Прочее
 ** [[this.db.create_temp_as]] — создание временной таблицы по образцу существующей
-** [[this.db.not_nuller]] — поток-трансформатор, подменяющий <code>null</code> на непустые значения для <code>NOT NULL</code>-столбцов
+** [[this.db_dw.not_nuller]] — поток-трансформатор, подменяющий <code>null</code> на непустые значения для <code>NOT NULL</code>-столбцов
 ** [[this.db_dw.set_session]] — задание сессии для соединения ClickHouse
 
 ==Поддерживаемые СУБД==
