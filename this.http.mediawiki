@@ -150,3 +150,7 @@ finally {
 
  // const {SOAP11} = require ('../node_modules/xml-toolkit') // из-под основного back/lib
  // const {SOAP11} = require ('../../../../../back/node_modules/xml-toolkit') // из-под slices/{slice}/back/lib
+
+3. Создать экземпляр <code>SOAP11</code>, загрузив WSDL:
+
+ const soap = await SOAP11.fromFile (Path.join (__dirname, '..', 'Static', 'some.wsdl'))
