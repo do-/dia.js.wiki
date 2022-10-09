@@ -144,4 +144,9 @@ finally {
 
 Вот как выглядит использование этого механизма, по шагам.
 
-1. Проверить <code>back/package.json</code> на предмет <code>"xml-toolkit": "^1.0.13"</code> или выше.
+1. Проверить <code>back/package.json</code> на предмет <code>"xml-toolkit": "^1.0.13"</code> или выше. Если нет -- добавить и выполнить <code>npm i</code>.
+
+2. В [[Модули|модуле]] импортировать класс <code>SOAP11</code>:
+
+ // const {SOAP11} = require ('../node_modules/xml-toolkit') // из-под основного back/lib
+ // const {SOAP11} = require ('../../../../../back/node_modules/xml-toolkit') // из-под slices/{slice}/back/lib
