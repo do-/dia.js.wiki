@@ -154,3 +154,11 @@ finally {
 3. Создать экземпляр <code>SOAP11</code>, загрузив WSDL:
 
  const soap = await SOAP11.fromFile (Path.join (__dirname, '..', 'Static', 'some.wsdl'))
+
+4. Сгенерировать комплект HTTP-заголовков и тело POST-запроса по объекту данных...
+
+ const {headers, body} = soap.http ({RequestForSomething: {INN: 1111111117, amount: '0.01'}})
+
+5. ...и он готов к отправке вышеописанным методом <code>response</code>
+
+ const soap_rp = await this.http_some_soap_svc.response ({headers}, body)
