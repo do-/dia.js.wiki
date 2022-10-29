@@ -11,9 +11,9 @@
 =Описание=
 
  db_dw.set_session (this.uuid)
- db_dw.do ('CREATE TEMPORARY TABLE _1 AS SELECT ...') 
- db_dw.do ('CREATE TEMPORARY TABLE _2 AS SELECT ... FROM _1 ...') 
- const list = db_dw.select_all ('AS SELECT ... FROM _2 LIMIT 10')
+ await db_dw.do ('CREATE TEMPORARY TABLE _1 AS SELECT ...') 
+ await db_dw.do ('CREATE TEMPORARY TABLE _2 AS SELECT ... FROM _1 ...') 
+ const list = await db_dw.select_all ('AS SELECT ... FROM _2 LIMIT 10')
 
 Единожды заданный <code>session_id</code> будет использоваться для всех последовательных запросов от имени одного db_dw с момента вызова db_dw.set_session.
 
@@ -24,7 +24,7 @@
 Если же требуется возобновить отправку запросов вне сессии, достаточно сбросить параметр, вызвав тот же метод с пустым списком аргументов:
 
  db_dw.set_session ()
- const list = db_dw.select_all ('SHOW DATABASES')
+ const list = await db_dw.select_all ('SHOW DATABASES')
 
 Ранее использовавшееся значение можно устанавливать снова -- если к этому времени время жизни сессии на сервере не истечёт, ошибки не возникнет.
 
