@@ -13,7 +13,6 @@
     darn (x)
     throw new Error ('Timeout expired')
   }
-
 </pre>
 
 Реализован он пока для следующих СУБД:
