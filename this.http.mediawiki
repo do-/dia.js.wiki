@@ -174,3 +174,5 @@ finally {
 ==Прерывание запроса==
 
 Будучи [[ресурс]]ом, по аналогии с [[this.db]], наш HTTP-клиент реализует метод [[this.db.break|<code>break ()</code>]].
+
+Он принудительно прерывает все ранее запущенные HTTP[S]-запросы, для которых это возможно. Реализовано это через попытку вызова [https://nodejs.org/dist/latest/docs/api/stream.html#readabledestroyerror <code>destroy ()</code>] для [https://nodejs.org/dist/latest/docs/api/http.html#requestsocket <code>.socket</code>] каждого из созданных запросов.
