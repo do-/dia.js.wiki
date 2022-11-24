@@ -4,8 +4,9 @@
 
 и возвращает запрос с параметрами на соответствующую выборку. Он меняет SQL, добавляя туда выражение <code>LIMIT ... OFFSET ...</code> или аналогичное ему,  в зависимости от диалекта SQL.
 
+
 <pre>
- const sql = 'SELECT * FROM users WHERE role = ? ORDER BY label', params = ['admin']
+ const sql = 'SELECT * FROM users WHERE role = ? ORDER BY label', params = ['admin'] // все админы
 
  const limit = 10, offset = 0
 
