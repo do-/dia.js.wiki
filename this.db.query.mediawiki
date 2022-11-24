@@ -344,6 +344,18 @@
 
 Если <code>LIMIT</code> задан, а <code>ORDER</code> — нет, то в качестве <code>ORDER</code> принудительно устанавливается первичный ключ (<code>pk</code>) соответствующей таблицы. Это техника безопасности: в PostgreSQL запрос с LIMIT без ORDER (к VIEW с многокаскадными JOIN) может занять изрядное время даже для пустой выборки, а требование извлечь именно последовательность с неопределённой сортировкой — смысла не имеет. Некоторые СУБД запросы с LIMIT без ORDER не принимают в принципе, считая логически некорректными (что резонно). В <code>db.query</code> можно было бы поступить так же, но для совместимости с некоторой частью имеющегося кода принято такое решение: доопределять <code>ORDER</code>, не портя запрос.
 
+Стоит отметить, что <code>LIMIT</code> не влияет непосредственно на значение <code>sql</code> в результате <code>db.query</code>. Вместо этого рядом добавляются компоненты <code>limit</code> и <code>offset</code>, так что при непосредственном использовании <code>db.query</code> для ограничении выборки необходимо обращаться к [[this.db.to_limited_sql_params]]:
+
+<pre>
+  const {sql, params, limit, offset} = this.db.query ([{my_table: filter}])
+  const [limited_sql, limited_params] = this.db.to_limited_sql_params (sql, params, limit, offset)
+  const records = await this.db.select_all (limited_sql, limited_params)
+</pre>
+
+Следующие методы делают это автоматически:
+* [[this.db.list]];
+* [[this.db.add_all_cnt]].
+
 =Соединение частей=
 
 В этом разделе показано, как в аргументе <code>this.db.query</code> оформляются условия для выражений <code>JOIN</code> раздела <code>FROM</code>.
