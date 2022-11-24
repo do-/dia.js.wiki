@@ -1,0 +1,15 @@
+Этот метод принимает на вход 
+* SQL-запрос с параметрами и
+* требуемый интервал в выборке
+
+и возвращает запрос с параметрами на соответствующую выборку. Он меняет SQL, добавляя туда выражение <code>LIMIT ... OFFSET ...</code> или аналогичное ему,  в зависимости от диалекта SQL.
+
+<pre>
+ const sql = 'SELECT * FROM users WHERE role = ? ORDER BY label', params = ['admin']
+
+ const limit = 10, offset = 0
+
+ const [limited_sql, limited_params] = this.to_limited_sql_params (sql, params, limit, offset)
+
+ return this.select_all (limited_sql, limited_params) // первые 10 админов по алфавиту
+</pre>
