@@ -1061,21 +1061,21 @@ db.model.cleanup ()
 {|
 !type!!id!!Описание!!Предлагаемое действие
 |-
-| dropped_column||${table}.${column}|| Столбец (уже) отсутствует || Убрать из кода <code>-Infinity</code> для этого столбца
+| dropped_column||<code>${table}.${column}</code>|| Столбец (уже) отсутствует || Убрать из кода <code>-Infinity</code> для этого столбца
 |-
-| dropped_table||${table}|| Таблица (уже) отсутствует || Убрать из кода <code>-Infinity</code> для этой таблицы
+| dropped_table||<code>${table}</code>|| Таблица (уже) отсутствует || Убрать из кода <code>-Infinity</code> для этой таблицы
 |-
-| dropped_view||${view}|| VIEW (уже) отсутствует || Убрать из кода <code>-Infinity</code> для этой VIEW
+| dropped_view||<code>${view}</code>|| VIEW (уже) отсутствует || Убрать из кода <code>-Infinity</code> для этой VIEW
 |-
-| on_after_add_column||${table}.${column}|| Столбец уже есть, миграции не будет || Убрать из кода <code>on_after_add_column</code> для этого столбца
+| on_after_add_column||<code>${table}.${column}</code>|| Столбец уже есть, миграции не будет || Убрать из кода <code>on_after_add_column</code> для этого столбца
 |-
-| on_before_create_index||${table}.${column}|| Индекс уже есть, миграции не будет || Убрать из кода <code>on_before_create_index</code> для этого индекса
+| on_before_create_index||<code>${table}.${column}</code>|| Индекс уже есть, миграции не будет || Убрать из кода <code>on_before_create_index</code> для этого индекса
 |-
-| trg_check_column_value||${table}.${column}|| В триггере требуется проверить неописанный столбец || Определить столбец или исправить триггер
+| trg_check_column_value||<code>${table}.${column}</code>|| В триггере требуется проверить неописанный столбец || Определить столбец или исправить триггер
 |-
-| unknown_ref||${table}.${column}|| Столбец ссылается на неизвестную таблицу || Переопределить столбец или добавить таблицу/view
+| unknown_ref||<code>${table}.${column}</code>|| Столбец ссылается на неизвестную таблицу || Переопределить столбец или добавить таблицу/view
 |-
-| unknown_table||${table}|| В БД найдена таблица, не описанная в модели || DROP TABLE или дополнить модель
+| unknown_table||<code>${table}</code>|| В БД найдена таблица, не описанная в модели || DROP TABLE или дополнить модель
 |-
-| unknown_view||${view}|| В БД найдена VIEW, не описанная в модели || DROP VIEW или дополнить модель
+| unknown_view||<code>${view}</code>|| В БД найдена VIEW, не описанная в модели || DROP VIEW или дополнить модель
 |}
