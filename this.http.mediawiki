@@ -189,7 +189,7 @@ catch (e) {
 |-
 |body||NullPointerException at ...||Тело HTTP-ответа||Может отсутствовать
 |-
-|parent||||Событие [[Протоколирование|протоколирования]], описывающее отправку HTTP-запроса||
+|parent|| ||Событие [[Протоколирование|протоколирования]], описывающее отправку HTTP-запроса||
 |}
 
 Значение главного для ошибки поля: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message <code>message</code>] — определяется эвристически:
