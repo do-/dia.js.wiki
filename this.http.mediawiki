@@ -183,12 +183,19 @@ catch (e) {
 {|
 !Имя!!Пример!!Описание!!Примечание
 |-
-|code||500||Код статуса HTTP
+|code||500||Код статуса HTTP|| 
 |-
 |status||500 Internal Server Error||Код + краткое (обычно стандартное) описание статуса HTTP||Обычно неинформативно, так как полностью определяется кодом
 |-
 |body||NullPointerException at ...||Тело HTTP-ответа||Может отсутствовать
+|-
+|parent||||Событие [[Протоколирование|протоколирования]], описывающее отправку HTTP-запроса||
 |}
+
+Значение главного для ошибки поля: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message <code>message</code>] — определяется эвристически:
+* если тело сообщения представляет собой SOAP Fault, то в <code>message</code> извлекается внутренность элемента <code>faultstring</code>;
+* иначе если тело не пусто, оно копируется в <code>message</code> целиком;
+* иначе <code>message</code> приравнивается <code>status</code>.
 
 =Прочее=
 
