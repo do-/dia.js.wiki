@@ -67,4 +67,6 @@
 Вернёмся на 2 главы назад, к тому месту, где решено сделать `Job`, аналог `Handler`, неизменяемым. Так что же должно произойти с его наследниками? Прежде всего, с присутствующими в каждом Dia-приложении классами, одинаково называемыми "WebUiBackend". Но в каждом проекте имеющими свои особенности.
 
 А вот что: вместо Handler'а, знающего про HTTP, появляется [HttpJobSource](https://github.com/do-/node-doix-http/wiki/HttpJobSource): фабрика Job'ов, подключённая к вышеописанному HttpRouter'у. Однако и она сама по себе не умеет ни читать параметры, ни писать ответы. Для этого у неё в подчинении есть [HttpParamReader](https://github.com/do-/node-doix-http/wiki/HttpParamReader) и  
-[HttpResultWriter](https://github.com/do-/node-doix-http/wiki/HttpResultWriter) соответственно.
+[HttpResultWriter](https://github.com/do-/node-doix-http/wiki/HttpResultWriter) соответственно. 
+
+Которые уже имеют доступ к `http.request` и `http.response`, но  возможности шуруют там не напрямую, а через посредство вспомогательных методов самого `http`: объекта типа [HttpRequestContext](https://github.com/do-/node-doix-http/wiki/HttpRequestContext). Именно их выдаёт HttpRouter на обработку всем желающим из числа своих подписчиков. В некоторой степени HttpRequestContext напоминает [`$r`](https://perl.apache.org/docs/1.0/api/Apache.html#The_Request_Object) из старого доброго `mod_perl`. API совершенно другой, сходство только в том, что они оба используются и для ввода, и для вывода.
