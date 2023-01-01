@@ -56,4 +56,6 @@
 
 Вот, например, [HttpRouter](https://github.com/do-/node-doix-http/wiki/HttpRouter). С одной стороны, это прямой аналог существующего... Но где же он? Кажется, этот [класс](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Router.js) так и остался недокументированным. Так вот, в новой архитектуре он не просто присутствует сам по себе, а наследует базовому [классу](https://github.com/do-/node-doix/wiki/Router) маршрутизаторов.
 
-Смысл затеи: на одном уровне с маршрутизатором запросов HTTP поставить совершенно аналогичный маршрутизатор запросов извещений PostgreSQL (вместо [того](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL), что сейчас).
+Смысл затеи: на одном уровне с маршрутизатором запросов HTTP поставить совершенно аналогичный маршрутизатор запросов извещений PostgreSQL (вместо [того](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL), что сейчас). И добавлять их по аналогии для любых протоколов входящих сообщений (E-mail, Kafka и т. п.).
+
+Правда, пока принимаемые им запросы не передаются на обработку модулям. Единственное, что (сегодня, из документированного) можно подключить к HttpRouter -- это [HttpStaticSite](https://github.com/do-/node-doix-http/wiki/HttpStaticSite). В некотором смысле он соответствует [EluStatic](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/EluStatic.js), однако по сути отличается от него довольно сильно.
