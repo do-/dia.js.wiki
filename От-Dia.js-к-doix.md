@@ -62,11 +62,11 @@
 
 Это, конечно, пока предварительные и несколько побочные сюжеты. Дальше будет ближе к основной теме.
 
-# WebUiBackend — HttpJobSource
+# WebUiBackend — WebService
 
 Вернёмся на 2 главы назад, к тому месту, где решено сделать `Job`, аналог `Handler`, неизменяемым. Так что же должно произойти с его наследниками? Прежде всего, с присутствующими в каждом Dia-приложении классами, одинаково называемыми "WebUiBackend". Но в каждом проекте имеющими свои особенности.
 
-А вот что: вместо Handler'а, знающего про HTTP, появляется [HttpJobSource](https://github.com/do-/node-doix-http/wiki/HttpJobSource): фабрика Job'ов, подключённая к вышеописанному HttpRouter'у. Однако и она сама по себе не умеет ни читать параметры, ни писать ответы. Для этого у неё в подчинении есть [HttpParamReader](https://github.com/do-/node-doix-http/wiki/HttpParamReader) и  
+А вот что: вместо Handler'а, знающего про HTTP, появляется [WebService](https://github.com/do-/node-doix-http/wiki/WebService): фабрика Job'ов, подключённая к вышеописанному HttpRouter'у. Однако и она сама по себе не умеет ни читать параметры, ни писать ответы. Для этого у неё в подчинении есть [HttpParamReader](https://github.com/do-/node-doix-http/wiki/HttpParamReader) и  
 [HttpResultWriter](https://github.com/do-/node-doix-http/wiki/HttpResultWriter) соответственно. 
 
 Которые, будучи подвешены к каждому `Job`'у в рамках обработчиков событий, уже получают доступ к `http.request` и `http.response`, но по возможности шуруют там не напрямую, а через посредство вспомогательных методов самого `http`: объекта типа [HttpRequestContext](https://github.com/do-/node-doix-http/wiki/HttpRequestContext). Именно их выдаёт HttpRouter на обработку всем желающим из числа своих подписчиков. И да, кстати, процедуры модулей видят его как точно такой же `this.http`, что и в Dia.js.
