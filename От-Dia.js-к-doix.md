@@ -113,4 +113,6 @@ this.logger.log ({level: 'warning', message: 'Wha?'})
 * `globals` для переменных вроде `conf`;
 * `generators` для функций вроде `uuidv1 ()`.
 
-Сами же `pools` теперь будут экземплярами (потомков) [ResourcePool](https://github.com/do-/node-doix/wiki/ResourcePool). Помимо того, что 
+Сами же `pools` теперь будут экземплярами (потомков) [ResourcePool](https://github.com/do-/node-doix/wiki/ResourcePool). Помимо того, что освобождение ресурса теперь делается (как и всё в `doix`) через подписку на события, есть ещё две новинки.
+
+Во-первых, 
