@@ -1,7 +1,20 @@
 Извлекает список объектов, соответствующий выборке по SQL-запросу с заданными параметрами
 
  let users = await this.db.select_all (
-   "SELECT * FROM users WHERE is_deleted = 0 AND id_role = ? ORDER BY label", [
-     this.rq.data.id_role,
-   ]
+   "SELECT * FROM users WHERE is_deleted = 0 AND id_role = ? ORDER BY label", 
+   [this.rq.data.id_role],
+// {
+//   maxRows: 1000, 
+//   isPartial: false,
+// }
  )
+
+3-й, необязательный, параметр для PostgreSQL может содержать следующие опции:
+
+`maxRows`, по умолчанию `PgClient.MAX_SELECT_ALL = 4294967294` — максимальный допустимый объём ожидаемой выборки. Технически это определяет значение параметра `rowCount` при вызове [cursor.read](https://node-postgres.com/apis/cursor#cursorreadrowcount-number-callback-err-error-rows-row-result-pgresult--void--void).
+
+`isPartial` — признак запроса на неполную выборку:
+
+* при `isPartial === true` select_all запрашивает у драйвера ровно `maxRows` записей. Этот режим используется в реализации [this.db.select_hash] и, соответственно [this.db.select_scalar] и [this.db.get]
+
+* иначе select_all пытается прочесть `maxRows + 1` запись и если полученный массив имеет ровно такую длину, выдаёт ошибку о превышении предела объёма выборки.
