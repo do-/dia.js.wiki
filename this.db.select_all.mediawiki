@@ -13,8 +13,7 @@
 
 3-й, необязательный, параметр для PostgreSQL может содержать следующие опции:
 
-<code>maxRows</code>, по умолчанию <code>PgClient.MAX_SELECT_ALL = 4294967294</code> — максимальный допустимый объём ожидаемой выборки. Технически это определяет значение параметра `rowCount` при вызове [https://node-postgres.com/apis/cursor#cursorreadrowcount-number-callback-err-error-rows-row-result-pgresult--void--void 
- cursor.read.
+<code>maxRows</code>, по умолчанию <code>PgClient.MAX_SELECT_ALL = 4294967294</code> — максимальный допустимый объём ожидаемой выборки. Технически это определяет значение параметра `rowCount` при вызове [https://node-postgres.com/apis/cursor#cursorreadrowcount-number-callback-err-error-rows-row-result-pgresult--void--void cursor.read].
 
 <code>isPartial</code> — признак запроса на неполную выборку:
 
