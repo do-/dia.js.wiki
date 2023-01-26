@@ -1,5 +1,6 @@
 Извлекает список объектов, соответствующий выборке по SQL-запросу с заданными параметрами
 
+<pre>
  let users = await this.db.select_all (
    "SELECT * FROM users WHERE is_deleted = 0 AND id_role = ? ORDER BY label", 
    [this.rq.data.id_role],
@@ -8,6 +9,7 @@
 //   isPartial: false,
 // }
  )
+</pre>
 
 3-й, необязательный, параметр для PostgreSQL может содержать следующие опции:
 
