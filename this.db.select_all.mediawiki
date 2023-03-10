@@ -11,12 +11,14 @@
  )
 </pre>
 
-3-й, необязательный, параметр для PostgreSQL может содержать следующие опции:
+3-й, необязательный, параметр может содержать следующие опции:
 
-<code>maxRows</code>, по умолчанию <code>PgClient.MAX_SELECT_ALL = 4294967294</code> — максимальный допустимый объём ожидаемой выборки. Технически это определяет значение параметра `rowCount` при вызове [https://node-postgres.com/apis/cursor#cursorreadrowcount-number-callback-err-error-rows-row-result-pgresult--void--void cursor.read].
+<code>maxRows</code>, по умолчанию <code>4294967294</code> — максимальный допустимый объём ожидаемой выборки. Для PostgreSQL технически это определяет значение параметра <code>rowCount</code> при вызове [https://node-postgres.com/apis/cursor#cursorreadrowcount-number-callback-err-error-rows-row-result-pgresult--void--void cursor.read]; для ClickHouse — просто число для проверки длины накопленного массива.
 
 <code>isPartial</code> — признак запроса на неполную выборку:
 
 * при <code>isPartial === true</code> select_all запрашивает у драйвера ровно <code>maxRows</code> записей, и если SELECT извлёк больше, лишние тихо игнорируются. Этот режим используется в реализации [[this.db.select_hash]] и, соответственно [[this.db.select_scalar]] и [[this.db.get]].
 
 * иначе select_all пытается прочесть <code>maxRows + 1</code> запись, и если полученный массив имеет ровно такую длину, выдаёт ошибку о превышении предела объёма выборки с рекомендацией использовать [[this.db.select_stream]].
+
+Поддерживается только для PostgreSQL.
