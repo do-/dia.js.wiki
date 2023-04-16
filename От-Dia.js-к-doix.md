@@ -207,9 +207,9 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Идея эта в настоящий момент реализована в `doix`, где и [getScalar](https://github.com/do-/node-doix-db/wiki/getScalar), и [getObject](https://github.com/do-/node-doix-db/wiki/getObject), и даже [getArray](https://github.com/do-/node-doix-db/wiki/getArray) вынесены в абстрактного предка и к переопределению не рекомендованы.
 
-В этой схеме и сам `getArray` является обёрткой, заведённой только для поддержки [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery). Содержательная часть вынесена в метод [getArrayBySql](https://github.com/do-/node-doix-db/wiki/getArrayBySql), который уже может быть реализован так или иначе в зависимости от диалекта. В частности, [для PG](https://github.com/do-/node-doix-db-postgresql/wiki/getArrayBySql).
+В этой схеме и сам `getArray` является обёрткой, заведённой только для поддержки [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery). Содержательная часть вынесена в метод [getArrayBySql](https://github.com/do-/node-doix-db/wiki/getArrayBySql), который уже может быть реализован так или иначе под конкретный драйвер. В частности, [для `pg`](https://github.com/do-/node-doix-db-postgresql/wiki/getArrayBySql).
 
-Правда, `getArrayBySql` не абстрактный: для него предлагается [реализация](https://github.com/do-/node-doix-db/blob/0a64aa59f9588bef5cd8fefafbd58036beff0cb6/lib/DbClient.js#L15) по умолчанию через `getStream` (который уже, конечно, может быть выполнен только по месту) — это, естественно, используется для ClickHouse.
+Однако `getArrayBySql` не абстрактный: для него предлагается [реализация](https://github.com/do-/node-doix-db/blob/0a64aa59f9588bef5cd8fefafbd58036beff0cb6/lib/DbClient.js#L15) по умолчанию через `getStream` (который уже, конечно, может быть выполнен только по месту) — это, естественно, используется для ClickHouse.
 
 Что ещё добавить на эту тему:
 * `get`, как и `select_hash` — это всё `getObject`;
