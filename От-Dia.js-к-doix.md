@@ -198,3 +198,19 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 Кроме того, не делается попыток (по крайней мере пока) как-либо автоматически обрабатывать потоки объектов, то есть воспроизводить классы вроде [to_tsv](https://github.com/do-/dia.js/blob/master/DB/Client/postgresql/to_tsv.js). Мысль такая: есть же всеми поддерживаемый CSV, и, скажем [csv-stringify](https://csv.js.org/stringify/), отлаженный за 10 лет гораздо серьёзнее, чем все наши наработки. Попробуем пока не изобретать ни колеса, ни велосипеда. Может быть, через некоторое время сошьём какую-нибудь сумочку под седло.
 
 Продолжая ту же мысль, уточним, что в новой жизни [insert](https://github.com/do-/node-doix-db-postgresql/wiki/insert) будет лишь разовым `INSERT ... VALUES`, безо всякой магии с распознаванием потоков на входе и неявной подменой `INSERT` на `COPY`. А все продвинутые пакетные режимы будут реализовываться явным образом через `putStream`.
+
+# db.select_hash, db.select_scalar — db.getObject, db.getScalar
+
+То, что помимо выборки как массива и потока, нужны методы для доставания отдельной записи и единственноо поля — долго расписывать не нужно. Как и то, что имя с "_hash" в ECMAScript-библиотеке смотрится неадекватно. В общем, новых горизонтов тут открывать не планируется, но некоторый порядок навести было необходимо.
+
+В Dia.js методы `select_hash`, `select_scalar` вынесены в общий [DB/Client](https://github.com/do-/dia.js/blob/master/DB/Client.js), но для PG и CH переопределены — и в общем-то вовсе не для оптимизации или  учёт конкретного диалекта, а в силу _исторических причин_. Примыкающий же к ним `get` в общем предке совсем отсутствует, хотя по идее должно быть как раз наоборот.
+
+Идея эта в настоящий момент реализована в `doix`, где и [getScalar](https://github.com/do-/node-doix-db/wiki/getScalar), и [getObject](https://github.com/do-/node-doix-db/wiki/getObject), и даже [getArray](https://github.com/do-/node-doix-db/wiki/getArray) вынесены в абстрактного предка и к переопределению не рекомендованы.
+
+В этой схеме и сам `getArray` является обёрткой, заведённой только для поддержки [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery). Содержательная часть вынесена в метод [getArrayBySql](https://github.com/do-/node-doix-db/wiki/getArrayBySql), который уже может быть реализован так или иначе в зависимости от диалекта. В частности, [для PG](https://github.com/do-/node-doix-db-postgresql/wiki/getArrayBySql).
+
+Правда, `getArrayBySql` не абстрактный: для него предлагается [реализация](https://github.com/do-/node-doix-db/blob/0a64aa59f9588bef5cd8fefafbd58036beff0cb6/lib/DbClient.js#L15) по умолчанию через `getStream` (который уже, конечно, может быть выполнен только по месту) — это, естественно, используется для ClickHouse.
+
+Что ещё добавить на эту тему:
+* `get`, как и `select_hash` — это всё `getObject`;
+* `select_loop` делать не планируется: вкратце, поскольку по результату `getStream` [всегда можно](https://nodejs.org/dist/latest-v18.x/docs/api/stream.html#readablesymbolasynciterator) запустить [`for await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
