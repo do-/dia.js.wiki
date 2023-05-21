@@ -241,4 +241,4 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 * общая логика ModelUpdate вынесена в класс [DbMigrationPlan](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan), для которого наследников не предполагается
 * всё, что зависит от диалекта SQL (не только по поводу модели, а вообще всё), вынесено в [DbLang](https://github.com/do-/node-doix-db/wiki/DbLang)
 * DbMigrationPlan предоставляет отдельные методы для чтения имеющейся БД, поиска различий с целевым состоянием и генерации SQL. Вероятно, будут и методы всё-в одном, но позже.
-* 
+* существующая структура БД представляется объектами тех же типов ([DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)), что используются в целевой модели. Сама модель не засоряется этими метаданными (в отличие от `.existing` в Dia.js и ранее).
