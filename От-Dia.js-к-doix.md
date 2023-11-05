@@ -204,14 +204,9 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 В Dia.js методы `select_hash`, `select_scalar` вынесены в общий [DB/Client](https://github.com/do-/dia.js/blob/master/DB/Client.js), но для PG и CH переопределены — и в общем-то вовсе не для оптимизации или  учёта особенностей диалектов SQL или API драйверов, а в силу _исторических причин_. Примыкающий же к ним `get` в общем предке совсем отсутствует, хотя по идее должно быть как раз наоборот.
 
-Идея эта в настоящий момент реализована в `doix`, где не только [getScalar](https://github.com/do-/node-doix-db/wiki/DbClient#getscalar-q-p-options) и [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options), но c ними за компанию [getArray (q, p, options)](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) и [getStream](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) вынесены в абстрактного предка и к переопределению не рекомендованы. И даже [do](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options).
+Идея эта в настоящий момент реализована в `doix`, где не только [getScalar](https://github.com/do-/node-doix-db/wiki/DbClient#getscalar-q-p-options) и [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options), но c ними за компанию [getArray](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) и [getStream](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) вынесены в абстрактного предка и к переопределению не рекомендованы. И даже [do](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options).
 
-
-
-
-
-
-
+Все вышеперечисленные методы теперь являются лёгкими обертками одного уровня и используют один объект, аналога которому ранее не было: [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall). Это то, что раньше на уровне приложения часто фигурировало в виде пары переменных `sql, params` перед вызовом очередного `db.select...`. Класс этот появился в библиотеке поначалу исключительно для нужд протоколирования: чтобы был один ответственный за публикацию событий `start` и `finish` по поводу каждого отдельного вызова SQL-запроса.
 
 Что ещё добавить на эту тему:
 * `get`, как и `select_hash` — это всё `getObject`;
