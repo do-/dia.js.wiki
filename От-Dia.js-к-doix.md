@@ -206,7 +206,9 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Идея эта в настоящий момент реализована в `doix`, где не только [getScalar](https://github.com/do-/node-doix-db/wiki/DbClient#getscalar-q-p-options) и [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options), но c ними за компанию [getArray](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) и [getStream](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) вынесены в абстрактного предка и к переопределению не рекомендованы. И даже [do](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options).
 
-Все вышеперечисленные методы теперь являются лёгкими обертками одного уровня и используют один объект, аналога которому ранее не было: [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall). Это то, что раньше на уровне приложения часто фигурировало в виде пары переменных `sql, params` перед вызовом очередного `db.select...`. Класс этот появился в библиотеке поначалу исключительно для нужд протоколирования: чтобы был один ответственный за публикацию событий `start` и `finish` по поводу каждого отдельного вызова SQL-запроса.
+Все вышеперечисленные методы теперь лёгкие обертки одного уровня на базе одного нового объекта: [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall). Это то, что раньше на уровне приложения фигурировало в виде пары переменных `sql, params` перед вызовом очередного `db.select...`. Класс этот был введён поначалу исключительно для нужд протоколирования: чтобы был один ответственный за публикацию событий `start` и `finish` по поводу каждого отдельного вызова SQL-запроса.
+
+Однако, помимо контейнера `{sql, params}` и источника событий, получилась достаточно удобная основа для всех непосредственно вызываемых методов API БД. Для PostgreSQL она содержит `PgCursor`, для ClickHouse — `http.Request`. Туда же вынесены некоторые вспомогательные вещи вроде выкачивания потока в массив и преобразования формата записей.
 
 Что ещё добавить на эту тему:
 * `get`, как и `select_hash` — это всё `getObject`;
