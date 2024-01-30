@@ -18,7 +18,7 @@
 Реализован он пока для следующих СУБД:
 * Oracle — на базе родного [https://oracle.github.io/node-oracledb/doc/api.html#break break ()];
 * ClickHouse — через <code>break ()</code> клиента [[this.http]];
-* PostgreSQL — с использованием [https://node-postgres.com/apis/client#clientend end ()], что не вполне корректно, но лучшего, к сожалению, нет.
+* PostgreSQL — с использованием [https://node-postgres.com/apis/pool#releasing-clients release (true)].
 
 Метод <code>this.db.break</code> асинхронный, он ожидает результата соответствующего метода API драйвера. Однако если происходит аварийная ситуация, он только пишет предупреждение в протокол, а завершаться должен всё равно успешно.
 
