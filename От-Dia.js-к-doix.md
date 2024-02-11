@@ -151,7 +151,8 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Например, типовой случай: клиентская форма поиска присылает фильтр по виртуальному полю, которого в базовой таблице нет, а во VIEW добавлять нецелесообразно. На самом деле это не поле, а дополнительный аргумент, который должен, например, порождать сложный SQL-подзапрос. В `doix-db` у объекта [DbQueryTable](https://github.com/do-/node-doix-db/wiki/DbQueryTable) для этого предусмотрен список `unknownColumnComparisons`: туда попадают все фильтры по полям, не заявленным в модели. Создав [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) на базе `this.rq`, можно пройтись по `unknownColumnComparisons` и добавить соответствующие фильтры. Например, вот [так](https://github.com/do-/tasks/commit/82f94532527f193379f8ea3720770ee8efbbcf70).
 
-# w2ui/Filter — doix-w2ui
+# Сторонние клиентские UI-библиотеки
+## w2ui/Filter — doix-w2ui
 [w2ui](https://w2ui.com/web/) — для нас библиотека вроде бы сторонняя, совершенно необязательная и в настоящее время уже даже нежелательная. Однако взаимодействие с w2ui — весьма важный эпизод истории elu[/]dia. И это вовсе не та вещь, от которой стОило бы избавляться в `doix`. Аккуратно поставить на место — другое дело.
 
 В Dia.js [w2ui/Filter](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Ext/w2ui/Filter.js) — задвинутый в дальний угол, но всё-таки неотъемлемый компонент монолитного ядра. Который из проекта в проект вводится в состав каждого местного WebUiBackend в виде метода, традиционно называемого `w2ui_filter`. Уже w2ui давно не используется, а фильтр всё нужен и нужен. Обратная совместимость — страшная сила.
@@ -161,6 +162,10 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 Добавив `doix-w2ui` в число модулей проекта, его, как и в Dia.js надо сделать доступным в процедурах. На этот раз [подключается](https://github.com/do-/their_sql/blob/f707ee78580dda1049b1891dd459b3870d649683/back/index.js#L19) он не к обработчику, связанному c HTTP, а к pool'у соединений с БД. Если в Dia-приложениях `w2ui_filter` выдаёт промежуточную структуру, которую нужно самостоятельно скармливать `db.query`, то здесь появляется метод `this.db.w2uiQuery`, выдающий собственно `DbQuery`, привязанный к модели нужной БД. 
 
 Не бог-весть какое улучшение, но всё-таки `this.db.w2uiQuery` [принимает](https://github.com/do-/their_sql/blob/f707ee78580dda1049b1891dd459b3870d649683/back/lib/Content/tables.js#L55) на вход структуру запроса по умолчанию: в частности, `order` — по поводу которого здесь не надо отдельно предварительно править `this.rq` (а потом ещё результат `w2ui_filter`, да и `sql` с `params` иногда тоже).
+
+## dx/Filter — doix-devextreme
+
+Совершенно аналогичная история, только в Dia.js [она](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Ext/dx/Filter.js) едва лишь началась — [переходник](https://github.com/do-/node-doix-devextreme) для [DevExtreme](https://js.devexpress.com/) (или DevExpress? В общем, некоему `dx`).
 
 # add_all_cnt... getArray
 С давних времён для показа реестров с постраничной нарезкой использовалась функция [sql_select_all_cnt](http://eludia.ru/wiki/Sql_select_all_cnt), где для заданного `SELECT` с `LIMIT` заодно исполнялся соответствующий безлимитный `SELECT COUNT (*)`, сгенерированный автоматически. И даже довольно часто — правильно сгенерированный.
