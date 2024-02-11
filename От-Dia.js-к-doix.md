@@ -167,6 +167,8 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Совершенно аналогичная история, только в Dia.js [она](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Ext/dx/Filter.js) едва лишь началась — [переходник](https://github.com/do-/node-doix-devextreme) для [DevExtreme](https://js.devexpress.com/) (или DevExpress? В общем, некоему `dx`).
 
+То есть, может быть, он и здесь не доживёт до реального внедрения, но, во всяком случае, останется пребывать в отдельном репозитории — в место того, чтобы отягощать своим присутствием каждую установку каждого проекта.
+
 # add_all_cnt... getArray
 С давних времён для показа реестров с постраничной нарезкой использовалась функция [sql_select_all_cnt](http://eludia.ru/wiki/Sql_select_all_cnt), где для заданного `SELECT` с `LIMIT` заодно исполнялся соответствующий безлимитный `SELECT COUNT (*)`, сгенерированный автоматически. И даже довольно часто — правильно сгенерированный.
 
