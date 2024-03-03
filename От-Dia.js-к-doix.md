@@ -340,3 +340,5 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 Вот в `doix`, пожалуй аналогия между обработкой HTTP и NOTIFY будет действительно полной:
 * HTTP-порт прослушивается [HttpRouter](https://github.com/do-/node-doix-http/wiki/HttpRouter)'ом, который раскидывает запросы по [WebService](https://github.com/do-/node-doix-http/wiki/WebService)'ам;
 * БД PG прослушивается [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg)'ом, пробрасывающим извещения [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg)'ам.
+
+И `DbChannelPg` — это не просто имя канала, но и настройки по поводу того, что делать с его содержимым. Прежде всего — как понимать полученную строку: как отдельный id, как объект в JSON, XML или ещё чём-то. Здесь же, использовав событие 'end', можно настроить определить и то, что требуется делать с полученным результатом, если обработчик не маршрутизирует его самостоятельно: это может пригодиться для организации каналов из БД прямо на почту, на печать и т. п.
