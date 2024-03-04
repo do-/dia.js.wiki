@@ -105,8 +105,8 @@ this.logger.log ({level: 'warning', message: 'Wha?'})
 * разработка [второго](https://github.com/do-/node-doix-db/wiki/DbCallTracker) привела к некоторому переосмыслению всего `doix-db`: туда был добавлен специальный [класс](https://github.com/do-/node-doix-db/wiki/DbCall), представляющий жизненный цикл отдельного вызова `{sql, params}`. Это потянуло за собой ряд перестановок в коде, по итогам которых API несколько упорядочился и прояснился в целом;
   * причём полегчало до такой спепени, что добавить и подключить его класс-[наследник](https://github.com/do-/node-doix-db-postgresql/wiki/DbCallTrackerPg), перегоняющий `NOTICE` PostgreSQL в winston-объектики уровня `'notice'` оказалось делом одного вечера;
 * но это не всё: в `doix` такой наблюдатель сопровождает практически каждый класс EventEmitter'ов, у которых есть какой-либо жизненный цикл. Грубо говоря, всё, у чего есть start и end, должно уметь на старте печатаь в протокол параметры запуска, а в конце — сообщать о завершении. В частности, это относится к прослушивателям сигналов:
-* [HTTP](https://github.com/do-/node-doix-http/wiki/HttpRouterLifeCycleTracker);
-* [NOTIFY](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerLifeCycleTrackerPg) PostgreSQL.
+  * [HTTP](https://github.com/do-/node-doix-http/wiki/HttpRouterLifeCycleTracker);
+  * [NOTIFY](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerLifeCycleTrackerPg) PostgreSQL.
 
 # pools — pools (+globals +generators)
 В наших старых Perl'овых движках API предполагал жёсткий набор глобальных переменных, одна из которвых: `$db` — представляла собой подключение к основной БД приложения. И этого вполне хватало. В частности, задачи были такие, что вторая БД возникала далеко не всегда.
