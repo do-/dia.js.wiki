@@ -222,6 +222,20 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Ну и, наконец, зонтичный метод `db.insert`, который в зависимости от типа аргумента вызывает `db.insertRecord` (`INSERT ... VALUES`), `db.insertStream` или `db.insertArray` (реализованный через тот же insertStream).
 
+# db.insert — db.insert
+...да, зонтичный метод. Просто, удобно, очевидно: что надо — то и вставляй. Но сколько же недосказанности, неоднозначности и вообще неопределённости связано с тем, что у этого метода на выходе!
+
+Вот, например, древнейший предок: [sql_do_insert](http://eludia.ru/wiki/Sql_do_insert). Тут в документации даже нет намёка на то, что может быть на выходе. Разумеется, там было [LAST_INSERT_ID](https://blue.cs.sonoma.edu/~rmamer/mysql_manual/manual_Reference.html#Miscellaneous_functions) — а что же ещё можно было бы себе представить? 
+
+Как же всё было просто когда-то... Потом постепенно становилось разнообразнее и, соответственно, сложнее — однако совместимость хотелось сохранять. В результате в последнее время правила усложнились [настолько](https://github.com/do-/dia.js/wiki/this.db.insert/2fbf64e2b5492bacb63b6438c4504cd325d2f161#user-content-__), что дальше это всё тащить уже невыносимо.
+
+В `doix` любой вызов `db.insert` вообще — это на самом деле `db.insertRecord`, `db.insertArray` или `db.insertStream` и возвращает то, что вернул конкретный метод, причём:
+* `db.insertArray` и `db.insertStream` не возвращают ничего (пока что);
+* `db.insertRecord` по умолчанию возвращает [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall), которым был исполнен `INSERT`, но это может быть переопределено опциями для той или иной СУБД;
+  * и [для PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg/eec3e3d320990c2617a81b7051ac0ad7309ddd90#result-options) такая опция называется `result`, ей можно вместо `DbCall` заказать полное содержимое добавленной записи либо boolean-флажок по поводу того, что добавление вообще имело место (а не сработало `ON CONFLICT DO NOTHING`).
+
+Вот такие простые и очевидные правила.
+
 # db.select_hash, db.select_scalar — db.getObject, db.getScalar
 То, что помимо выборки как массива и потока, нужны методы для доставания отдельной записи и единственного поля — долго расписывать не нужно. Как и то, что имя с "_hash" в ECMAScript-библиотеке смотрится неадекватно. В общем, новых горизонтов тут открывать не планируется, но некоторый порядок навести надо.
 
