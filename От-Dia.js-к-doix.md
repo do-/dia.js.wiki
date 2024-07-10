@@ -400,6 +400,6 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Всё вышеописанное касается абстрактных очередей, которые могут хранить свои задания где угодно, но, естественно единственная доступная реализация этого механизма использует PostgreSQL как базу и его NOTIFY как механизм передачи сигналов. В `doix-db-postgresql` на эту тему есть два взаимосвязанных класса: 
 * [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg) — наследник [DbView](https://github.com/do-/node-doix-db/wiki/DbView), элемент модели;
-* [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) — наследник [Queue](https://github.com/do-/node-doix/wiki/Queue), одно из свойств `DbViewQueuePg`.
+* [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) — наследник [Queue](https://github.com/do-/node-doix/wiki/Queue), значение свойства `queue` экземпляра `DbViewQueuePg`. Например: `db.model.find ('vw_my_queue').queue.check ()`.
 
 По названиям понятно, что, в отличие от Dia.js, таблицу в качестве очереди использовать нельзя, VIEW определять обязательно. Практика показывает, что именно так и надо делать в любом случае.
