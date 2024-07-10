@@ -403,3 +403,7 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 * [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) — наследник [Queue](https://github.com/do-/node-doix/wiki/Queue), значение свойства `queue` экземпляра `DbViewQueuePg`. Например: `db.model.find ('vw_my_queue').queue.check ()`.
 
 По названиям понятно, что, в отличие от Dia.js, таблицу в качестве очереди использовать нельзя, VIEW определять обязательно. Практика показывает, что именно так и надо делать в любом случае.
+
+Вышеупомянутые [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) и [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg) устроены таким образом, что при получении извещения-строки, по которой в модели находится очередь — вызывается её `check ()`, дополнительные настройки не нужны.
+
+А вот обязательного `pg_try_advisory_lock` или чего-то подобного, в особенности на каждую очередь, в `doix` нет и не будет. Блокировка, конечно, нужна, но реализована она может быть на совершенно разных уровнях, на то есть множество средств — и это уже дело конкретного проекта.
