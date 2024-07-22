@@ -355,18 +355,6 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Да и нужную функцию не тащить в монолитный движок, а реализовать в виде маленького модуля без единой зависимости. Например, вот [такого](https://www.npmjs.com/package/file-path-maker).
 
-# db.listen — DbListenerPg / DbChannelPg
-
-В статье [Извещения PostgreSQL](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL) написано: "_API Dia.js позволяет обрабатывать их_ (то есть результаты NOTIFY, полученные через LISTEN) _полностью аналогично HTTP-запросам_". Что _аналогично_ (теми же самыми обработчиками) — это чистая правда. Но вот чтобы прямо _полностью_ — тут, возможно, перебор.
-
-Дело в том, что подключение этого механизма в приложение выглядит несколько неуклюже: надо зацепиться за существующий pool, вызвать побочную API-функцию и дальше, что совсем некрасиво, обработка получаемых извещений будет жёстко зависеть от их содержимого: то ли это наборы параметров `rq` в виде JSON, то ли символические имена очередей, которые живут несколько особняком. К тому же имя канала предполагается только одно на выделенное соединение. Жить можно, но ощущается некоторый дискомфорт.
-
-Вот в `doix`, пожалуй аналогия между обработкой HTTP и NOTIFY будет действительно полной:
-* HTTP-порт прослушивается [HttpRouter](https://github.com/do-/node-doix-http/wiki/HttpRouter)'ом, который раскидывает запросы по [WebService](https://github.com/do-/node-doix-http/wiki/WebService)'ам;
-* БД PG прослушивается [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg)'ом, пробрасывающим извещения [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg)'ам.
-
-И `DbChannelPg` — это не просто имя канала, но и настройки по поводу того, что делать с его содержимым. Прежде всего — как понимать полученную строку: как отдельный id, как объект в JSON, XML или ещё чём-то. Здесь же, использовав событие 'end', можно настроить определить и то, что требуется делать с полученным результатом, если обработчик не маршрутизирует его самостоятельно: это может пригодиться для организации каналов из БД прямо на почту, на печать и т. п.
-
 # Handler.is_transactional — DbPoolPg.isToBegin
 
 Во всех API СУБД, приходящих на ум (что ODBC, что JDBC, что DBI, что... и т. д.) новое соединение всегда находится в режиме autoCommit, а открывать (и потом так или иначе закрывать) транзакцию приложение должно самостоятельно, явным образом, по необходимости.
@@ -381,6 +369,20 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Вообще всё, что выполняется в рамках соединения, только что полученного из pool'а (любой СУБД), инициируется методом [onAcquire](https://github.com/do-/node-doix-db/wiki/DbPool#onacquire-db), и упомянутый `isToBegin` — только часть его базовой реализации для `DbPoolPg`. Приложению может понадобиться, например, установить некоторые переменные контекста. Это делается [так](https://github.com/do-/tasks/blob/4ca3e046f6741741462e777b0fadd9e4743a0f64/back_2/lib/DB.js#L35).
 
+# db.listen — DbListenerPg / DbChannelPg
+
+В статье [Извещения PostgreSQL](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL) написано: "_API Dia.js позволяет обрабатывать их_ (то есть результаты NOTIFY, полученные через LISTEN) _полностью аналогично HTTP-запросам_". Что _аналогично_ (теми же самыми обработчиками) — это чистая правда. Но вот чтобы прямо _полностью_ — тут, возможно, перебор.
+
+Дело в том, что подключение этого механизма в приложение выглядит несколько неуклюже: надо зацепиться за существующий pool, вызвать побочную API-функцию и дальше, что совсем некрасиво, обработка получаемых извещений будет жёстко зависеть от их содержимого: то ли это наборы параметров `rq` в виде JSON, то ли символические имена очередей, которые живут несколько особняком. Жить можно, но ощущается некоторый дискомфорт.
+
+Вот в `doix`, пожалуй аналогия между обработкой HTTP и NOTIFY будет действительно глубокой:
+* HTTP-порт прослушивается [HttpRouter](https://github.com/do-/node-doix-http/wiki/HttpRouter)'ом, который раскидывает запросы по 
+  * [WebService](https://github.com/do-/node-doix-http/wiki/WebService)'ам для динамических запросов и
+  * [HttpStaticSite](https://github.com/do-/node-doix-http/wiki/HttpStaticSite)'ам для статики;
+* БД PG прослушивается [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg)'ом, пробрасывающим извещения 
+  * [DbServicePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbServicePg)'ам для JSON-строк запросов и  
+  * [DbQueuesRouterPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuesRouterPg)'ам для имён очередей (о чём немного ниже).
+
 # Queue — Queue
 Сколько же в Dia.js понакручено на тему очередей... Объект-предок, именуемый ["таймером"](https://github.com/do-/dia.js/wiki/%D0%A2%D0%B0%D0%B9%D0%BC%D0%B5%D1%80%D1%8B), вовсе не являющийся [таймером](https://nodejs.org/docs/latest/api/timers.html) в смысле API node.js и не имеющий смысла без очередей; пауза как отдельный объект; подсистема исполнения обработчиков, тоже вынесенная в отдельный объект, хотя неотделимая от логики той же очереди (она же "таймер"), прошитой насквозь компактной, но вовсе не очевидной системой статусов... 
 
@@ -388,7 +390,7 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 ## Queue как таковая
 
-Базовый, абстрактный класс [Queue](https://github.com/do-/node-doix/wiki/Queue) в `doix` — наследник [JobSource](https://github.com/do-/node-doix/wiki/JobSource) то есть это, прежде всего, фабрика [Job](https://github.com/do-/node-doix/wiki/Job)'ов — наряду с [WebService](https://github.com/do-/node-doix-http/wiki/WebService) и [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg). Правда те в основном перегоняют входящие запросы (HTTP или NOTIFY) в [Job](https://github.com/do-/node-doix/wiki/Job)'ы 1-в-1. Очередь же, будучи запущена методом `check ()`, использует известный ей источник данных и запускает [Job](https://github.com/do-/node-doix/wiki/Job)'ы до тех пор, пока не исчерпает его, причём новые вызовы `check ()` в это время на процесс не влияют.
+Базовый, абстрактный класс [Queue](https://github.com/do-/node-doix/wiki/Queue) в `doix` — наследник [JobSource](https://github.com/do-/node-doix/wiki/JobSource) то есть это, прежде всего, фабрика [Job](https://github.com/do-/node-doix/wiki/Job)'ов — наряду с [WebService](https://github.com/do-/node-doix-http/wiki/WebService) и [DbServicePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbServicePg). Правда, те в основном перегоняют входящие запросы (HTTP или NOTIFY) в [Job](https://github.com/do-/node-doix/wiki/Job)'ы 1-в-1. Очередь же, будучи запущена методом `check ()`, использует известный ей источник данных и запускает [Job](https://github.com/do-/node-doix/wiki/Job)'ы до тех пор, пока не исчерпает его, причём новые вызовы `check ()` в это время на процесс не влияют.
 
 Описанное поведение в Dia.js реализовано [Timer](https://github.com/do-/dia.js/blob/master/Timer.js)'ом, но гораздо сложнее. В `doix` сама очередь источник данных не проверяет и отложенных запросов не запоминает, а просто в рамках каждого `check ()` вслепую запускает [Job](https://github.com/do-/node-doix/wiki/Job) с тем, чтобы он на старте попробовал достать себе запрос, а после финиша — запланировать повторение той же процедуры.
 
@@ -398,14 +400,16 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 ## DbQueuePg
 
-Всё вышеописанное касается абстрактных очередей, которые могут хранить свои задания где угодно, но, естественно единственная доступная реализация этого механизма использует PostgreSQL как базу и его NOTIFY как механизм передачи сигналов. В `doix-db-postgresql` на эту тему есть два взаимосвязанных класса: 
+Всё вышеописанное касается абстрактных очередей, которые могут хранить свои задания где угодно, но, естественно, единственная доступная реализация этого механизма использует PostgreSQL как базу и его NOTIFY как механизм передачи сигналов. В `doix-db-postgresql` на эту тему есть два взаимосвязанных класса: 
 * [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg) — наследник [DbView](https://github.com/do-/node-doix-db/wiki/DbView), элемент модели;
 * [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) — наследник [Queue](https://github.com/do-/node-doix/wiki/Queue), значение свойства `queue` экземпляра `DbViewQueuePg`. Например: `db.model.find ('vw_my_queue').queue.check ()`.
 
 По названиям понятно, что, в отличие от Dia.js, таблицу в качестве очереди использовать нельзя, VIEW определять обязательно. Практика показывает, что именно так и надо делать в любом случае.
 
-Вышеупомянутые [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) и [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg) устроены таким образом, что при получении извещения-строки, по которой в модели находится очередь — вызывается её `check ()`, дополнительные настройки не нужны.
+Вышеупомянутый [DbQueuesRouterPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuesRouterPg) устроен таким образом, что при получении от родного [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) извещения-строки, по которой в известной ему модели находится очередь — вызывает её `check ()`, дополнительные настройки не нужны. То есть для полученных NOTIFY имеет место двухуровневая маршрутизация:
+* сначала [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg), будучи [Router](https://github.com/do-/node-doix/wiki/Router)'ом, передаёт сообщение одному из зарегистрированных обработчиков (первому, у которого `test ()` выдаст `true`)
+* затем, если это окажется [DbQueuesRouterPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuesRouterPg), он найдёт (по имени) и известит нужную очередь.
 
-А вот обязательного `pg_try_advisory_lock` или чего-то подобного, в особенности на каждую очередь, в `doix` нет и не будет. Блокировка, конечно, нужна, но реализована она может быть на совершенно разных уровнях, на то есть множество средств — и это уже дело конкретного проекта.
+Обязательного `pg_try_advisory_lock` или чего-то подобного, в особенности на каждую очередь, в `doix` нет и не будет. Блокировка обычно нужна, но реализована она может быть на совершенно разных уровнях, на то есть множество средств — и это уже дело конкретного проекта.
 
 Что ещё сказать... Да, вот: ничего похожего на cron в механизме очередей `doix` не предусмотрено. Когда понадобится — на эту тему будет отдельный npm-модуль, реализующий [JobSource](https://github.com/do-/node-doix/wiki/JobSource), с необходимыми зависимостями.
