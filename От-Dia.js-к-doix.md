@@ -12,11 +12,13 @@
 
 С [doix-db-clickhouse](https://github.com/do-/node-doix-db-clickhouse) истоория немного другая: как и в Dia.js, он базируется на стандарном `http`, однако для его автоматического тестирования, естественно, нужен сам ClickHouse, который совершенно не обязателен для остальной части `doix` -- так что это тоже отдельный модуль.
 
-Общий же их предок [doix-db](https://github.com/do-/node-doix-db) внешних зависимостей (практически: см. ниже) не имеет, однако тоже обособлен просто чтобы не валить всё в одну кучу. Если приложение использует, скажем, `doix-db-postgresql` -- npm его подтягивает автоматом.
+Общий же их предок [doix-db](https://github.com/do-/node-doix-db) внешних зависимостей (практически: см. чуть ниже) не имеет, однако тоже обособлен просто чтобы не валить всё в одну кучу. Если приложение использует, скажем, `doix-db-postgresql` -- npm его подтягивает автоматом.
 
-Часть же функциональности, реализованной в Dia.js, вынесена в npm-модули, вообще не связанные с проектом `doix`. Например, аналог [FileSaltHashCalculator](https://github.com/do-/dia.js/blob/master/Crypto/FileSaltHashCalculator.js) -- это независимый [pwd-shaker](https://www.npmjs.com/package/pwd-shaker). Штука полезная, но в любом новом проекте вполне может быть легко заменена на какой-нибудь сторонний [bcrypt](https://www.npmjs.com/package/bcrypt). С другой стороны, может пригодиться и без остальных наших наработок -- почему бы и нет.
+И есть мелкая подзадачка: закавычивание кавычек (грубо говоря, удвоения апострофов в SQL) -- она решена в отдельном модуле [string-escape-map](https://www.npmjs.com/package/string-escape-map), который, помимо упомянутого `doix-db`, пригодился и в [xml-toolkit](https://www.npmjs.com/package/xml-toolkit) -- тянуть это в общий движок смысла нет, а вот только кавычки в `doix-db` -- вполне.
 
-Или вот, скажем, мелкая подзадачка закавычивания кавычек (грубо говоря, удвоения апострофов в SQL) решена в отдельном модуле [string-escape-map](https://www.npmjs.com/package/string-escape-map), который, помимо упомянутого `doix-db`, пригодился и в [xml-toolkit](https://www.npmjs.com/package/xml-toolkit) -- а тянуть его в общий движок смысла нет никакого.
+Розыск файлов с фиксированным именем в нескольких деревьях поддиректорий (что нужно для Content и Model) -- теперь [fs-iterators](https://www.npmjs.com/package/fs-iterators).
+
+Наконец, часть функциональности, реализованной в Dia.js, вынесена в npm-модули, никак не связанные с проектом `doix`. Например, аналог [FileSaltHashCalculator](https://github.com/do-/dia.js/blob/master/Crypto/FileSaltHashCalculator.js) -- это независимый [pwd-shaker](https://www.npmjs.com/package/pwd-shaker). Штука полезная, но в любом новом проекте вполне может быть легко заменена на какой-нибудь сторонний [bcrypt](https://www.npmjs.com/package/bcrypt). С другой стороны, может пригодиться и без остальных наших наработок -- почему бы и нет.
 
 # slices — ModuleMap
 
