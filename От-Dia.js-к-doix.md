@@ -172,6 +172,37 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 И ещё в тему аутентификации: аналог [FileSaltHashCalculator](https://github.com/do-/dia.js/blob/master/Crypto/FileSaltHashCalculator.js) вынесен в независимый [pwd-shaker](https://www.npmjs.com/package/pwd-shaker). Штука полезная, но в любом новом проекте вполне может быть легко заменена на какой-нибудь сторонний [bcrypt](https://www.npmjs.com/package/bcrypt). С другой стороны, если кто-то использует это без остальных наших наработок -- почему бы и нет.
 
 # `doix-db`
+
+## db.select_hash, db.select_scalar — db.getObject, db.getScalar
+То, что помимо выборки как массива и потока, нужны методы для доставания отдельной записи и единственного поля — долго расписывать не нужно. Как и то, что имя с "_hash" в ECMAScript-библиотеке смотрится неадекватно. В общем, новых горизонтов тут открывать не планируется, но некоторый порядок навести надо.
+
+В Dia.js методы `select_hash`, `select_scalar` вынесены в общий [DB/Client](https://github.com/do-/dia.js/blob/master/DB/Client.js), но для PG и CH переопределены — и в общем-то вовсе не для оптимизации или  учёта особенностей диалектов SQL или API драйверов, а в силу _исторических причин_. Примыкающий же к ним `get` в общем предке совсем отсутствует, хотя по идее должно быть как раз наоборот.
+
+Идея эта в настоящий момент реализована в `doix`, где не только [getScalar](https://github.com/do-/node-doix-db/wiki/DbClient#getscalar-q-p-options) и [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options), но c ними за компанию [getArray](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) и [getStream](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) вынесены в абстрактного предка и к переопределению не рекомендованы. И даже [do](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options).
+
+Все вышеперечисленные методы теперь лёгкие обертки одного уровня на базе одного нового объекта: [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall). Это то, что раньше на уровне приложения фигурировало в виде пары переменных `sql, params` перед вызовом очередного `db.select...`. Класс этот был введён поначалу исключительно для нужд протоколирования: чтобы был один ответственный за публикацию событий `start` и `finish` по поводу каждого отдельного вызова SQL-запроса.
+
+Однако, помимо контейнера `{sql, params}` и источника событий, получилась достаточно удобная основа для всех непосредственно вызываемых методов API БД. Для PostgreSQL она содержит `PgCursor`, для ClickHouse — `http.Request`. Туда же вынесены некоторые вспомогательные вещи вроде выкачивания потока в массив и преобразования формата записей.
+
+Что ещё добавить на эту тему:
+* `get`, как и `select_hash` — это всё `getObject`;
+* `select_loop` делать не планируется: вкратце, поскольку по результату `getStream` [всегда можно](https://nodejs.org/dist/latest-v18.x/docs/api/stream.html#readablesymbolasynciterator) запустить [`for await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
+
+## add_all_cnt... getArray
+С давних времён для показа реестров с постраничной нарезкой использовалась функция [sql_select_all_cnt](http://eludia.ru/wiki/Sql_select_all_cnt), где для заданного `SELECT` с `LIMIT` заодно исполнялся соответствующий безлимитный `SELECT COUNT (*)`, сгенерированный автоматически. И даже довольно часто — правильно сгенерированный.
+
+Тем не менее, с добавлением универсальной функции [sql](http://eludia.ru/wiki/Sql) та же задача была решена вторично: всё-таки для SQL, сгенерированного самостоятельно, соответствующий `SELECT COUNT (*)` можно вычислить лучше, чем для SQL, заданного текстом. Однако `sql_select_all_cnt` никуда не делась и продолжает использоваться.
+
+С переходом к Dia.js этот дуализм вовсе не ликвидирован, а просто слегка поменял форму. Здесь тоже есть [select_all_cnt](https://github.com/do-/dia.js/wiki/this.db.select_all_cnt) для произвольного SQL строкой и [add_all_cnt](https://github.com/do-/dia.js/wiki/this.db.add_all_cnt) для генерируемых (неявным вызовом db.query) запросов.
+
+В `doix` (по состоянию на момент написания этой строки) аналога `select_all_cnt` вводить не предполагается вовсе. Обоснование: если случай настолько нестандартный, что DbQuery неприменим, то и `SELECT COUNT(*)` (или даже не просто COUNT(*), а что-то более хитрое) надо подбирать вручную.
+
+Что же касается DbQuery, то он будет передаваться тому же самому [getArray](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options), что и пара `sql, params`. Правда, дальше начинаются уже новые чудеса, специфические для javaScript. (Не назвать ли это ECMAgick? Впрочем, не будем отвлекаться)
+
+Итак, `getArray` выдаёт простой, стандартный [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array). Однако Array в javaScript — это частный случай объекта, которому прямо на лету можно доопределять новые свойства. Правда, если делать это по-простому, с ключами-строками, легко поломать сериализацию в JSON. Зато если применить волшебные [символы](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol), всё вроде бы получается аккуратно.
+
+Итак, массив на выходе `getArray`, помимо собственно списка записей, несёт ещё дополнительную информацию. В частности, это DbQuery, который был на входе и (если DbQuery был по поводу нарезки, то есть с `offset`) ещё дополнительно `count`. То есть этот Array содержит всё, что `select_all_cnt` и её аналоги выдавали по отдельности. Этим несложно [воспользоваться](https://github.com/do-/their_sql/commit/474dff58c01004c712b35413818598db814aef2b#diff-5c33bee572903b3eede0c5268e80f37189ddace2b08698a96a6b58e87b07ea7bR27) на уровне общего формирователя JSON-ответа. А в прикладном коде из процедур извлечения нарезанных данных остаётся [непосредственно возвращать](https://github.com/do-/their_sql/commit/474dff58c01004c712b35413818598db814aef2b#diff-1f137ab84b145d17e845727da45136c4897aa8af92a803e1e47d311810bec1c0R76) результат getArray.
+
 ## (...Wish, Pool) — DbLang
 
 В *Dia.pm в API, связанном с БД, на каждый диалект предусмотрен один модуль с функциями вроде `sql_select_all_cnt` для основного режима работы системы + ещё набор модулей в поддиректории Wish, используемых механизмом обновления БД. Вообще по поводу _Wish_ был замах на нечто [фундаментальное](http://eludia.ru/wiki/%D0%96%D0%B5%D0%BB%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5), однако на практике всё в основном свелось к ограниченному числу вариантов ALTER TABLE, для каждого из которых общая абстракция "желаний" ничего особенного не давала. Уже для [операций типа UPSERT](http://eludia.ru/wiki/Wish_table_data) она была несколько притянута за уши. А вне контекста БД ни одного применения и придумать не удалось.
@@ -196,21 +227,6 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 Ещё важнее — что теперь можно напрямую править логическую модель запроса до её сериализации в SQL. В Dia.js при такой необходимости проводятся некоторые предварительные манипуляции с аргументом `db.query`, то есть тем, из чего строится настоящее дерево частей и фильтров.
 
 Например, типовой случай: клиентская форма поиска присылает фильтр по виртуальному полю, которого в базовой таблице нет, а во VIEW добавлять нецелесообразно. На самом деле это не поле, а дополнительный аргумент, который должен, например, порождать сложный SQL-подзапрос. В `doix-db` у объекта [DbQueryTable](https://github.com/do-/node-doix-db/wiki/DbQueryTable) для этого предусмотрен список `unknownColumnComparisons`: туда попадают все фильтры по полям, не заявленным в модели. Создав [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) на базе `this.rq`, можно пройтись по `unknownColumnComparisons` и добавить соответствующие фильтры. Например, вот [так](https://github.com/do-/tasks/commit/82f94532527f193379f8ea3720770ee8efbbcf70).
-
-## add_all_cnt... getArray
-С давних времён для показа реестров с постраничной нарезкой использовалась функция [sql_select_all_cnt](http://eludia.ru/wiki/Sql_select_all_cnt), где для заданного `SELECT` с `LIMIT` заодно исполнялся соответствующий безлимитный `SELECT COUNT (*)`, сгенерированный автоматически. И даже довольно часто — правильно сгенерированный.
-
-Тем не менее, с добавлением универсальной функции [sql](http://eludia.ru/wiki/Sql) та же задача была решена вторично: всё-таки для SQL, сгенерированного самостоятельно, соответствующий `SELECT COUNT (*)` можно вычислить лучше, чем для SQL, заданного текстом. Однако `sql_select_all_cnt` никуда не делась и продолжает использоваться.
-
-С переходом к Dia.js этот дуализм вовсе не ликвидирован, а просто слегка поменял форму. Здесь тоже есть [select_all_cnt](https://github.com/do-/dia.js/wiki/this.db.select_all_cnt) для произвольного SQL строкой и [add_all_cnt](https://github.com/do-/dia.js/wiki/this.db.add_all_cnt) для генерируемых (неявным вызовом db.query) запросов.
-
-В `doix` (по состоянию на момент написания этой строки) аналога `select_all_cnt` вводить не предполагается вовсе. Обоснование: если случай настолько нестандартный, что DbQuery неприменим, то и `SELECT COUNT(*)` (или даже не просто COUNT(*), а что-то более хитрое) надо подбирать вручную.
-
-Что же касается DbQuery, то он будет передаваться тому же самому [getArray](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options), что и пара `sql, params`. Правда, дальше начинаются уже новые чудеса, специфические для javaScript. (Не назвать ли это ECMAgick? Впрочем, не будем отвлекаться)
-
-Итак, `getArray` выдаёт простой, стандартный [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array). Однако Array в javaScript — это частный случай объекта, которому прямо на лету можно доопределять новые свойства. Правда, если делать это по-простому, с ключами-строками, легко поломать сериализацию в JSON. Зато если применить волшебные [символы](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol), всё вроде бы получается аккуратно.
-
-Итак, массив на выходе `getArray`, помимо собственно списка записей, несёт ещё дополнительную информацию. В частности, это DbQuery, который был на входе и (если DbQuery был по поводу нарезки, то есть с `offset`) ещё дополнительно `count`. То есть этот Array содержит всё, что `select_all_cnt` и её аналоги выдавали по отдельности. Этим несложно [воспользоваться](https://github.com/do-/their_sql/commit/474dff58c01004c712b35413818598db814aef2b#diff-5c33bee572903b3eede0c5268e80f37189ddace2b08698a96a6b58e87b07ea7bR27) на уровне общего формирователя JSON-ответа. А в прикладном коде из процедур извлечения нарезанных данных остаётся [непосредственно возвращать](https://github.com/do-/their_sql/commit/474dff58c01004c712b35413818598db814aef2b#diff-1f137ab84b145d17e845727da45136c4897aa8af92a803e1e47d311810bec1c0R76) результат getArray.
 
 ## db.update — db.update
 Тут, пожалуй, для сентиментальных мемуаров и визионерских манифестов материала маловато. Все примитивно: [стало](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) практически как и [было](https://github.com/do-/dia.js/wiki/this.db.update). Отметим только несколько деталей.
@@ -247,21 +263,6 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
   * и [для PostgreSQL](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg/eec3e3d320990c2617a81b7051ac0ad7309ddd90#result-options) такая опция называется `result`, ей можно вместо `DbCall` заказать полное содержимое добавленной записи либо boolean-флажок по поводу того, что добавление вообще имело место (а не сработало `ON CONFLICT DO NOTHING`).
 
 Вот такие простые и очевидные правила.
-
-## db.select_hash, db.select_scalar — db.getObject, db.getScalar
-То, что помимо выборки как массива и потока, нужны методы для доставания отдельной записи и единственного поля — долго расписывать не нужно. Как и то, что имя с "_hash" в ECMAScript-библиотеке смотрится неадекватно. В общем, новых горизонтов тут открывать не планируется, но некоторый порядок навести надо.
-
-В Dia.js методы `select_hash`, `select_scalar` вынесены в общий [DB/Client](https://github.com/do-/dia.js/blob/master/DB/Client.js), но для PG и CH переопределены — и в общем-то вовсе не для оптимизации или  учёта особенностей диалектов SQL или API драйверов, а в силу _исторических причин_. Примыкающий же к ним `get` в общем предке совсем отсутствует, хотя по идее должно быть как раз наоборот.
-
-Идея эта в настоящий момент реализована в `doix`, где не только [getScalar](https://github.com/do-/node-doix-db/wiki/DbClient#getscalar-q-p-options) и [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options), но c ними за компанию [getArray](https://github.com/do-/node-doix-db/wiki/DbClient#getarray-q-p-options) и [getStream](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) вынесены в абстрактного предка и к переопределению не рекомендованы. И даже [do](https://github.com/do-/node-doix-db/wiki/DbClient#do-q-p-options).
-
-Все вышеперечисленные методы теперь лёгкие обертки одного уровня на базе одного нового объекта: [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall). Это то, что раньше на уровне приложения фигурировало в виде пары переменных `sql, params` перед вызовом очередного `db.select...`. Класс этот был введён поначалу исключительно для нужд протоколирования: чтобы был один ответственный за публикацию событий `start` и `finish` по поводу каждого отдельного вызова SQL-запроса.
-
-Однако, помимо контейнера `{sql, params}` и источника событий, получилась достаточно удобная основа для всех непосредственно вызываемых методов API БД. Для PostgreSQL она содержит `PgCursor`, для ClickHouse — `http.Request`. Туда же вынесены некоторые вспомогательные вещи вроде выкачивания потока в массив и преобразования формата записей.
-
-Что ещё добавить на эту тему:
-* `get`, как и `select_hash` — это всё `getObject`;
-* `select_loop` делать не планируется: вкратце, поскольку по результату `getStream` [всегда можно](https://nodejs.org/dist/latest-v18.x/docs/api/stream.html#readablesymbolasynciterator) запустить [`for await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
 
 ## db.gen_sql_patch — DbMigrationPlan.genDDL
 
