@@ -83,7 +83,9 @@ this.logger.log ({level: 'debug', message: 'Wha?'})
 
 Жить так вполне можно, но несколько неудобно. У создания обработчика довольно много опций (и наполнение `this`: прежде всего, `db` и прочие ресурсы, и время жизни и прочее в том же духе): если всё это прописать в долго живущей переменной, а не вычислять каждый раз при вызове конструктора или его обёртки вроде `fork` — получается сподручнее.
 
-Поэтому в `doix` вызов `new Job ()` обёрнут в метод [JobSource.createJob](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) и для каждого обработчика при создании, наряду с знакомыми свойствами, как `this.conf`, устанавливается и `this.src` — ссылка на родную фабрику.
+Поэтому в `doix` вызов `new Job ()` обёрнут в метод [`JobSource.createJob`](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) и для каждого обработчика при создании, наряду с знакомыми свойствами, как `this.conf`, устанавливается и `this.src` — ссылка на родную фабрику.
+
+`JobSource` не только запускает `Job`'ы, но ещё ведёт учёт того, что запущено и умеет это ограничивать, что при необходимости позволяет легко организовать показ списка à la task manager или выдачу чего-то вроде [429 Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)).
 
 `JobSource` предполагается абстрактным классом, о двух основных наследниках которого — [`WebService`](https://github.com/do-/node-doix-http/wiki/WebService) и [`Queue`](https://github.com/do-/node-doix/wiki/Queue) — рассказано далее.
 
@@ -120,8 +122,6 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 Итак, абстрактный класс [Queue](https://github.com/do-/node-doix/wiki/Queue) в `doix` — наследник [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource). Будучи в какой-либо момент времени активирована методом `check ()`, она использует назначенный источник данных и запускает [Job](https://github.com/do-/node-doix/wiki/Job)'ы до тех пор, пока не исчерпает его, причём новые вызовы `check ()` в это время на процесс не влияют.
 
 Описанное поведение в Dia.js реализовано [Timer](https://github.com/do-/dia.js/blob/master/Timer.js)'ом, но гораздо сложнее. В `doix` сама очередь источник данных не проверяет и отложенных запросов не запоминает, а просто в рамках каждого `check ()` вслепую запускает [Job](https://github.com/do-/node-doix/wiki/Job) с тем, чтобы он на старте попробовал достать себе запрос, а после финиша — запланировать повторение той же процедуры.
-
-То, что запрос в работе должен быть только один — теперь частный случай более общей функциональности, которая не специфична для очереди, а вынесена на уровень выше: в [JobSource](https://github.com/do-/node-doix/wiki/JobSource). Побочный эффект: теперь для [WebService](https://github.com/do-/node-doix-http/wiki/WebService), например, можно ограничить число запросов в работе (при желании — наладить выдачу [429 Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)), да и просто в любой момент узнать, что именно исполняется (à la task manager). [Job](https://github.com/do-/node-doix/wiki/Job)'ы при создании регистрируются на своей фабрике, а по исполнении — снимаются с учёта.
 
 Управление временем исполнения — на нижнем уровне обязанность `Job`.
 
