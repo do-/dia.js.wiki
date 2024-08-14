@@ -171,7 +171,8 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 И ещё в тему аутентификации: аналог [FileSaltHashCalculator](https://github.com/do-/dia.js/blob/master/Crypto/FileSaltHashCalculator.js) вынесен в независимый [pwd-shaker](https://www.npmjs.com/package/pwd-shaker). Штука полезная, но в любом новом проекте вполне может быть легко заменена на какой-нибудь сторонний [bcrypt](https://www.npmjs.com/package/bcrypt). С другой стороны, если кто-то использует это без остальных наших наработок -- почему бы и нет.
 
-# (...Wish, Pool) — DbLang
+# `doix-db`
+## (...Wish, Pool) — DbLang
 
 В *Dia.pm в API, связанном с БД, на каждый диалект предусмотрен один модуль с функциями вроде `sql_select_all_cnt` для основного режима работы системы + ещё набор модулей в поддиректории Wish, используемых механизмом обновления БД. Вообще по поводу _Wish_ был замах на нечто [фундаментальное](http://eludia.ru/wiki/%D0%96%D0%B5%D0%BB%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5), однако на практике всё в основном свелось к ограниченному числу вариантов ALTER TABLE, для каждого из которых общая абстракция "желаний" ничего особенного не давала. Уже для [операций типа UPSERT](http://eludia.ru/wiki/Wish_table_data) она была несколько притянута за уши. А вне контекста БД ни одного применения и придумать не удалось.
 
@@ -179,7 +180,7 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 В `doix` за генерацию SQL будет отвечать отдельный класс [DbLang](https://github.com/do-/node-doix-db/wiki/DbLang) и его потомки, соответствующие конкретным диалектам: в частности, [DbClientPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg). При этом и модели, и pool'ы, и отдельные подключения будут иметь поля `.lang` соответствующих типов. Сами по себе экземпляры `DbLang` в базу смотреть не будут: они нужны только для генерации SQL и аналогичных вспомогательных операций (вроде [определения типа](https://github.com/do-/node-doix-db/wiki/DbLang#getdbobjectclass) по описанию).
 
-# this.db.query — DbQuery
+## this.db.query — DbQuery
 В *Dia.pm есть волшебная функция [sql](http://eludia.ru/wiki/Sql), позволяющая в большинстве стандартных (для области применения *Dia.pm) случаев генерировать SQL по гибким описаниям в виде массивов хэшей, экономя при этом кучу времени по сравнению со сборкой пары `sql, params` по кускам. С течением времени она стала волшебной настолько, что это уже начало представлять некоторую опасность: ведь от набора фильтров там зависит не только множество возвращаемых записей, но и формат, в котором они выдаются (фильтр только по id -- хэш или скаляр, по другому полю -- массив и т. д.). А подбор лаконичных выражений на местном микроязычке всё реже окупал отказ от слегка избыточного, но всем известного и, главное, подробнейше документированного SQL.
 
 После нескольких травм, нанесённых этим мультитулом, в Dia.js в данной области проведена некоторая декомпозиция: ручка ([this.db.query](https://github.com/do-/dia.js/wiki/this.db.query)) здесь отдельно, насадки (`db.select_*`) -- сами по себе. Есть стандартные сборки ([this.db.get](https://github.com/do-/dia.js/wiki/this.db.get), [this.db.list](https://github.com/do-/dia.js/wiki/this.db.list)), но при необходимости очень легко воспользоваться `db.query` в чистом виде, а с полученными на выходе `{sql, params}` поступать по своему усмотрению. 
@@ -196,7 +197,7 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Например, типовой случай: клиентская форма поиска присылает фильтр по виртуальному полю, которого в базовой таблице нет, а во VIEW добавлять нецелесообразно. На самом деле это не поле, а дополнительный аргумент, который должен, например, порождать сложный SQL-подзапрос. В `doix-db` у объекта [DbQueryTable](https://github.com/do-/node-doix-db/wiki/DbQueryTable) для этого предусмотрен список `unknownColumnComparisons`: туда попадают все фильтры по полям, не заявленным в модели. Создав [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) на базе `this.rq`, можно пройтись по `unknownColumnComparisons` и добавить соответствующие фильтры. Например, вот [так](https://github.com/do-/tasks/commit/82f94532527f193379f8ea3720770ee8efbbcf70).
 
-# add_all_cnt... getArray
+## add_all_cnt... getArray
 С давних времён для показа реестров с постраничной нарезкой использовалась функция [sql_select_all_cnt](http://eludia.ru/wiki/Sql_select_all_cnt), где для заданного `SELECT` с `LIMIT` заодно исполнялся соответствующий безлимитный `SELECT COUNT (*)`, сгенерированный автоматически. И даже довольно часто — правильно сгенерированный.
 
 Тем не менее, с добавлением универсальной функции [sql](http://eludia.ru/wiki/Sql) та же задача была решена вторично: всё-таки для SQL, сгенерированного самостоятельно, соответствующий `SELECT COUNT (*)` можно вычислить лучше, чем для SQL, заданного текстом. Однако `sql_select_all_cnt` никуда не делась и продолжает использоваться.
@@ -211,14 +212,14 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Итак, массив на выходе `getArray`, помимо собственно списка записей, несёт ещё дополнительную информацию. В частности, это DbQuery, который был на входе и (если DbQuery был по поводу нарезки, то есть с `offset`) ещё дополнительно `count`. То есть этот Array содержит всё, что `select_all_cnt` и её аналоги выдавали по отдельности. Этим несложно [воспользоваться](https://github.com/do-/their_sql/commit/474dff58c01004c712b35413818598db814aef2b#diff-5c33bee572903b3eede0c5268e80f37189ddace2b08698a96a6b58e87b07ea7bR27) на уровне общего формирователя JSON-ответа. А в прикладном коде из процедур извлечения нарезанных данных остаётся [непосредственно возвращать](https://github.com/do-/their_sql/commit/474dff58c01004c712b35413818598db814aef2b#diff-1f137ab84b145d17e845727da45136c4897aa8af92a803e1e47d311810bec1c0R76) результат getArray.
 
-# db.update — db.update
+## db.update — db.update
 Тут, пожалуй, для сентиментальных мемуаров и визионерских манифестов материала маловато. Все примитивно: [стало](https://github.com/do-/node-doix-db/wiki/DbClient#update-tablename-record-options) практически как и [было](https://github.com/do-/dia.js/wiki/this.db.update). Отметим только несколько деталей.
 
 С точки зрения использования, `db.update` в `doix` формально менее функционален, чем в Dia.js. Реализовано только обновление отдельной записи по первичному ключу. Никаких массовых операций и пакетных режимов нет и, скорее всего, не будет. Вряд ли они использовались сколь-нибудь часто и были принципиально удобнее сырого SQL.
 
 С точки зрения реализации (если кому интересно): здесь продолжается процесс разделения монолита. В частности, всё формирование SQL вынесено в [DbLang](https://github.com/do-/node-doix-db/wiki/DbLang) (причём общий, по мотивам ANSI SQL), а сам метод, доступный пока только для PostgreSQL, всего лишь пробрасывает сгенерированное на исполнение местному `db.do`.
 
-# db.load — db.insertStream
+## db.load — db.insertStream
 Пожалуй, самый большой просчёт в проектировании API Dia.js (во всяком случае, в области БД) — это монолитный [this.db.load](https://github.com/do-/dia.js/wiki/this.db.load). А именно: то, что он умеет только полностью перекачивать предоставленный Readable вместо того, чтобы выдавать Writable.
 
 Казалось, что должно получится удобно. Но жизнь стала предлагать неожиданные сценарии: например, когда при чтении одного потока надо параллельно писать в два и более разных. Задача решается применением [PassThrough](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough), однако он вообще для практического использования не предназначен.
@@ -233,7 +234,7 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Ну и, наконец, зонтичный метод `db.insert`, который в зависимости от типа аргумента вызывает `db.insertRecord` (`INSERT ... VALUES`), `db.insertStream` или `db.insertArray` (реализованный через тот же insertStream).
 
-# db.insert — db.insert
+## db.insert — db.insert
 ...да, зонтичный метод. Просто, удобно, очевидно: что надо — то и вставляй. Но сколько же недосказанности, неоднозначности и вообще неопределённости связано с тем, что у этого метода на выходе!
 
 Вот, например, древнейший предок: [sql_do_insert](http://eludia.ru/wiki/Sql_do_insert). Тут в документации даже нет намёка на то, что может быть на выходе. Разумеется, там было [LAST_INSERT_ID](https://blue.cs.sonoma.edu/~rmamer/mysql_manual/manual_Reference.html#Miscellaneous_functions) — а что же ещё можно было бы себе представить? 
@@ -247,7 +248,7 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 Вот такие простые и очевидные правила.
 
-# db.select_hash, db.select_scalar — db.getObject, db.getScalar
+## db.select_hash, db.select_scalar — db.getObject, db.getScalar
 То, что помимо выборки как массива и потока, нужны методы для доставания отдельной записи и единственного поля — долго расписывать не нужно. Как и то, что имя с "_hash" в ECMAScript-библиотеке смотрится неадекватно. В общем, новых горизонтов тут открывать не планируется, но некоторый порядок навести надо.
 
 В Dia.js методы `select_hash`, `select_scalar` вынесены в общий [DB/Client](https://github.com/do-/dia.js/blob/master/DB/Client.js), но для PG и CH переопределены — и в общем-то вовсе не для оптимизации или  учёта особенностей диалектов SQL или API драйверов, а в силу _исторических причин_. Примыкающий же к ним `get` в общем предке совсем отсутствует, хотя по идее должно быть как раз наоборот.
@@ -262,7 +263,7 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 * `get`, как и `select_hash` — это всё `getObject`;
 * `select_loop` делать не планируется: вкратце, поскольку по результату `getStream` [всегда можно](https://nodejs.org/dist/latest-v18.x/docs/api/stream.html#readablesymbolasynciterator) запустить [`for await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
 
-# db.gen_sql_patch — DbMigrationPlan.genDDL
+## db.gen_sql_patch — DbMigrationPlan.genDDL
 
 [DBIx::ModelUpdate](https://metacpan.org/release/DMOW/DBIx-ModelUpdate-0.4/view/ModelUpdate.pm), то есть автоматическая подстройка структуры БД на старте новой версии приложения без явного программирования скриптов миграции — это, можно сказать, то, с чего всё начиналось. Версия, попавшая на CPAN, датирована 2004-м, первые рабочие приложения были годом раньше. 
 
@@ -288,7 +289,7 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Правда, ясности с вечным вопросом о том, куда девать явные скрипты миграции для нестандартных случаев, всё ещё нет.
 
-# get_relation — find
+## get_relation — find
 
 По аналогии с предыдущими главами, я озаглавил эту парой "старое — новое", хотя речь здесь в основном пойдёт о том, чего до сих пор практически не было.
 
@@ -306,7 +307,7 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Но по мере надобности они будут проявляться. Вот, например, метод [find](https://github.com/do-/node-doix-db/wiki/DbModel#find) работает так же, как get_relation — только помимо реляций ищет любые объекты и поддерживает имена вида `my_schema.my_object` помимо просто `my_object` для схемы по умолчанию.
 
-# begin / commit / rollback — begin / commit / rollback
+## begin / commit / rollback — begin / commit / rollback
 
 С давних пор было у нас простое правило: есть [`action`](http://eludia.ru/wiki/%D0%94%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5) в запросе — открывается транзакция на старте и подтверждается в конце, если не случилось ничего плохого. Автомагически, помимо воли и сознания разработчика-прикладника. Это очень удобно. Пока БД в приложении всего одна.
 
@@ -326,7 +327,7 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Впрочем, архитектору конкретного проекта последнее может показаться как раз нежелательным. Никаких проблем: это теперь логика приложения, а не платформы.
 
-# db.add_vocabularies — model.assignData
+## db.add_vocabularies — model.assignData
 
 Долго думал, что делать с [этим](https://github.com/do-/dia.js/wiki/this.db.add_vocabularies) методом. С одной стороны, конечно, используется он с [давних](http://eludia.ru/wiki/Add_vocabularies) пор, весьма широко. С другой — поддержка фактически второго (помимо db.query) микроязыка запросов смотрится как совершенно непростительный беспорядок.
 
@@ -338,7 +339,8 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 В результате в DbModel появился метод [assignData](https://github.com/do-/node-doix-db/wiki/DbModel#assigndata), использовать который можно вот [так](https://github.com/do-/tasks/commit/b6c0fe5e4e1ee38f4cd99054590a0efb75fb75c1).
 
-# Handler.is_transactional — DbPoolPg.isToBegin
+# `doix-db-postgresql`
+## Handler.is_transactional — DbPoolPg.isToBegin
 
 Во всех API СУБД, приходящих на ум (что ODBC, что JDBC, что DBI, что... и т. д.) новое соединение всегда находится в режиме autoCommit, а открывать (и потом так или иначе закрывать) транзакцию приложение должно самостоятельно, явным образом, по необходимости.
 
@@ -352,7 +354,6 @@ DbMigrationPlan, как и всё в `doix`, полностью событийн
 
 Вообще всё, что выполняется в рамках соединения, только что полученного из pool'а (любой СУБД), инициируется методом [onAcquire](https://github.com/do-/node-doix-db/wiki/DbPool#onacquire-db), и упомянутый `isToBegin` — только часть его базовой реализации для `DbPoolPg`. Приложению может понадобиться, например, установить некоторые переменные контекста. Это делается [так](https://github.com/do-/tasks/blob/4ca3e046f6741741462e777b0fadd9e4743a0f64/back_2/lib/DB.js#L35).
 
-# `doix-db-postgresql`
 ## db.listen — DbListenerPg / DbChannelPg
 
 В статье [Извещения PostgreSQL](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL) написано: "_API Dia.js позволяет обрабатывать их_ (то есть результаты NOTIFY, полученные через LISTEN) _полностью аналогично HTTP-запросам_". Что _аналогично_ (теми же самыми обработчиками) — это чистая правда. Но вот чтобы прямо _полностью_ — тут, возможно, перебор.
