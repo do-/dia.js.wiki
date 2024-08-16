@@ -108,7 +108,7 @@ this.logger.log ({level: 'debug', message: 'Wha?'})
 Во-вторых, наконец, предусмотрен API для явного взятия ресурсов из источников, не прописанных в `pools`:
 ```js
 const exclusive_pool = this.app.//... как-то там
-await exclusive_pool.toSet (this, 'db_exclusive')
+await exclusive_pool.setResource (this, 'db_exclusive')
 return this.db_exclusive ('SELECT 1 FROM DUAL')
 ```
 
