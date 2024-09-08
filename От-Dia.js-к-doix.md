@@ -166,13 +166,11 @@ return this.db_exclusive ('SELECT 1 FROM DUAL')
 
 ## HTTP/Router — HttpRouter
 
-В Dia.js WebUiBackend'ы запускаются из-под... но где же он? Кажется, этот [класс](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Router.js) так и остался недокументированным. 
+В Dia.js WebUiBackend'ы запускаются из-под... но где же он? Кажется, этот [класс](https://github.com/do-/dia.js/blob/master/Content/Handler/HTTP/Router.js) так и остался недокументированным. Он слушает http, составляет пары `{request, response}` и запускает WebUiBackend'ы с ними. Кстати, составление таких пар — довольно бессмысленное занятие: ведь `response` несёт на себе `request` под именем [`.req`](https://nodejs.org/docs/latest/api/http.html#responsereq). По ходу работы над `doix-http` этот промежуточный объект эволюционировал в вышеописанный `HttpRequestContext`, для создания которого нужен лишь `response` (ну и пачка опций).
 
-Вот, например, [HttpRouter](https://github.com/do-/node-doix-http/wiki/HttpRouter). С одной стороны, это прямой аналог существующего... Так вот, в новой архитектуре он не просто присутствует сам по себе, а наследует базовому [классу](https://github.com/do-/node-doix/wiki/Router) маршрутизаторов.
+Так что `WebService` в `doix-http` в принципе можно цеплять прямо к [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver), без посредников. Однако тема маршрутизатора как отдельного объекта, принимающего сетевые соединения и передающего задания тому или другому обработчику — получила развитие. Более того, независимое развитие: опять в виде отдельно стоящего модуля [`protocol-agnostic-router`](https://github.com/do-/node-protocol-agnostic-router).
 
-Смысл затеи: на одном уровне с маршрутизатором запросов HTTP поставить совершенно аналогичный маршрутизатор запросов извещений PostgreSQL (вместо [того](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL), что сейчас). И добавлять их по аналогии для любых протоколов входящих сообщений (E-mail, Kafka и т. п.).
-
-Это, конечно, пока предварительные и несколько побочные сюжеты. Дальше будет ближе к основной теме.
+Стоит сразу объяснить: _protocol agnostic_ он для того, чтобы привести к одному знаменателю HTTP-запросы и PostgreSQL-извещения (вместо [того](https://github.com/do-/dia.js/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-PostgreSQL), что сейчас).
 
 # `doix-db`
 
